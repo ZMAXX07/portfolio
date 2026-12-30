@@ -21,7 +21,7 @@ interface TerminalOverlayProps {
 }
 
 const INITIAL_LINES: TerminalLine[] = [
-  { id: 1, kind: 'accent', text: 'PLAYER 01 // ASLAM HUSSAIN HQ TERMINAL v2.0' },
+  { id: 1, kind: 'accent', text: 'DEVELOPER // ASLAM HUSSAIN HQ TERMINAL v2.0' },
   { id: 2, kind: 'out', text: 'Type "help" for available commands. Press Esc to close.' },
 ];
 

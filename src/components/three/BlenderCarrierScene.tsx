@@ -164,11 +164,11 @@ const BRIDGE_STATIONS: Array<{
   position: [number, number, number];
   size: [number, number, number];
 }> = [
-  { id: 'missions', code: 'LOC-03', label: 'MISSION HANGAR', href: '#work', position: [-4.1, 0.9, -3.6], size: [1.5, 1.5, 2.8] },
-  { id: 'armory', code: 'LOC-04', label: 'TECHNOLOGY ARMORY', href: '#capabilities', position: [4.1, 0.9, -3.6], size: [1.5, 1.5, 2.8] },
-  { id: 'quarters', code: 'LOC-05', label: 'PLAYER QUARTERS', href: '#about', position: [2.55, 0.95, 0.16], size: [2.3, 1.35, 1.2] },
-  { id: 'record', code: 'LOC-05B', label: 'SERVICE RECORD', href: '#experience', position: [0.0, 0.95, 0.4], size: [2.7, 1.35, 1.2] },
-  { id: 'comms', code: 'LOC-06', label: 'COMMUNICATIONS DECK', href: '#contact', position: [0.0, 1.4, -8.5], size: [2.9, 2.9, 0.9] },
+  { id: 'quarters', code: '02', label: 'DEVELOPER QUARTERS', href: '#about', position: [2.55, 0.95, 0.16], size: [2.3, 1.35, 1.2] },
+  { id: 'armory', code: '03', label: 'TECHNOLOGY ARMORY', href: '#capabilities', position: [4.1, 0.9, -3.6], size: [1.5, 1.5, 2.8] },
+  { id: 'missions', code: '04', label: 'MISSION HANGAR', href: '#work', position: [-4.1, 0.9, -3.6], size: [1.5, 1.5, 2.8] },
+  { id: 'record', code: '05', label: 'SERVICE RECORD', href: '#experience', position: [0.0, 0.95, 0.4], size: [2.7, 1.35, 1.2] },
+  { id: 'comms', code: '06', label: 'COMMUNICATIONS DECK', href: '#contact', position: [0.0, 1.4, -8.5], size: [2.9, 2.9, 0.9] },
 ];
 
 const BRIDGE_CUT = 0.18;

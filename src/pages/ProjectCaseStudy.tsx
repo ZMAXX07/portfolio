@@ -20,7 +20,7 @@ export function ProjectCaseStudy() {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' });
     if (project) {
-      document.title = `MSN-${project.index} ${project.title} — Aslam Hussain | Player 01`;
+      document.title = `MSN-${project.index} ${project.title} — Aslam Hussain | Developer`;
     }
   }, [project]);
 

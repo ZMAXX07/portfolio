@@ -153,7 +153,7 @@ export function HeroSection({ exploreSignal = 0, onExploreChange }: HeroSectionP
     <section
       id="top"
       ref={sectionRef}
-      aria-label="PLAYER 01 — The Command Carrier"
+      aria-label="DEVELOPER — The Command Carrier"
       className="relative flex min-h-[100svh] flex-col justify-between bg-transparent"
     >
       {/* Persistent Fixed Full-Page 3D Scroll-Driven Canvas (stays live across LOC-01 -> LOC-06!) */}
@@ -303,7 +303,7 @@ export function HeroSection({ exploreSignal = 0, onExploreChange }: HeroSectionP
                     ? `${hoverTarget.code} / ${hoverTarget.label}`
                     : nearLocation
                       ? `${nearLocation.code} / ${nearLocation.label}`
-                      : 'LOC-02 / COMMAND BRIDGE'}
+                      : '01 / COMMAND BRIDGE'}
                 </span>
               </div>
 

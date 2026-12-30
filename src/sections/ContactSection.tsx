@@ -22,7 +22,7 @@ export function ContactSection() {
         <div className="mb-12 flex flex-col gap-4 border-b border-grid pb-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="mb-3 font-mono text-[11px] tracking-[0.18em] uppercase">
-              <span className="mr-2 bg-signal px-2 py-0.5 font-semibold text-void">LOC-06</span>
+              <span className="mr-2 bg-signal px-2 py-0.5 font-semibold text-void">06</span>
               <span className="text-sage">COMMUNICATIONS DECK</span>
             </p>
             <h2

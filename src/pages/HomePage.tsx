@@ -28,7 +28,7 @@ export function HomePage({ exploreSignal = 0, onExploreChange }: HomePageProps) 
   const reduced = useReducedMotion();
 
   useEffect(() => {
-    document.title = 'Aslam Hussain — Player 01 | Software Developer & AI/ML Engineer';
+    document.title = 'Aslam Hussain — Developer | Software Developer & AI/ML Engineer';
   }, []);
 
   // Support direct hash URLs (/#about, /#work, /#contact) & browser Back/Forward
@@ -160,40 +160,40 @@ export function HomePage({ exploreSignal = 0, onExploreChange }: HomePageProps) 
         <HeroSection exploreSignal={exploreSignal} onExploreChange={onExploreChange} />
 
         <SceneTransitionBand
-          fromCode="LOC-02"
-          toCode="LOC-05"
-          chapterTitle="Player Quarters"
+          fromCode="01"
+          toCode="02"
+          chapterTitle="Developer Profile"
           caption="Crew dossier — background, portrait & academic record"
         />
         <AboutSection />
 
         <SceneTransitionBand
-          fromCode="LOC-05"
-          toCode="LOC-03"
-          chapterTitle="Mission Hangar"
-          caption="Descending to maintenance bay — seven engineering missions"
-        />
-        <WorkSection />
-
-        <SceneTransitionBand
-          fromCode="LOC-03"
-          toCode="LOC-04"
+          fromCode="02"
+          toCode="03"
           chapterTitle="Technology Armory"
           caption="Engineering bays — languages, AI systems & runtime stack"
         />
         <CapabilitiesSection />
 
         <SceneTransitionBand
-          fromCode="LOC-04"
-          toCode="LOC-05B"
+          fromCode="03"
+          toCode="04"
+          chapterTitle="Mission Hangar"
+          caption="Descending to maintenance bay — seven engineering missions"
+        />
+        <WorkSection />
+
+        <SceneTransitionBand
+          fromCode="04"
+          toCode="05"
           chapterTitle="Service Record"
           caption="Verified academic timeline, internship & credentials"
         />
         <ExperienceSection />
 
         <SceneTransitionBand
-          fromCode="LOC-05B"
-          toCode="LOC-06"
+          fromCode="05"
+          toCode="06"
           chapterTitle="Communications Deck"
           caption="Direct relay — email, GitHub & LinkedIn channels"
         />

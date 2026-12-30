@@ -155,6 +155,7 @@ function MissionBriefing({
 export function WorkSection() {
   const [filter, setFilter] = useState<FilterKey>('ALL');
   const [selectedId, setSelectedId] = useState<string>(PROJECTS[0].id);
+  const [mobileOpenId, setMobileOpenId] = useState<string | null>(PROJECTS[0].id);
 
   const filtered = useMemo(
     () => PROJECTS.filter((p) => matchesFilter(p, filter)),
@@ -168,7 +169,16 @@ export function WorkSection() {
   const handleFilter = (key: FilterKey) => {
     setFilter(key);
     const nextList = PROJECTS.filter((p) => matchesFilter(p, key));
-    if (nextList[0]) setSelectedId(nextList[0].id);
+    if (nextList[0]) {
+      setSelectedId(nextList[0].id);
+      setMobileOpenId(null);
+    }
+  };
+
+  const handleTileClick = (projId: string) => {
+    setSelectedId(projId);
+    // Toggle open/close on mobile & tablet (< lg) when tapping the same tile again
+    setMobileOpenId((prev) => (prev === projId ? null : projId));
   };
 
   return (
@@ -184,7 +194,7 @@ export function WorkSection() {
         <div className="mb-10 flex flex-col gap-6 border-b border-grid pb-8 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <p className="mb-3 font-mono text-[11px] tracking-[0.18em] uppercase">
-              <span className="mr-2 bg-signal px-2 py-0.5 font-semibold text-void">LOC-03</span>
+              <span className="mr-2 bg-signal px-2 py-0.5 font-semibold text-void">04</span>
               <span className="text-sage">MISSION HANGAR</span>
             </p>
             <h2
@@ -240,14 +250,15 @@ export function WorkSection() {
           >
             {filtered.map((proj) => {
               const isActive = proj.id === activeMission.id;
+              const isMobileOpen = proj.id === mobileOpenId;
               return (
                 <div key={proj.id} className="bg-void">
                   <button
                     type="button"
                     role="option"
                     aria-selected={isActive}
-                    aria-expanded={isActive}
-                    onClick={() => setSelectedId(proj.id)}
+                    aria-expanded={isMobileOpen}
+                    onClick={() => handleTileClick(proj.id)}
                     onMouseEnter={() => {
                       if (window.matchMedia('(pointer: fine)').matches) {
                         setSelectedId(proj.id);
@@ -291,17 +302,17 @@ export function WorkSection() {
 
                     <ChevronRight
                       className={`h-5 w-5 shrink-0 transition-transform ${
-                        isActive
-                          ? 'rotate-90 text-signal lg:rotate-0 lg:translate-x-1'
-                          : 'text-ink-dim group-hover:text-ink-secondary'
+                        isMobileOpen ? 'rotate-90 text-signal' : 'text-ink-dim group-hover:text-ink-secondary'
+                      } lg:rotate-0 ${
+                        isActive ? 'lg:translate-x-1 lg:text-signal' : 'lg:text-ink-dim lg:group-hover:text-ink-secondary'
                       }`}
                       strokeWidth={1.75}
                     />
                   </button>
 
-                  {/* Mobile / Tablet Inline Details right beneath the selected tile */}
+                  {/* Mobile / Tablet Inline Details right beneath the tapped tile (tap again to close) */}
                   <AnimatePresence initial={false}>
-                    {isActive && (
+                    {isMobileOpen && (
                       <m.div
                         key={`mobile-${proj.id}`}
                         initial={{ opacity: 0, height: 0 }}

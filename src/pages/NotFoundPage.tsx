@@ -11,7 +11,7 @@ export function NotFoundPage() {
         Signal Lost.
       </h1>
       <p className="mt-4 max-w-md font-sans text-base text-ink-secondary">
-        This coordinate does not map to an active sector in PLAYER 01 headquarters.
+        This coordinate does not map to an active sector in DEVELOPER headquarters.
       </p>
       <Link
         href="/"

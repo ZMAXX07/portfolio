@@ -1,6 +1,6 @@
 export const PROFILE = {
   monogram: 'SAH',
-  callsign: 'PLAYER 01',
+  callsign: 'DEVELOPER',
   shortName: 'ASLAM HUSSAIN',
   heroLines: ['ASLAM', 'HUSSAIN'] as const,
   fullName: 'Shaik Mahammad Aslam Hussain',
@@ -51,18 +51,18 @@ export const PROFILE = {
 } as const;
 
 export const NAV_ITEMS = [
-  { id: 'about', index: '05', label: 'QUARTERS', sectorName: 'PLAYER QUARTERS' },
-  { id: 'work', index: '03', label: 'HANGAR', sectorName: 'MISSION HANGAR' },
-  { id: 'capabilities', index: '04', label: 'ARMORY', sectorName: 'TECHNOLOGY ARMORY' },
-  { id: 'experience', index: '05B', label: 'RECORD', sectorName: 'SERVICE RECORD' },
+  { id: 'about', index: '02', label: 'PROFILE', sectorName: 'DEVELOPER QUARTERS' },
+  { id: 'capabilities', index: '03', label: 'ARMORY', sectorName: 'TECHNOLOGY ARMORY' },
+  { id: 'work', index: '04', label: 'HANGAR', sectorName: 'MISSION HANGAR' },
+  { id: 'experience', index: '05', label: 'RECORD', sectorName: 'SERVICE RECORD' },
   { id: 'contact', index: '06', label: 'COMMS', sectorName: 'COMMUNICATIONS DECK' },
 ] as const;
 
 export const SECTION_INDEX_ITEMS = [
-  { id: 'top', index: '02', label: 'BRIDGE' },
-  { id: 'about', index: '05', label: 'QUARTERS' },
-  { id: 'work', index: '03', label: 'HANGAR' },
-  { id: 'capabilities', index: '04', label: 'ARMORY' },
-  { id: 'experience', index: '05B', label: 'RECORD' },
+  { id: 'top', index: '01', label: 'BRIDGE' },
+  { id: 'about', index: '02', label: 'PROFILE' },
+  { id: 'capabilities', index: '03', label: 'ARMORY' },
+  { id: 'work', index: '04', label: 'HANGAR' },
+  { id: 'experience', index: '05', label: 'RECORD' },
   { id: 'contact', index: '06', label: 'COMMS' },
 ] as const;
