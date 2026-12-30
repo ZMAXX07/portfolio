@@ -1,0 +1,47 @@
+; Reference snippets to merge into CommandCarrier/Config/DefaultEngine.ini
+; Tuned specifically for HP Victus:
+;   AMD Ryzen 5 5600H | NVIDIA GeForce RTX 3050 Laptop (4 GB VRAM) | 15.3 GB RAM
+;
+; Windows note: Set Pagefile to System-Managed or 24-32 GB fixed on SSD to prevent
+; shader compilation out-of-memory crashes with 16 GB physical RAM.
+;
+; Conflict Audit Resolved (UE 5.5 / 5.6):
+;   Do NOT mix r.DynamicGlobalIlluminationMethod=0 (Baked) with runtime MRQ GI=1!
+;   Keep GI + Reflections matched inside BOTH Editor AND Movie Render Queue.
+
+[/Script/Engine.RendererSettings]
+; Conservative texture streaming pool so editor + OS stay inside 4 GB VRAM
+r.Streaming.PoolSize=1500
+r.Streaming.LimitPoolSizeToVRAM=1
+
+; Disable Virtual Shadow Maps (saves ~800 MB+ VRAM); use Stationary Directional + CSM (2048)
+r.Shadow.Virtual.Enable=0
+
+; Keep Nanite OFF for interior hero/props (< 80k tris); use LOD0-LOD2 + UVMap_Lightmap (UV1)
+r.Nanite.ProjectEnabled=False
+
+; Restrained filmic pipeline — lock exposure BOTH here AND in PostProcessVolume (Manual EV100)
+r.DefaultFeature.Bloom=True
+r.DefaultFeature.AutoExposure=False
+r.DefaultFeature.MotionBlur=False
+r.AntiAliasingMethod=4 ; TSR (Temporal Super Resolution)
+
+; RECOMMENDED PATH FOR 4 GB VRAM: Matched Baked Lightmass + SSR/Reflection Captures
+r.DynamicGlobalIlluminationMethod=0
+r.ReflectionMethod=2
+
+; ALTERNATIVE PATH (uncomment ONLY if testing Software Lumen; expect ~3.4-3.9 GB VRAM):
+; r.DynamicGlobalIlluminationMethod=1
+; r.ReflectionMethod=1
+; r.Lumen.HardwareRayTracing=0
+; r.Lumen.TraceMeshSDFs=0
+; r.Lumen.ScreenProbeGather.DownsampleFactor=32
+
+; Leave Pixel Streaming 2 plugin DISABLED during Milestone 1 offline MRQ production.
+; Enable it only in Stage 6 when testing live remote GPU streaming:
+; [/Script/PixelStreaming2.PixelStreaming2Settings]
+; DefaultStreamerID=CommandCarrierBridge
+; Codec=H264
+; bEnableWebRTC=True
+; MaxBitrate=8000000
+; MinBitrate=1500000

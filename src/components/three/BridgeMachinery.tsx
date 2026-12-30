@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
-import { carrierState } from '../../lib/sceneState';
+import { carrierState, type HoverTarget } from '../../lib/sceneState';
+import { PROJECTS } from '../../data/projects';
 
 /** Generates crisp industrial bulkhead decal texture (e.g. "DECK 01 // BRIDGE") */
 function makeDecalTexture(top: string, sub: string, accent = '#F08C2E'): THREE.CanvasTexture {
@@ -85,6 +86,9 @@ function makeFloorStencil(): THREE.CanvasTexture {
 
 interface BridgeMachineryProps {
   active: boolean;
+  interactive?: boolean;
+  onNavigate?: (href: string) => void;
+  onHover?: (target: HoverTarget | null) => void;
 }
 
 /**
@@ -96,7 +100,12 @@ interface BridgeMachineryProps {
  * - Reactive sliding rear blast doors opening smoothly when approached
  * - 7 luminous vertical mission pins above the Port Tactical Table
  */
-export function BridgeMachinery({ active }: BridgeMachineryProps) {
+export function BridgeMachinery({
+  active,
+  interactive = false,
+  onNavigate,
+  onHover,
+}: BridgeMachineryProps) {
   const ventRef = useRef<THREE.InstancedMesh>(null);
   const stanchionRef = useRef<THREE.InstancedMesh>(null);
   const leftDoorRef = useRef<THREE.Mesh>(null);
@@ -278,24 +287,73 @@ export function BridgeMachinery({ active }: BridgeMachineryProps) {
         <meshBasicMaterial map={decals.airlock} transparent />
       </mesh>
 
-      {/* ── 7 Luminous Vertical Mission Pins Above Port Tactical Table ── */}
+      {/* ── 7 Clickable Luminous Vertical Mission Pins Above Port Tactical Table ── */}
       <group ref={missionPinsRef} position={[-4.5, 0.92, -4.1]}>
-        {missionPins.map((pin, idx) => (
-          <group key={idx} position={[pin.x, 0, pin.z]}>
-            <mesh position={[0, pin.h / 2, 0]}>
-              <cylinderGeometry args={[0.014, 0.014, pin.h, 6]} />
-              <meshBasicMaterial color={pin.c} toneMapped={false} transparent opacity={0.85} />
-            </mesh>
-            <mesh position={[0, pin.h, 0]}>
-              <octahedronGeometry args={[0.052, 0]} />
-              <meshBasicMaterial color={pin.c} toneMapped={false} />
-            </mesh>
-          </group>
-        ))}
+        {missionPins.map((pin, idx) => {
+          const project = PROJECTS[idx];
+          const target: HoverTarget | null = project
+            ? {
+                label: project.title,
+                code: `MSN-${project.index}`,
+                href: `/work/${project.slug}`,
+              }
+            : null;
+          return (
+            <group
+              key={idx}
+              position={[pin.x, 0, pin.z]}
+              onPointerOver={
+                interactive && target
+                  ? (e) => {
+                      e.stopPropagation();
+                      onHover?.(target);
+                    }
+                  : undefined
+              }
+              onPointerOut={interactive ? () => onHover?.(null) : undefined}
+              onClick={
+                interactive && target
+                  ? (e) => {
+                      e.stopPropagation();
+                      if (!carrierState.isDragging) onNavigate?.(target.href);
+                    }
+                  : undefined
+              }
+            >
+              <mesh position={[0, pin.h / 2, 0]}>
+                <cylinderGeometry args={[0.022, 0.022, pin.h, 6]} />
+                <meshBasicMaterial color={pin.c} toneMapped={false} transparent opacity={0.85} />
+              </mesh>
+              <mesh position={[0, pin.h, 0]}>
+                <octahedronGeometry args={[0.072, 0]} />
+                <meshBasicMaterial color={pin.c} toneMapped={false} />
+              </mesh>
+            </group>
+          );
+        })}
       </group>
 
-      {/* ── Reactive Sliding Rear Blast Doors + Dimly Lit Corridor Vestibule ── */}
-      <group position={[0, 0, 9.05]}>
+      {/* ── Reactive Sliding Rear Blast Doors (Clickable → Communications Deck) ── */}
+      <group
+        position={[0, 0, 9.05]}
+        onPointerOver={
+          interactive
+            ? (e) => {
+                e.stopPropagation();
+                onHover?.({ label: 'COMMUNICATIONS DECK', code: 'LOC-06', href: '#contact' });
+              }
+            : undefined
+        }
+        onPointerOut={interactive ? () => onHover?.(null) : undefined}
+        onClick={
+          interactive
+            ? (e) => {
+                e.stopPropagation();
+                if (!carrierState.isDragging) onNavigate?.('#contact');
+              }
+            : undefined
+        }
+      >
         {/* Recessed corridor depth behind blast doors */}
         <mesh position={[0, 1.9, 1.8]}>
           <boxGeometry args={[2.8, 3.8, 3.2]} />

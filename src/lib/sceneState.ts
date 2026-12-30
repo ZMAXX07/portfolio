@@ -2,7 +2,7 @@ import type { CarrierLocationId } from '../data/carrier';
 
 /**
  * Shared mutable animation stores so scroll progress, pointer parallax, and
- * Command Carrier first-person exploration never trigger React re-renders per frame.
+ * Command Carrier exploration never trigger React re-renders per frame.
  */
 export const scrollState = {
   heroProgress: 0,
@@ -11,25 +11,31 @@ export const scrollState = {
   pointerY: 0,
 };
 
+export interface HoverTarget {
+  label: string;
+  code: string;
+  href: string; // '#section' or '/work/:slug'
+}
+
 export interface CarrierTelemetry {
   x: number;
   z: number;
   headingDeg: number;
   nearLocation: CarrierLocationId | null;
-  pointerLocked: boolean;
 }
 
 export const carrierState = {
   moveX: 0,
   moveZ: 0,
   x: 0,
-  z: 4.8,
+  z: 3.8,
   yaw: 0,
   pitch: 0.04,
   nearLocation: null as CarrierLocationId | null,
   focusLocation: null as CarrierLocationId | null,
   resetRequested: false,
-  pointerLocked: false,
+  /** Guard so dragging to look around never triggers an accidental 3D click redirect */
+  isDragging: false,
   onTelemetry: null as ((t: CarrierTelemetry) => void) | null,
 };
 

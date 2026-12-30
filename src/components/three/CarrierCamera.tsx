@@ -14,15 +14,14 @@ interface CarrierCameraProps {
 const INTRO_START_POS = new THREE.Vector3(-0.3, 3.55, 8.2);
 const TITLE_POS = new THREE.Vector3(-0.9, 2.55, 6.8);
 const TITLE_LOOK = new THREE.Vector3(0.45, 1.9, -9.2);
-const EXPLORE_SPAWN = new THREE.Vector3(0, 1.66, 4.6);
+const EXPLORE_SPAWN = new THREE.Vector3(0, 1.66, 3.8);
 const EYE_HEIGHT = 1.66;
 
 /**
- * Smooth multi-mode camera for THE COMMAND CARRIER:
- * - TITLE mode: Heroic wide establishing shot framing canopy, planet, globe & consoles.
- * - FOCUS mode: Smooth cinematic glide to any selected carrier station.
- * - EXPLORE mode: First-person WASD/Arrow/D-pad walking across the bridge deck
- *   with collision clamping, click-drag look, AND optional Pointer Lock ([L]).
+ * Multi-mode unlocked camera for THE COMMAND CARRIER.
+ * NEVER locks the mouse pointer — visitors keep full cursor freedom to click
+ * directly on 3D stations, mission pins, consoles, doors, and HUD buttons.
+ * Dragging (> 6px movement) orbits the view; a clean click triggers selection.
  */
 export function CarrierCamera({
   mode,
@@ -32,7 +31,8 @@ export function CarrierCamera({
 }: CarrierCameraProps) {
   const { camera, gl } = useThree();
   const keysRef = useRef<Set<string>>(new Set());
-  const draggingRef = useRef(false);
+  const pointerDownRef = useRef(false);
+  const downPosRef = useRef({ x: 0, y: 0 });
   const lastPtrRef = useRef({ x: 0, y: 0 });
   const lookTargetRef = useRef({ yaw: 0, pitch: 0.04 });
   const lookCurrentRef = useRef({ yaw: 0, pitch: 0.04 });
@@ -65,17 +65,25 @@ export function CarrierCamera({
       glideDoneRef.current = false;
       carrierState.x = EXPLORE_SPAWN.x;
       carrierState.z = EXPLORE_SPAWN.z;
+      carrierState.nearLocation = null;
+      carrierState.isDragging = false;
+      lastNearRef.current = null;
+      carrierState.onTelemetry?.({
+        x: EXPLORE_SPAWN.x,
+        z: EXPLORE_SPAWN.z,
+        headingDeg: 0,
+        nearLocation: null,
+      });
     } else {
       glideDoneRef.current = false;
       keysRef.current.clear();
       carrierState.nearLocation = null;
-      if (document.pointerLockElement === gl.domElement) {
-        document.exitPointerLock?.();
-      }
+      carrierState.isDragging = false;
+      lastNearRef.current = null;
     }
-  }, [mode, gl]);
+  }, [mode]);
 
-  // Keyboard, Drag-Look, and Optional Pointer Lock ([L]) listeners
+  // Keyboard movement + unlocked click-drag look (NO pointer lock ever!)
   useEffect(() => {
     if (mode !== 'explore') return;
     const canvas = gl.domElement;
@@ -98,36 +106,27 @@ export function CarrierCamera({
         keysRef.current.add(code);
       } else if (code === 'KeyR') {
         carrierState.resetRequested = true;
-      } else if (code === 'KeyL') {
-        if (document.pointerLockElement === canvas) {
-          document.exitPointerLock?.();
-        } else {
-          canvas.requestPointerLock?.();
-        }
       }
     };
 
     const onKeyUp = (e: KeyboardEvent) => keysRef.current.delete(e.code);
 
     const onPointerDown = (e: PointerEvent) => {
-      draggingRef.current = true;
+      pointerDownRef.current = true;
+      carrierState.isDragging = false;
+      downPosRef.current = { x: e.clientX, y: e.clientY };
       lastPtrRef.current = { x: e.clientX, y: e.clientY };
-      if (!document.pointerLockElement) {
-        canvas.setPointerCapture?.(e.pointerId);
-      }
     };
 
     const onPointerMove = (e: PointerEvent) => {
-      if (document.pointerLockElement === canvas) {
-        lookTargetRef.current.yaw -= e.movementX * 0.0026;
-        lookTargetRef.current.pitch = THREE.MathUtils.clamp(
-          lookTargetRef.current.pitch - e.movementY * 0.0026,
-          -0.48,
-          0.56
-        );
-        return;
+      if (!pointerDownRef.current) return;
+      const totalMoved = Math.hypot(
+        e.clientX - downPosRef.current.x,
+        e.clientY - downPosRef.current.y
+      );
+      if (totalMoved > 6) {
+        carrierState.isDragging = true;
       }
-      if (!draggingRef.current) return;
       const dx = e.clientX - lastPtrRef.current.x;
       const dy = e.clientY - lastPtrRef.current.y;
       lastPtrRef.current = { x: e.clientX, y: e.clientY };
@@ -140,24 +139,23 @@ export function CarrierCamera({
       );
     };
 
-    const onPointerUp = (e: PointerEvent) => {
-      draggingRef.current = false;
-      canvas.releasePointerCapture?.(e.pointerId);
-    };
-
-    const onLockChange = () => {
-      carrierState.pointerLocked = document.pointerLockElement === canvas;
+    const onPointerUp = () => {
+      pointerDownRef.current = false;
+      // Clear drag flag after the browser's click event fires
+      window.setTimeout(() => {
+        carrierState.isDragging = false;
+      }, 40);
     };
 
     const onBlur = () => {
       keysRef.current.clear();
-      draggingRef.current = false;
+      pointerDownRef.current = false;
+      carrierState.isDragging = false;
     };
 
     window.addEventListener('keydown', onKeyDown, { passive: false });
     window.addEventListener('keyup', onKeyUp);
     window.addEventListener('blur', onBlur);
-    document.addEventListener('pointerlockchange', onLockChange);
     canvas.addEventListener('pointerdown', onPointerDown);
     window.addEventListener('pointermove', onPointerMove, { passive: true });
     window.addEventListener('pointerup', onPointerUp);
@@ -167,7 +165,6 @@ export function CarrierCamera({
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('keyup', onKeyUp);
       window.removeEventListener('blur', onBlur);
-      document.removeEventListener('pointerlockchange', onLockChange);
       canvas.removeEventListener('pointerdown', onPointerDown);
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerup', onPointerUp);
@@ -180,7 +177,6 @@ export function CarrierCamera({
     const delta = Math.min(rawDelta, 0.05);
     const t = state.clock.getElapsedTime();
 
-    // TITLE / PRESET LOCATION CAMERA GLIDE
     if (mode === 'title') {
       const preset = focusLocation
         ? CARRIER_LOCATIONS.find((l) => l.id === focusLocation)
@@ -210,7 +206,6 @@ export function CarrierCamera({
       return;
     }
 
-    // RESET SPAWN (R key)
     if (carrierState.resetRequested) {
       carrierState.resetRequested = false;
       posRef.current.copy(EXPLORE_SPAWN);
@@ -218,7 +213,6 @@ export function CarrierCamera({
       velRef.current.set(0, 0);
     }
 
-    // FIRST-PERSON WALKING CONTROLS
     let fwd = carrierState.moveZ;
     let right = carrierState.moveX;
     const keys = keysRef.current;
@@ -259,11 +253,9 @@ export function CarrierCamera({
       let nx = posRef.current.x + velRef.current.x * delta;
       let nz = posRef.current.z + velRef.current.y * delta;
 
-      // Bridge deck bounds
       nx = THREE.MathUtils.clamp(nx, -6.2, 6.2);
       nz = THREE.MathUtils.clamp(nz, -7.2, 7.6);
 
-      // Keep clear of central dais console (0, -1.6)
       const cdx = nx;
       const cdz = nz + 1.6;
       const cd = Math.hypot(cdx, cdz);
@@ -272,10 +264,10 @@ export function CarrierCamera({
         nz = -1.6 + (cdz / cd) * 2.25;
       }
 
-      // Keep clear of starboard hologlobe (4.5, -4.1) and port tactical table (-4.5, -4.1)
       for (const [px, pz, minR] of [
         [4.5, -4.1, 1.85],
         [-4.5, -4.1, 1.85],
+        [3.4, -1.1, 1.05],
       ] as const) {
         const dx = nx - px;
         const dz = nz - pz;
@@ -308,9 +300,8 @@ export function CarrierCamera({
     quatRef.current.setFromEuler(eulerRef.current);
     camera.quaternion.slerp(quatRef.current, reducedMotion ? 1 : Math.min(1, delta * 11));
 
-    // Proximity station detection
     let nearest: CarrierLocationId | null = null;
-    let bestD = 3.2;
+    let bestD = 2.45;
     for (const loc of CARRIER_LOCATIONS) {
       if (loc.id === 'bridge') continue;
       const d = Math.hypot(posRef.current.x - loc.position[0], posRef.current.z - loc.position[2]);
@@ -334,7 +325,6 @@ export function CarrierCamera({
         z: posRef.current.z,
         headingDeg: Math.round((deg + 360) % 360),
         nearLocation: nearest,
-        pointerLocked: carrierState.pointerLocked,
       });
     }
   });

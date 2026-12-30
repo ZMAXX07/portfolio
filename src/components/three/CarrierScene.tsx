@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useState } from 'react';
+import { Suspense, useCallback, useEffect, useState } from 'react';
 import { Canvas } from '@react-three/fiber';
-import { Environment, Lightformer } from '@react-three/drei';
+import { ContactShadows, Environment, Lightformer } from '@react-three/drei';
 import { EffectComposer, Bloom, Vignette, ToneMapping } from '@react-three/postprocessing';
 import { ToneMappingMode } from 'postprocessing';
 import * as THREE from 'three';
@@ -9,6 +9,7 @@ import { CarrierCamera } from './CarrierCamera';
 import { CarrierFallback } from './CarrierFallback';
 import { CanvasErrorBoundary } from './CanvasErrorBoundary';
 import type { CarrierLocationId } from '../../data/carrier';
+import type { HoverTarget } from '../../lib/sceneState';
 
 interface CarrierSceneProps {
   mode: 'title' | 'explore';
@@ -16,6 +17,8 @@ interface CarrierSceneProps {
   compact?: boolean;
   active: boolean;
   reducedMotion?: boolean;
+  onSelectTarget?: (href: string) => void;
+  onHoverTarget?: (target: HoverTarget | null) => void;
 }
 
 /**
@@ -29,9 +32,26 @@ export default function CarrierScene({
   compact = false,
   active,
   reducedMotion = false,
+  onSelectTarget,
+  onHoverTarget,
 }: CarrierSceneProps) {
   const [contextLost, setContextLost] = useState(false);
   const [tabVisible, setTabVisible] = useState(true);
+  const [isHovering, setIsHovering] = useState(false);
+
+  const handleHover = useCallback(
+    (target: HoverTarget | null) => {
+      setIsHovering(Boolean(target));
+      onHoverTarget?.(target);
+    },
+    [onHoverTarget]
+  );
+
+  useEffect(() => {
+    if (mode !== 'explore') {
+      setIsHovering(false);
+    }
+  }, [mode]);
 
   useEffect(() => {
     const onVis = () => setTabVisible(!document.hidden);
@@ -60,7 +80,11 @@ export default function CarrierScene({
     <CanvasErrorBoundary fallback={<CarrierFallback animated={!reducedMotion} exploring={mode === 'explore'} />}>
       <div
         className={`h-full w-full ${
-          mode === 'explore' ? 'cursor-grab active:cursor-grabbing touch-none' : ''
+          mode === 'explore'
+            ? isHovering
+              ? 'cursor-pointer touch-none'
+              : 'cursor-grab active:cursor-grabbing touch-none'
+            : ''
         }`}
         aria-label={mode === 'explore' ? 'Interactive 3D Command Carrier Bridge' : undefined}
         aria-hidden={mode !== 'explore'}
@@ -102,34 +126,55 @@ export default function CarrierScene({
           <pointLight position={[-6.4, 3.8, -1.2]} intensity={8} distance={11} decay={2} color="#F08C2E" />
           <pointLight position={[6.4, 3.8, -1.2]} intensity={8} distance={11} decay={2} color="#F08C2E" />
 
-          <Environment resolution={128} frames={1}>
-            <Lightformer
-              form="rect"
-              intensity={2.6}
-              color="#DCEBF8"
-              position={[0, 5, -10]}
-              scale={[14, 5, 1]}
-              target={[0, 0, 0]}
-            />
-            <Lightformer
-              form="rect"
-              intensity={1.5}
-              color="#6AB8E0"
-              position={[6, 2, -3]}
-              rotation={[0, -Math.PI / 2, 0]}
-              scale={[8, 3, 1]}
-            />
-            <Lightformer
-              form="rect"
-              intensity={1.25}
-              color="#F08C2E"
-              position={[-6, 1.5, 2]}
-              rotation={[0, Math.PI / 2, 0]}
-              scale={[6, 2, 1]}
-            />
-          </Environment>
+          {/* Real photographed Poly Haven CC0 studio HDRI for authentic metallic reflections */}
+          <Suspense
+            fallback={
+              <Environment resolution={128} frames={1}>
+                <Lightformer
+                  form="rect"
+                  intensity={2.6}
+                  color="#DCEBF8"
+                  position={[0, 5, -10]}
+                  scale={[14, 5, 1]}
+                  target={[0, 0, 0]}
+                />
+                <Lightformer
+                  form="rect"
+                  intensity={1.4}
+                  color="#6AB8E0"
+                  position={[6, 2, -3]}
+                  rotation={[0, -Math.PI / 2, 0]}
+                  scale={[8, 3, 1]}
+                />
+              </Environment>
+            }
+          >
+            <Environment files="/hdri/studio_small_09_1k.hdr" environmentIntensity={0.58} />
+          </Suspense>
 
-          <CommandBridge compact={compact} active={running} />
+          {/* Baked once contact shadows grounding dais, tables, chairs & helmet pedestal */}
+          {!compact && (
+            <ContactShadows
+              position={[0, 0.015, -2.0]}
+              opacity={0.45}
+              scale={18}
+              blur={2.4}
+              far={4.2}
+              resolution={256}
+              frames={1}
+              color="#02050A"
+            />
+          )}
+
+          <Suspense fallback={null}>
+            <CommandBridge
+              compact={compact}
+              active={running}
+              interactive={mode === 'explore'}
+              onNavigate={onSelectTarget}
+              onHover={handleHover}
+            />
+          </Suspense>
           <CarrierCamera
             mode={mode}
             focusLocation={focusLocation}

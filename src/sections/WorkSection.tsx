@@ -63,21 +63,21 @@ export function WorkSection() {
     <section
       id="work"
       aria-labelledby="work-heading"
-      className="relative bg-void text-ink-primary py-20 sm:py-28 lg:py-32"
+      className="cine-scene relative z-10 bg-[#0F1923]/60 text-ink-primary backdrop-blur-[1px] py-20 sm:py-28 lg:py-32"
     >
-      <div className="bg-carrier-grid pointer-events-none absolute inset-0 opacity-45" aria-hidden="true" />
+      <div className="bg-carrier-grid pointer-events-none absolute inset-0 opacity-[0.14]" aria-hidden="true" />
 
-      <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-16">
+      <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         {/* Sector Header */}
         <div className="mb-10 flex flex-col gap-6 border-b border-grid pb-8 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <p className="mb-3 font-mono text-[11px] tracking-[0.18em] uppercase">
-              <span className="mr-2 bg-signal px-2 py-0.5 font-semibold text-void">LOC-02</span>
-              <span className="text-sage">MISSION OPERATIONS</span>
+              <span className="mr-2 bg-signal px-2 py-0.5 font-semibold text-void">LOC-03</span>
+              <span className="text-sage">MISSION HANGAR</span>
             </p>
             <h2
               id="work-heading"
-              className="reveal-up font-display text-[clamp(2.75rem,6vw,5.25rem)] font-extrabold leading-[0.88] tracking-[0.01em] uppercase"
+              className="val-reveal font-display text-[clamp(2.75rem,6vw,5.25rem)] font-extrabold leading-[0.88] tracking-[0.01em] uppercase"
             >
               Select Mission
             </h2>
@@ -91,11 +91,13 @@ export function WorkSection() {
               return (
                 <button
                   key={f.key}
+                  id={`mission-tab-${f.key}`}
                   type="button"
                   role="tab"
                   aria-selected={isSelected}
+                  aria-controls="mission-list-panel"
                   onClick={() => handleFilter(f.key)}
-                  className={`inline-flex min-h-[38px] items-center gap-2 border px-3 py-1.5 font-mono text-[10px] tracking-[0.12em] uppercase transition-colors cursor-pointer ${
+                  className={`inline-flex min-h-[42px] items-center gap-2 border px-3.5 py-1.5 font-mono text-[10px] tracking-[0.12em] uppercase transition-colors cursor-pointer ${
                     isSelected
                       ? 'border-signal bg-signal text-void font-semibold'
                       : 'border-grid bg-surface text-ink-secondary hover:border-sage hover:text-ink-primary'
@@ -112,7 +114,12 @@ export function WorkSection() {
         </div>
 
         {/* Split-View Mission Select Console */}
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
+        <div
+          id="mission-list-panel"
+          role="tabpanel"
+          aria-labelledby={`mission-tab-${filter}`}
+          className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10"
+        >
           {/* LEFT: Selectable Mission Index (01–07) */}
           <div
             className="flex flex-col border-y border-grid divide-y divide-grid lg:col-span-5"

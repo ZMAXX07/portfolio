@@ -59,10 +59,21 @@ export function setSmoothScrollPaused(paused: boolean): void {
   }
 }
 
-export function scrollToTarget(target: string | number, immediate = false): void {
+export function scrollToTarget(target: string | number, immediate = false, updateHash = true): void {
   if (typeof window === 'undefined') return;
   const isReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const instant = immediate || isReduced;
+
+  if (updateHash) {
+    if (typeof target === 'string' && target.startsWith('#')) {
+      const nextHash = target === '#top' ? '' : target;
+      if (window.location.hash !== nextHash) {
+        window.history.pushState(null, '', nextHash || window.location.pathname);
+      }
+    } else if (target === 0 && window.location.hash) {
+      window.history.pushState(null, '', window.location.pathname);
+    }
+  }
 
   if (activeLenis) {
     if (typeof target === 'number') {

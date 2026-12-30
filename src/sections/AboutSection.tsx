@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { PROFILE } from '../data/profile';
 
 /**
- * LOC-01 // PLAYER QUARTERS — Command Carrier Crew Profile & Background.
+ * LOC-05 // PLAYER QUARTERS — Command Carrier Crew Profile & Background.
  */
 export function AboutSection() {
   const [imageError, setImageError] = useState(false);
@@ -11,21 +11,21 @@ export function AboutSection() {
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="relative border-t border-grid bg-surface text-ink-primary py-20 sm:py-28 lg:py-32"
+      className="cine-scene relative z-10 bg-[#0F1923]/62 text-ink-primary backdrop-blur-[1px] py-20 sm:py-28 lg:py-32"
     >
-      <div className="bg-carrier-grid pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
+      <div className="bg-carrier-grid pointer-events-none absolute inset-0 opacity-[0.12]" aria-hidden="true" />
 
       <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         {/* Sector Header */}
         <div className="mb-12 flex flex-col gap-4 border-b border-grid pb-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="mb-3 font-mono text-[11px] tracking-[0.18em] uppercase">
-              <span className="mr-2 bg-signal px-2 py-0.5 font-semibold text-void">LOC-01</span>
+              <span className="mr-2 bg-signal px-2 py-0.5 font-semibold text-void">LOC-05</span>
               <span className="text-sage">PLAYER QUARTERS</span>
             </p>
             <h2
               id="about-heading"
-              className="reveal-up font-display text-[clamp(2.75rem,6vw,5rem)] font-extrabold leading-[0.88] uppercase"
+              className="val-reveal font-display text-[clamp(2.75rem,6vw,5rem)] font-extrabold leading-[0.88] uppercase"
             >
               Player Profile
             </h2>
@@ -49,23 +49,23 @@ export function AboutSection() {
                   <span className="text-sage">ACTIVE</span>
                 </div>
 
-                <div className="relative aspect-[3/4] w-full overflow-hidden bg-void">
+                <div className="relative aspect-square w-full overflow-hidden bg-void">
                   {!imageError ? (
                     <picture>
                       <source
                         type="image/webp"
-                        srcSet="/images/aslam-hussain-portrait-480.webp 480w, /images/aslam-hussain-portrait.webp 768w"
+                        srcSet="/images/aslam-hussain-portrait-480.webp 480w, /images/aslam-hussain-portrait.webp 720w"
                         sizes="(max-width: 767px) 90vw, (max-width: 1023px) 380px, 30vw"
                       />
                       <img
                         src="/images/aslam-hussain-portrait.jpg"
-                        alt="Portrait of Shaik Mahammad Aslam Hussain wearing a navy three-piece suit outdoors"
-                        width={768}
-                        height={1024}
+                        alt="Half-length portrait of Shaik Mahammad Aslam Hussain in a navy three-piece suit"
+                        width={720}
+                        height={720}
                         loading="lazy"
                         decoding="async"
                         onError={() => setImageError(true)}
-                        className="h-full w-full object-cover object-[50%_18%]"
+                        className="h-full w-full object-cover object-top"
                       />
                     </picture>
                   ) : (
@@ -75,6 +75,10 @@ export function AboutSection() {
                       </span>
                     </div>
                   )}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#0F1923]/75 to-transparent"
+                  />
                 </div>
 
                 <dl className="divide-y divide-grid border-t border-grid font-mono text-[11px]">

@@ -51,18 +51,18 @@ export const PROFILE = {
 } as const;
 
 export const NAV_ITEMS = [
-  { id: 'about', index: '01', label: 'PROFILE', sectorName: 'PLAYER PROFILE' },
-  { id: 'work', index: '02', label: 'MISSIONS', sectorName: 'MISSION DATABASE' },
-  { id: 'capabilities', index: '03', label: 'ARSENAL', sectorName: 'TECH ARSENAL' },
-  { id: 'experience', index: '04', label: 'HISTORY', sectorName: 'CAREER LOG' },
-  { id: 'contact', index: '05', label: 'COMMS', sectorName: 'CONTACT TERMINAL' },
+  { id: 'about', index: '05', label: 'QUARTERS', sectorName: 'PLAYER QUARTERS' },
+  { id: 'work', index: '03', label: 'HANGAR', sectorName: 'MISSION HANGAR' },
+  { id: 'capabilities', index: '04', label: 'ARMORY', sectorName: 'TECHNOLOGY ARMORY' },
+  { id: 'experience', index: '05B', label: 'RECORD', sectorName: 'SERVICE RECORD' },
+  { id: 'contact', index: '06', label: 'COMMS', sectorName: 'COMMUNICATIONS DECK' },
 ] as const;
 
 export const SECTION_INDEX_ITEMS = [
-  { id: 'top', index: '00', label: 'ATRIUM' },
-  { id: 'about', index: '01', label: 'PROFILE' },
-  { id: 'work', index: '02', label: 'MISSIONS' },
-  { id: 'capabilities', index: '03', label: 'ARSENAL' },
-  { id: 'experience', index: '04', label: 'HISTORY' },
-  { id: 'contact', index: '05', label: 'COMMS' },
+  { id: 'top', index: '02', label: 'BRIDGE' },
+  { id: 'work', index: '03', label: 'HANGAR' },
+  { id: 'capabilities', index: '04', label: 'ARMORY' },
+  { id: 'about', index: '05', label: 'QUARTERS' },
+  { id: 'experience', index: '05B', label: 'RECORD' },
+  { id: 'contact', index: '06', label: 'COMMS' },
 ] as const;

@@ -24,20 +24,20 @@ export function CapabilitiesSection() {
     <section
       id="capabilities"
       aria-labelledby="capabilities-heading"
-      className="relative border-t border-grid bg-surface text-ink-primary py-20 sm:py-28 lg:py-32"
+      className="cine-scene relative z-10 bg-[#16222E]/60 text-ink-primary backdrop-blur-[1px] py-20 sm:py-28 lg:py-32"
     >
-      <div className="bg-carrier-grid pointer-events-none absolute inset-0 opacity-65" aria-hidden="true" />
+      <div className="bg-carrier-grid pointer-events-none absolute inset-0 opacity-[0.14]" aria-hidden="true" />
 
-      <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-16">
+      <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <div className="mb-10 flex flex-col gap-5 border-b border-grid pb-8 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <p className="mb-3 font-mono text-[11px] tracking-[0.18em] uppercase">
-              <span className="mr-2 bg-signal px-2 py-0.5 font-semibold text-void">LOC-03</span>
+              <span className="mr-2 bg-signal px-2 py-0.5 font-semibold text-void">LOC-04</span>
               <span className="text-sage">TECHNOLOGY ARMORY</span>
             </p>
             <h2
               id="capabilities-heading"
-              className="reveal-up font-display text-[clamp(2.75rem,6vw,5.25rem)] font-extrabold leading-[0.88] tracking-[0.01em] uppercase"
+              className="val-reveal font-display text-[clamp(2.75rem,6vw,5.25rem)] font-extrabold leading-[0.88] tracking-[0.01em] uppercase"
             >
               System Loadout
             </h2>
@@ -55,11 +55,13 @@ export function CapabilitiesSection() {
           aria-label="Technology arsenal bays"
         >
           <button
+            id="armory-tab-ALL"
             type="button"
             role="tab"
             aria-selected={activeCode === 'ALL'}
+            aria-controls="armory-loadout-panel"
             onClick={() => setActiveCode('ALL')}
-            className={`min-h-[40px] border px-4 py-2 font-mono text-[11px] tracking-[0.12em] uppercase transition-colors cursor-pointer ${
+            className={`min-h-[44px] border px-4 py-2 font-mono text-[11px] tracking-[0.12em] uppercase transition-colors cursor-pointer ${
               activeCode === 'ALL'
                 ? 'border-signal bg-signal text-void font-semibold'
                 : 'border-grid bg-void text-ink-secondary hover:border-sage hover:text-ink-primary'
@@ -73,11 +75,13 @@ export function CapabilitiesSection() {
             return (
               <button
                 key={g.code}
+                id={`armory-tab-${g.code}`}
                 type="button"
                 role="tab"
                 aria-selected={active}
+                aria-controls="armory-loadout-panel"
                 onClick={() => setActiveCode(g.code)}
-                className={`min-h-[40px] border px-4 py-2 font-mono text-[11px] tracking-[0.1em] uppercase transition-colors cursor-pointer ${
+                className={`min-h-[44px] border px-4 py-2 font-mono text-[11px] tracking-[0.1em] uppercase transition-colors cursor-pointer ${
                   active
                     ? 'border-signal bg-signal text-void font-semibold'
                     : 'border-grid bg-void text-ink-secondary hover:border-sage hover:text-ink-primary'
@@ -96,6 +100,9 @@ export function CapabilitiesSection() {
         <AnimatePresence mode="wait">
           <m.div
             key={activeCode}
+            id="armory-loadout-panel"
+            role="tabpanel"
+            aria-labelledby={`armory-tab-${activeCode}`}
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -4 }}

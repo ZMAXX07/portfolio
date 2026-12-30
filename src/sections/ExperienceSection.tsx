@@ -2,27 +2,27 @@ import { TIMELINE_ENTRIES } from '../data/timeline';
 import { CREDENTIALS } from '../data/credentials';
 
 /**
- * LOC-04 // SERVICE RECORD — Command Carrier Graphite Timeline & Credentials.
+ * LOC-05B // SERVICE RECORD — Command Carrier Graphite Timeline & Credentials.
  */
 export function ExperienceSection() {
   return (
     <section
       id="experience"
       aria-labelledby="experience-heading"
-      className="relative border-t border-grid bg-void text-ink-primary py-20 sm:py-28 lg:py-32"
+      className="cine-scene relative z-10 border-t border-grid/55 bg-[#16222E]/60 text-ink-primary backdrop-blur-[1px] py-20 sm:py-28 lg:py-32"
     >
-      <div className="bg-carrier-grid pointer-events-none absolute inset-0 opacity-45" aria-hidden="true" />
+      <div className="bg-carrier-grid pointer-events-none absolute inset-0 opacity-[0.12]" aria-hidden="true" />
 
       <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <div className="mb-12 flex flex-col gap-4 border-b border-grid pb-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="mb-3 font-mono text-[11px] tracking-[0.18em] uppercase">
-              <span className="mr-2 bg-signal px-2 py-0.5 font-semibold text-void">LOC-04</span>
+              <span className="mr-2 bg-signal px-2 py-0.5 font-semibold text-void">LOC-05B</span>
               <span className="text-sage">SERVICE RECORD</span>
             </p>
             <h2
               id="experience-heading"
-              className="reveal-up font-display text-[clamp(2.75rem,6vw,5rem)] font-extrabold leading-[0.88] uppercase"
+              className="val-reveal font-display text-[clamp(2.75rem,6vw,5rem)] font-extrabold leading-[0.88] uppercase"
             >
               Career Log
             </h2>

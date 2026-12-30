@@ -1,4 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
+import { useLocation } from 'wouter';
 import { AnimatePresence } from 'motion/react';
 import * as m from 'motion/react-m';
 import {
@@ -7,61 +8,54 @@ import {
   ArrowRight,
   ArrowUp,
   ArrowUpRight,
-  Award,
-  Code2,
-  FolderKanban,
-  Lock,
-  Mail,
+  MousePointerClick,
   Play,
-  RotateCcw,
-  User,
 } from 'lucide-react';
 import { PROFILE } from '../data/profile';
 import { CARRIER_LOCATIONS, DECK_NAV_LOCATIONS, type CarrierLocation, type CarrierLocationId } from '../data/carrier';
 import { useInViewport } from '../hooks/useInViewport';
 import { useMediaQuery } from '../hooks/useMediaQuery';
 import { useReducedMotion } from '../hooks/useReducedMotion';
-import { carrierState, EASE_EDITORIAL, getDeviceTier, scrollState, supportsWebGL } from '../lib/sceneState';
+import {
+  carrierState,
+  EASE_EDITORIAL,
+  getDeviceTier,
+  scrollState,
+  supportsWebGL,
+  type HoverTarget,
+} from '../lib/sceneState';
 import { carrierAudio } from '../lib/carrierAudio';
 import { scrollToTarget, setSmoothScrollPaused } from '../lib/scroll';
-import { CarrierFallback } from '../components/three/CarrierFallback';
+import { BlenderCarrierFallback } from '../components/three/BlenderCarrierFallback';
 
-const CarrierScene = lazy(() => import('../components/three/CarrierScene'));
+const BlenderCarrierScene = lazy(() => import('../components/three/BlenderCarrierScene'));
 
 interface HeroSectionProps {
   exploreSignal?: number;
   onExploreChange?: (exploring: boolean) => void;
 }
 
-const LOCATION_ICONS = {
-  quarters: User,
-  missions: FolderKanban,
-  armory: Code2,
-  record: Award,
-  comms: Mail,
-} as const;
-
 export function HeroSection({ exploreSignal = 0, onExploreChange }: HeroSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
-  const inView = useInViewport(sectionRef, '80px');
+  useInViewport(sectionRef, '80px');
   const isMobile = useMediaQuery('(max-width: 767px)');
-  const isCoarsePointer = useMediaQuery('(pointer: coarse)');
   const reduced = useReducedMotion();
 
+  const [, setLocation] = useLocation();
   const [enable3D, setEnable3D] = useState(false);
   const [mode, setMode] = useState<'title' | 'explore'>('title');
   const [focusLocation, setFocusLocation] = useState<CarrierLocationId | null>(null);
   const [nearLocation, setNearLocation] = useState<CarrierLocation | null>(null);
-  const [pointerLocked, setPointerLocked] = useState(false);
+  const [hoverTarget, setHoverTarget] = useState<HoverTarget | null>(null);
   const [fallbackIdx, setFallbackIdx] = useState(0);
-
-  const coordsRef = useRef<HTMLSpanElement>(null);
-  const headingRef = useRef<HTMLSpanElement>(null);
 
   // Trigger explore mode when user clicks EXPLORE in top Header
   useEffect(() => {
     if (exploreSignal > 0) {
       window.scrollTo({ top: 0, behavior: 'auto' });
+      setNearLocation(null);
+      setHoverTarget(null);
+      carrierState.nearLocation = null;
       setFocusLocation(null);
       setMode('explore');
     }
@@ -95,7 +89,8 @@ export function HeroSection({ exploreSignal = 0, onExploreChange }: HeroSectionP
       document.body.style.overflow = 'hidden';
 
       const onKey = (e: KeyboardEvent) => {
-        if (e.key === 'Escape' && !document.pointerLockElement) {
+        if (e.key === 'Escape') {
+          setHoverTarget(null);
           setMode('title');
         }
       };
@@ -113,13 +108,6 @@ export function HeroSection({ exploreSignal = 0, onExploreChange }: HeroSectionP
 
   useEffect(() => {
     carrierState.onTelemetry = (t) => {
-      if (coordsRef.current) {
-        coordsRef.current.textContent = `X ${t.x >= 0 ? '+' : ''}${t.x.toFixed(1)}  Z ${t.z >= 0 ? '+' : ''}${t.z.toFixed(1)}`;
-      }
-      if (headingRef.current) {
-        headingRef.current.textContent = `HDG ${String(t.headingDeg).padStart(3, '0')}°`;
-      }
-      setPointerLocked(t.pointerLocked);
       setNearLocation((prev) => {
         if ((prev?.id ?? null) === t.nearLocation) return prev;
         return t.nearLocation ? CARRIER_LOCATIONS.find((l) => l.id === t.nearLocation) ?? null : null;
@@ -133,8 +121,24 @@ export function HeroSection({ exploreSignal = 0, onExploreChange }: HeroSectionP
   const enterSection = useCallback((selector: string) => {
     setMode('title');
     setFocusLocation(null);
+    setHoverTarget(null);
     window.setTimeout(() => scrollToTarget(selector), 80);
   }, []);
+
+  const handleSelectTarget = useCallback(
+    (href: string) => {
+      carrierAudio.playConfirm();
+      setMode('title');
+      setFocusLocation(null);
+      setHoverTarget(null);
+      if (href.startsWith('/')) {
+        setLocation(href);
+      } else {
+        window.setTimeout(() => scrollToTarget(href), 80);
+      }
+    },
+    [setLocation]
+  );
 
   const setMove = (axis: 'x' | 'z', value: number) => {
     if (axis === 'x') carrierState.moveX = value;
@@ -142,41 +146,48 @@ export function HeroSection({ exploreSignal = 0, onExploreChange }: HeroSectionP
   };
 
   const exploring = mode === 'explore';
-  const showTouch = exploring && enable3D && (isMobile || isCoarsePointer);
+  const usingLegacy3D = enable3D;
+  const showTouch = false;
 
   return (
     <section
       id="top"
       ref={sectionRef}
       aria-label="PLAYER 01 — The Command Carrier"
-      className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden bg-void"
+      className="relative flex min-h-[100svh] flex-col justify-between bg-transparent"
     >
-      {/* Full-bleed 3D Command Carrier Bridge / Instant SVG Fallback */}
-      <div className="absolute inset-0 z-0">
+      {/* Persistent Fixed Full-Page 3D Scroll-Driven Canvas (stays live across LOC-01 -> LOC-06!) */}
+      <div
+        className={`fixed inset-0 z-0 ${
+          exploring ? 'pointer-events-auto' : 'pointer-events-none'
+        }`}
+      >
         {enable3D ? (
-          <Suspense fallback={<CarrierFallback animated={!reduced} exploring={exploring} />}>
-            <CarrierScene
+          <Suspense fallback={<BlenderCarrierFallback mode={mode} />}>
+            <BlenderCarrierScene
               mode={mode}
               focusLocation={focusLocation}
               compact={isMobile}
-              active={inView || exploring}
+              active={true}
               reducedMotion={reduced}
+              onSelectTarget={handleSelectTarget}
+              onHoverTarget={setHoverTarget}
             />
           </Suspense>
         ) : (
-          <CarrierFallback animated={!reduced} exploring={exploring} />
+          <BlenderCarrierFallback mode={mode} />
         )}
       </div>
 
-      {/* Atmospheric vignette keeping left title legible & planet vista crystal clear */}
+      {/* Subtle Valorant obsidian-navy gradient keeping left title crisp while 3D animates behind */}
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute inset-0 z-10 transition-opacity duration-500 ${
-          exploring ? 'opacity-15' : 'opacity-100'
+        className={`pointer-events-none fixed inset-0 z-[1] transition-opacity duration-500 ${
+          exploring ? 'opacity-10' : 'opacity-100'
         }`}
       >
-        <div className="absolute inset-0 bg-gradient-to-r from-[#070A0F]/86 via-[#070A0F]/34 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#070A0F] via-transparent to-[#070A0F]/45" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0F1923]/84 via-[#0F1923]/28 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0F1923]/72 via-transparent to-[#0F1923]/40" />
       </div>
 
       <AnimatePresence mode="wait">
@@ -187,7 +198,7 @@ export function HeroSection({ exploreSignal = 0, onExploreChange }: HeroSectionP
             animate={{ opacity: 1 }}
             exit={reduced ? { opacity: 0 } : { opacity: 0, y: -10 }}
             transition={{ duration: reduced ? 0.1 : 0.36, ease: EASE_EDITORIAL }}
-            className="pointer-events-none relative z-20 flex min-h-[100svh] flex-col justify-between pt-20"
+            className="pointer-events-none relative z-20 flex min-h-[100svh] flex-col justify-between pt-16"
           >
             {/* Middle Hero Lockup + Right Edge Motto */}
             <div className="mx-auto flex w-full max-w-[1440px] flex-1 items-center justify-between px-5 py-8 sm:px-8 lg:px-12">
@@ -213,6 +224,9 @@ export function HeroSection({ exploreSignal = 0, onExploreChange }: HeroSectionP
                     type="button"
                     onClick={() => {
                       carrierAudio.playConfirm();
+                      setNearLocation(null);
+                      setHoverTarget(null);
+                      carrierState.nearLocation = null;
                       setFocusLocation(null);
                       setMode('explore');
                     }}
@@ -241,50 +255,20 @@ export function HeroSection({ exploreSignal = 0, onExploreChange }: HeroSectionP
               </div>
             </div>
 
-            {/* Bottom 5-Tile Bridge Navigation Deck (direct access to every carrier location) */}
-            <div className="pointer-events-auto mx-auto w-full max-w-[1440px] px-4 pb-5 sm:px-8 lg:px-12">
-              <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
-                {DECK_NAV_LOCATIONS.map((loc) => {
-                  const Icon = LOCATION_ICONS[loc.id as keyof typeof LOCATION_ICONS];
-                  return (
-                    <button
-                      key={loc.id}
-                      type="button"
-                      onClick={() => {
-                        carrierAudio.playConfirm();
-                        enterSection(loc.targetSection);
-                      }}
-                      onMouseEnter={() => {
-                        carrierAudio.playTick();
-                        setFocusLocation(loc.id);
-                      }}
-                      onMouseLeave={() => setFocusLocation(null)}
-                      onFocus={() => setFocusLocation(loc.id)}
-                      onBlur={() => setFocusLocation(null)}
-                      className="clip-panel group flex flex-col justify-between gap-3 border border-grid bg-surface/90 px-4 py-3.5 text-left backdrop-blur-md transition-colors hover:border-signal hover:bg-elevated cursor-pointer"
-                    >
-                      <div className="flex items-center justify-between">
-                        <Icon className="h-4 w-4 text-signal" strokeWidth={1.75} />
-                        <span className="font-mono text-[10px] tracking-[0.1em] text-ink-muted font-tabular">
-                          {loc.code}
-                        </span>
-                      </div>
-
-                      <div className="flex items-end justify-between gap-2">
-                        <div>
-                          <p className="font-display text-base font-bold uppercase tracking-wide text-ink-primary group-hover:text-signal transition-colors leading-tight">
-                            {loc.label}
-                          </p>
-                          <p className="font-mono text-[9px] tracking-[0.1em] text-sage uppercase">
-                            {loc.subtitle}
-                          </p>
-                        </div>
-                        <ArrowRight className="h-3.5 w-3.5 shrink-0 text-ink-muted transition-transform group-hover:translate-x-0.5 group-hover:text-signal" />
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
+            {/* Clean minimal scroll cue aligned to the master grid edge */}
+            <div className="pointer-events-auto mx-auto flex w-full max-w-[1440px] items-center justify-between px-5 pb-7 sm:px-8 lg:px-12">
+              <button
+                type="button"
+                onClick={() => enterSection('#work')}
+                className="group inline-flex items-center gap-2.5 font-mono text-[10px] tracking-[0.18em] text-ink-secondary uppercase transition-colors hover:text-ink-primary cursor-pointer"
+              >
+                <span className="h-[1px] w-7 bg-signal transition-all group-hover:w-10" />
+                <span>Scroll to Enter</span>
+                <ArrowDown className="h-3 w-3 text-signal transition-transform group-hover:translate-y-0.5" />
+              </button>
+              <span className="hidden font-mono text-[10px] tracking-[0.16em] text-ink-muted uppercase sm:inline">
+                USV-01 // ORBITAL VIEW
+              </span>
             </div>
           </m.div>
         ) : (
@@ -297,18 +281,14 @@ export function HeroSection({ exploreSignal = 0, onExploreChange }: HeroSectionP
             transition={{ duration: reduced ? 0.1 : 0.3, ease: EASE_EDITORIAL }}
             className="pointer-events-none relative z-20 flex h-[100svh] flex-col justify-between p-4 sm:p-6 lg:p-8"
           >
-            {enable3D && (
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute top-1/2 left-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 border border-sage/65"
-              />
-            )}
-
             {/* Top HUD controls */}
             <div className="flex flex-wrap items-center justify-between gap-2">
               <button
                 type="button"
-                onClick={() => setMode('title')}
+                onClick={() => {
+                  setHoverTarget(null);
+                  setMode('title');
+                }}
                 className="pointer-events-auto inline-flex min-h-[42px] items-center gap-2 border border-grid bg-void/88 px-4 py-2 font-mono text-[11px] tracking-[0.12em] text-ink-primary uppercase backdrop-blur-sm hover:border-signal hover:text-signal cursor-pointer"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
@@ -319,44 +299,20 @@ export function HeroSection({ exploreSignal = 0, onExploreChange }: HeroSectionP
                 <span className="h-1.5 w-1.5 bg-sage" />
                 <span className="text-ink-muted">LOCATION:</span>
                 <span className="text-ink-primary">
-                  {nearLocation ? `${nearLocation.code} / ${nearLocation.label}` : 'LOC-00 / COMMAND BRIDGE'}
+                  {hoverTarget
+                    ? `${hoverTarget.code} / ${hoverTarget.label}`
+                    : nearLocation
+                      ? `${nearLocation.code} / ${nearLocation.label}`
+                      : 'LOC-02 / COMMAND BRIDGE'}
                 </span>
               </div>
 
-              <div className="flex items-center gap-2">
-                {enable3D && !showTouch && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      const canvas = sectionRef.current?.querySelector('canvas');
-                      if (canvas) {
-                        if (document.pointerLockElement === canvas) document.exitPointerLock?.();
-                        else canvas.requestPointerLock?.();
-                      }
-                    }}
-                    className={`pointer-events-auto hidden md:inline-flex min-h-[42px] items-center gap-2 border px-3.5 py-2 font-mono text-[10px] tracking-[0.12em] uppercase backdrop-blur-sm cursor-pointer ${
-                      pointerLocked
-                        ? 'border-sage bg-sage text-void font-semibold'
-                        : 'border-grid bg-void/88 text-ink-secondary hover:border-sage hover:text-sage'
-                    }`}
-                    title="Optional mouse look lock (L)"
-                  >
-                    <Lock className="h-3.5 w-3.5" />
-                    <span>{pointerLocked ? 'Locked [ESC]' : 'Pointer Lock [L]'}</span>
-                  </button>
-                )}
-
-                {enable3D && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      carrierState.resetRequested = true;
-                    }}
-                    className="pointer-events-auto hidden sm:inline-flex min-h-[42px] items-center gap-2 border border-grid bg-void/88 px-3.5 py-2 font-mono text-[10px] tracking-[0.1em] text-ink-secondary uppercase backdrop-blur-sm hover:border-ink-primary hover:text-ink-primary cursor-pointer"
-                  >
-                    <RotateCcw className="h-3.5 w-3.5" />
-                    <span>Reset</span>
-                  </button>
+                <div className="flex items-center gap-2">
+                {usingLegacy3D && (
+                  <div className="hidden md:inline-flex min-h-[42px] items-center gap-2 border border-grid bg-void/85 px-3.5 py-2 font-mono text-[10px] tracking-[0.12em] text-ink-secondary uppercase backdrop-blur-sm">
+                    <MousePointerClick className="h-3.5 w-3.5 text-sage" />
+                    <span>Click stations to open · Drag to look</span>
+                  </div>
                 )}
 
                 <button
@@ -371,7 +327,7 @@ export function HeroSection({ exploreSignal = 0, onExploreChange }: HeroSectionP
             </div>
 
             {/* Non-WebGL / Reduced-Motion Fallback Interactive Deck Console */}
-            {!enable3D && (
+            {!usingLegacy3D && (
               <div className="pointer-events-auto mx-auto my-auto w-full max-w-2xl border border-grid bg-surface/94 p-6 backdrop-blur-md sm:p-8">
                 <p className="font-mono text-[10px] tracking-[0.16em] text-signal uppercase">
                   COMMAND CARRIER // LOCATION DIRECTORY
@@ -413,35 +369,62 @@ export function HeroSection({ exploreSignal = 0, onExploreChange }: HeroSectionP
               </div>
             )}
 
-            {/* Bottom Controls + Proximity Briefing Card + Telemetry */}
+            {/* Bottom Controls + Hover Target / Proximity Briefing Card + Telemetry */}
             <div className="flex flex-col gap-3">
-              <AnimatePresence>
-                {enable3D && nearLocation && (
-                  <m.div
-                    key={nearLocation.id}
-                    initial={{ opacity: 0, y: 12 }}
+              <AnimatePresence mode="wait">
+                {usingLegacy3D && hoverTarget ? (
+                  <m.button
+                    key={`hover-${hoverTarget.code}-${hoverTarget.href}`}
+                    type="button"
+                    onClick={() => handleSelectTarget(hoverTarget.href)}
+                    initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: 8 }}
-                    transition={{ duration: 0.22, ease: EASE_EDITORIAL }}
-                    className="pointer-events-auto mx-auto w-full max-w-lg border border-grid border-l-4 border-l-signal bg-void/92 px-5 py-4 backdrop-blur-md"
+                    exit={{ opacity: 0, y: 6 }}
+                    transition={{ duration: 0.16, ease: EASE_EDITORIAL }}
+                    className="pointer-events-auto mx-auto flex w-full max-w-md items-center justify-between gap-4 border border-signal bg-void/94 px-5 py-3 text-left backdrop-blur-md hover:bg-surface cursor-pointer"
                   >
-                    <p className="font-mono text-[10px] tracking-[0.14em] text-signal uppercase">
-                      {nearLocation.code} // {nearLocation.label}
-                    </p>
-                    <p className="mt-1 font-sans text-xs leading-relaxed text-ink-secondary">
-                      {nearLocation.summary}
-                    </p>
-                    <div className="mt-3 flex justify-end border-t border-grid pt-3">
-                      <button
-                        type="button"
-                        onClick={() => enterSection(nearLocation.targetSection)}
-                        className="clip-cut-sm inline-flex items-center gap-1.5 bg-signal px-4 py-2 font-mono text-[10px] font-semibold tracking-[0.12em] text-void hover:bg-signal-hi uppercase cursor-pointer"
-                      >
-                        <span>Enter {nearLocation.shortLabel}</span>
-                        <ArrowUpRight className="h-3 w-3" />
-                      </button>
+                    <div className="min-w-0">
+                      <p className="font-mono text-[10px] tracking-[0.14em] text-signal uppercase">
+                        {hoverTarget.code} // TARGET LOCKED
+                      </p>
+                      <p className="truncate font-display text-lg font-bold tracking-wide text-ink-primary uppercase">
+                        {hoverTarget.label}
+                      </p>
                     </div>
-                  </m.div>
+                    <span className="clip-cut-sm inline-flex shrink-0 items-center gap-1.5 bg-signal px-3.5 py-2 font-mono text-[10px] font-semibold tracking-[0.12em] text-void uppercase">
+                      <span>Open</span>
+                      <ArrowUpRight className="h-3 w-3" />
+                    </span>
+                  </m.button>
+                ) : (
+                  usingLegacy3D &&
+                  nearLocation && (
+                    <m.div
+                      key={nearLocation.id}
+                      initial={{ opacity: 0, y: 12 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: 8 }}
+                      transition={{ duration: 0.22, ease: EASE_EDITORIAL }}
+                      className="pointer-events-auto mx-auto w-full max-w-lg border border-grid border-l-4 border-l-signal bg-void/92 px-5 py-4 backdrop-blur-md"
+                    >
+                      <p className="font-mono text-[10px] tracking-[0.14em] text-signal uppercase">
+                        {nearLocation.code} // {nearLocation.label}
+                      </p>
+                      <p className="mt-1 font-sans text-xs leading-relaxed text-ink-secondary">
+                        {nearLocation.summary}
+                      </p>
+                      <div className="mt-3 flex justify-end border-t border-grid pt-3">
+                        <button
+                          type="button"
+                          onClick={() => enterSection(nearLocation.targetSection)}
+                          className="clip-cut-sm inline-flex items-center gap-1.5 bg-signal px-4 py-2 font-mono text-[10px] font-semibold tracking-[0.12em] text-void hover:bg-signal-hi uppercase cursor-pointer"
+                        >
+                          <span>Enter {nearLocation.shortLabel}</span>
+                          <ArrowUpRight className="h-3 w-3" />
+                        </button>
+                      </div>
+                    </m.div>
+                  )
                 )}
               </AnimatePresence>
 
@@ -499,7 +482,7 @@ export function HeroSection({ exploreSignal = 0, onExploreChange }: HeroSectionP
                     </button>
                   </div>
                 ) : (
-                  enable3D && (
+                  usingLegacy3D && (
                     <div className="pointer-events-auto hidden md:flex items-center gap-1 border border-grid bg-void/88 p-1 backdrop-blur-sm">
                       {DECK_NAV_LOCATIONS.map((loc) => (
                         <button
@@ -517,14 +500,6 @@ export function HeroSection({ exploreSignal = 0, onExploreChange }: HeroSectionP
                       ))}
                     </div>
                   )
-                )}
-
-                {enable3D && (
-                  <div className="self-end border border-grid bg-void/88 px-3.5 py-2 font-mono text-[10px] tracking-[0.1em] text-ink-muted uppercase font-tabular backdrop-blur-sm">
-                    <span ref={coordsRef} className="text-ink-primary">X +0.0  Z +4.6</span>
-                    <span className="mx-2 text-grid">|</span>
-                    <span ref={headingRef} className="text-sage">HDG 000°</span>
-                  </div>
                 )}
               </div>
             </div>

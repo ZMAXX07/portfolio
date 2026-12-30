@@ -113,6 +113,11 @@ export default function TerminalOverlay({ open, onClose }: TerminalOverlayProps)
       const section = cmd.slice(5).trim();
       const map: Record<string, string> = {
         top: 'top',
+        bridge: 'top',
+        quarters: 'about',
+        hangar: 'work',
+        armory: 'capabilities',
+        record: 'experience',
         atrium: 'top',
         about: 'about',
         profile: 'about',
@@ -132,7 +137,7 @@ export default function TerminalOverlay({ open, onClose }: TerminalOverlayProps)
         setLocation('/');
         window.setTimeout(() => scrollToTarget(`#${resolved}`), 80);
       } else {
-        push('out', 'Valid sectors: atrium, profile, missions, arsenal, history, comms');
+        push('out', 'Valid sectors: bridge, hangar, armory, quarters, record, comms');
       }
       return;
     }

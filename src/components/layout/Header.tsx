@@ -66,6 +66,15 @@ export function Header({ menuOpen, onToggleMenu, onStartExplore, hidden = false 
     onStartExplore?.();
   };
 
+  const goSection = (selector: string) => {
+    if (location !== '/') {
+      setLocation('/');
+      window.setTimeout(() => scrollToTarget(selector), 120);
+      return;
+    }
+    scrollToTarget(selector);
+  };
+
   const isHomeActive = location === '/' && !scrolled;
 
   return (
@@ -76,7 +85,7 @@ export function Header({ menuOpen, onToggleMenu, onStartExplore, hidden = false 
       } ${
         scrolled || menuOpen
           ? 'bg-void/94 border-b border-grid backdrop-blur-md'
-          : 'bg-gradient-to-b from-[#070A0F]/88 to-transparent border-b border-grid/25'
+          : 'bg-gradient-to-b from-[#0F1923]/88 to-transparent border-b border-grid/30'
       }`}
     >
       <a
@@ -86,7 +95,7 @@ export function Header({ menuOpen, onToggleMenu, onStartExplore, hidden = false 
         Skip to content
       </a>
 
-      <div className="mx-auto flex h-full max-w-[1440px] items-center justify-between px-4 sm:px-8 lg:px-12">
+      <div className="mx-auto flex h-full max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-12">
         {/* Brand: Custom AH Geometric Monogram + ASLAM HUSSAIN */}
         <button
           type="button"
@@ -100,17 +109,17 @@ export function Header({ menuOpen, onToggleMenu, onStartExplore, hidden = false 
             fill="none"
             aria-hidden="true"
           >
-            <path d="M2 25L11 3H15L20 17" stroke="#F08C2E" strokeWidth="3.2" strokeLinecap="square" />
-            <line x1="6.5" y1="18" x2="17" y2="18" stroke="#F08C2E" strokeWidth="2.6" />
-            <path d="M22 3V25M33 3V25M22 14H33" stroke="#EEF2F6" strokeWidth="3" strokeLinecap="square" />
+            <path d="M2 25L11 3H15L20 17" stroke="#FF4655" strokeWidth="3.2" strokeLinecap="square" />
+            <line x1="6.5" y1="18" x2="17" y2="18" stroke="#FF4655" strokeWidth="2.6" />
+            <path d="M22 3V25M33 3V25M22 14H33" stroke="#ECE8E1" strokeWidth="3" strokeLinecap="square" />
           </svg>
           <span className="font-display text-lg font-bold tracking-[0.12em] text-ink-primary uppercase whitespace-nowrap">
             {PROFILE.shortName}
           </span>
         </button>
 
-        {/* Center Navigation: HOME | EXPLORE | DIRECT ACCESS */}
-        <nav aria-label="Primary carrier navigation" className="hidden md:flex items-center gap-8">
+        {/* Center Navigation: HOME | Direct Sector Links (lg+) | EXPLORE | DIRECT ACCESS */}
+        <nav aria-label="Primary carrier navigation" className="hidden md:flex items-center gap-6 lg:gap-7">
           <button
             type="button"
             onClick={goHome}
@@ -118,11 +127,29 @@ export function Header({ menuOpen, onToggleMenu, onStartExplore, hidden = false 
               isHomeActive ? 'text-ink-primary' : 'text-ink-secondary hover:text-ink-primary'
             }`}
           >
-            <span>Home</span>
+            <span>Bridge</span>
             {isHomeActive && (
               <span className="absolute inset-x-0 -bottom-1 h-[2px] bg-signal" aria-hidden="true" />
             )}
           </button>
+
+          <div className="hidden lg:flex items-center gap-6 border-x border-grid/50 px-6">
+            {[
+              { label: 'Hangar', href: '#work' },
+              { label: 'Armory', href: '#capabilities' },
+              { label: 'Quarters', href: '#about' },
+              { label: 'Comms', href: '#contact' },
+            ].map((item) => (
+              <button
+                key={item.href}
+                type="button"
+                onClick={() => goSection(item.href)}
+                className="py-1 font-mono text-[11px] font-medium tracking-[0.14em] text-ink-secondary uppercase transition-colors hover:text-ink-primary cursor-pointer"
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
 
           <button
             type="button"
@@ -139,7 +166,7 @@ export function Header({ menuOpen, onToggleMenu, onStartExplore, hidden = false 
             aria-controls="carrier-map-overlay"
             className="relative py-1 font-mono text-[11px] font-medium tracking-[0.16em] text-ink-secondary uppercase transition-colors hover:text-signal cursor-pointer"
           >
-            Direct Access
+            Map
           </button>
         </nav>
 

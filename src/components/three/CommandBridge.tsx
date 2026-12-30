@@ -1,16 +1,20 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
-import { MeshReflectorMaterial } from '@react-three/drei';
+import { MeshReflectorMaterial, useTexture } from '@react-three/drei';
 import * as THREE from 'three';
 import { createCarrierTextures } from './carrierTextures';
 import { PlanetVista } from './PlanetVista';
 import { BridgeMachinery } from './BridgeMachinery';
-import { carrierState } from '../../lib/sceneState';
+import { PilotHelmetDisplay } from './PilotHelmetDisplay';
+import { carrierState, type HoverTarget } from '../../lib/sceneState';
 import { CARRIER_LOCATIONS } from '../../data/carrier';
 
 interface CommandBridgeProps {
   compact?: boolean;
   active: boolean;
+  interactive?: boolean;
+  onNavigate?: (href: string) => void;
+  onHover?: (target: HoverTarget | null) => void;
 }
 
 /** Custom GLSL volumetric light beam sloping from canopy or holo-emitter */
@@ -105,13 +109,70 @@ function BridgeSeat({ position, rotationY }: { position: [number, number, number
  * ice-blue holographic screens, volumetric god-ray light shafts, starboard
  * holographic globe, port tactical table, and 2K sunlit/night planet vista.
  */
-export function CommandBridge({ compact = false, active }: CommandBridgeProps) {
+export function CommandBridge({
+  compact = false,
+  active,
+  interactive = false,
+  onNavigate,
+  onHover,
+}: CommandBridgeProps) {
   const tex = useMemo(() => createCarrierTextures(), []);
   const deskGeo = useMemo(() => makeConsoleDeskGeometry(), []);
   const globeOuterRef = useRef<THREE.Group>(null);
   const globeArcRef = useRef<THREE.Mesh>(null);
   const portRingRef = useRef<THREE.Mesh>(null);
   const locGlowRefs = useRef<Record<string, THREE.MeshStandardMaterial | null>>({});
+  const hoveredIdRef = useRef<string | null>(null);
+
+  const makeStationHandlers = (id: string, target: HoverTarget) => ({
+    onPointerOver: (e: { stopPropagation: () => void }) => {
+      if (!interactive) return;
+      e.stopPropagation();
+      hoveredIdRef.current = id;
+      onHover?.(target);
+    },
+    onPointerOut: (e: { stopPropagation: () => void }) => {
+      if (!interactive) return;
+      e.stopPropagation();
+      if (hoveredIdRef.current === id) hoveredIdRef.current = null;
+      onHover?.(null);
+    },
+    onClick: (e: { stopPropagation: () => void }) => {
+      if (!interactive || carrierState.isDragging) return;
+      e.stopPropagation();
+      onNavigate?.(target.href);
+    },
+  });
+
+  // Real CC0 Poly Haven 1K PBR Metal Plate Maps (optimized WebP)
+  const deckPBR = useTexture({
+    map: '/textures/metal_plate_diff.webp',
+    normalMap: '/textures/metal_plate_nor.webp',
+    roughnessMap: '/textures/metal_plate_rough.webp',
+  });
+  const hullPBR = useTexture({
+    map: '/textures/blue_metal_diff.webp',
+    normalMap: '/textures/blue_metal_nor.webp',
+    roughnessMap: '/textures/blue_metal_rough.webp',
+  });
+
+  useEffect(() => {
+    Object.values(deckPBR).forEach((t) => {
+      t.wrapS = t.wrapT = THREE.RepeatWrapping;
+      t.repeat.set(6, 6);
+      t.anisotropy = 4;
+      t.needsUpdate = true;
+    });
+    deckPBR.map.colorSpace = THREE.SRGBColorSpace;
+
+    Object.values(hullPBR).forEach((t) => {
+      t.wrapS = t.wrapT = THREE.RepeatWrapping;
+      t.repeat.set(3, 2);
+      t.anisotropy = 4;
+      t.needsUpdate = true;
+    });
+    hullPBR.map.colorSpace = THREE.SRGBColorSpace;
+  }, [deckPBR, hullPBR]);
 
   const canopyBeamMat = useMemo(
     () =>
@@ -173,7 +234,10 @@ export function CommandBridge({ compact = false, active }: CommandBridgeProps) {
     for (const loc of CARRIER_LOCATIONS) {
       const mat = locGlowRefs.current[loc.id];
       if (!mat) continue;
-      const hit = carrierState.nearLocation === loc.id || carrierState.focusLocation === loc.id;
+      const hit =
+        carrierState.nearLocation === loc.id ||
+        carrierState.focusLocation === loc.id ||
+        hoveredIdRef.current === loc.id;
       mat.emissiveIntensity = THREE.MathUtils.lerp(mat.emissiveIntensity, hit ? 2.6 : 1.15, delta * 5);
     }
   });
@@ -201,37 +265,54 @@ export function CommandBridge({ compact = false, active }: CommandBridgeProps) {
       />
 
       {/* ── Industrial Machinery, Guardrails, Decals, 7 Mission Pins & Sliding Blast Doors ── */}
-      <BridgeMachinery active={active} />
+      <BridgeMachinery
+        active={active}
+        interactive={interactive}
+        onNavigate={onNavigate}
+        onHover={onHover}
+      />
 
-      {/* ── Real-Time Reflective Brushed-Steel Bridge Deck ── */}
+      {/* ── Real CC0 Khronos SciFiHelmet Artifact Display (Starboard Command Flank — LOC-01 PROFILE) ── */}
+      <group
+        {...makeStationHandlers('quarters', {
+          label: 'PLAYER QUARTERS',
+          code: 'LOC-05',
+          href: '#about',
+        })}
+      >
+        <PilotHelmetDisplay position={[3.4, 0, -1.1]} rotationY={-0.46} active={active} />
+      </group>
+
+      {/* ── Real-Time Reflective Brushed-Steel Bridge Deck (Poly Haven metal_plate PBR) ── */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, -1]} receiveShadow>
         <planeGeometry args={[20, 22]} />
         {compact ? (
           <meshStandardMaterial
-            map={tex.deckColor}
-            roughnessMap={tex.deckRoughness}
-            bumpMap={tex.deckBump}
-            bumpScale={0.04}
-            metalness={0.8}
-            roughness={0.34}
+            map={deckPBR.map}
+            normalMap={deckPBR.normalMap}
+            normalScale={new THREE.Vector2(0.55, 0.55)}
+            roughnessMap={deckPBR.roughnessMap}
+            color="#3B4959"
+            metalness={0.82}
+            roughness={0.52}
           />
         ) : (
           <MeshReflectorMaterial
-            mirror={0.46}
+            mirror={0.44}
             blur={[260, 80]}
             resolution={512}
             mixBlur={0.9}
-            mixStrength={1.35}
+            mixStrength={1.25}
             roughness={0.62}
             metalness={0.78}
-            depthScale={0.35}
+            depthScale={0.32}
             minDepthThreshold={0.5}
             maxDepthThreshold={1.4}
-            color="#1B2531"
-            map={tex.deckColor}
-            roughnessMap={tex.deckRoughness}
-            bumpMap={tex.deckBump}
-            bumpScale={0.035}
+            color="#344252"
+            map={deckPBR.map}
+            normalMap={deckPBR.normalMap}
+            normalScale={new THREE.Vector2(0.45, 0.45)}
+            roughnessMap={deckPBR.roughnessMap}
           />
         )}
       </mesh>
@@ -367,12 +448,13 @@ export function CommandBridge({ compact = false, active }: CommandBridgeProps) {
             <mesh castShadow receiveShadow>
               <boxGeometry args={[0.92, 6.5, 12.6]} />
               <meshStandardMaterial
-                map={tex.hullColor}
-                roughnessMap={tex.hullRoughness}
-                bumpMap={tex.hullBump}
-                bumpScale={0.04}
-                metalness={0.82}
-                roughness={0.38}
+                map={hullPBR.map}
+                normalMap={hullPBR.normalMap}
+                normalScale={new THREE.Vector2(0.65, 0.65)}
+                roughnessMap={hullPBR.roughnessMap}
+                color="#4E647B"
+                metalness={0.78}
+                roughness={0.56}
               />
             </mesh>
             {/* Twin horizontal wall conduit pipes */}
@@ -465,8 +547,15 @@ export function CommandBridge({ compact = false, active }: CommandBridgeProps) {
         ))}
       </group>
 
-      {/* ── Central Commander's Raised Tactical Dais ── */}
-      <group position={[0, 0, -1.6]}>
+      {/* ── Central Commander's Raised Tactical Dais (LOC-04 SERVICE RECORD) ── */}
+      <group
+        position={[0, 0, -1.6]}
+        {...makeStationHandlers('bridge', {
+          label: 'SERVICE RECORD',
+          code: 'LOC-05B',
+          href: '#experience',
+        })}
+      >
         <mesh position={[0, 0.12, 0]} castShadow receiveShadow>
           <cylinderGeometry args={[2.08, 2.34, 0.24, 8]} />
           <meshStandardMaterial color="#161F2A" metalness={0.84} roughness={0.32} />
@@ -499,7 +588,14 @@ export function CommandBridge({ compact = false, active }: CommandBridgeProps) {
       </group>
 
       {/* ── Starboard Holographic Orbital Globe Pedestal (LOC-03 ARMORY) ── */}
-      <group position={[4.5, 0, -4.1]}>
+      <group
+        position={[4.5, 0, -4.1]}
+        {...makeStationHandlers('armory', {
+          label: 'TECHNOLOGY ARMORY',
+          code: 'LOC-04',
+          href: '#capabilities',
+        })}
+      >
         <mesh position={[0, 0.18, 0]} castShadow receiveShadow>
           <cylinderGeometry args={[1.18, 1.42, 0.36, 12]} />
           <meshStandardMaterial color="#161F2B" metalness={0.86} roughness={0.3} />
@@ -551,7 +647,14 @@ export function CommandBridge({ compact = false, active }: CommandBridgeProps) {
       </group>
 
       {/* ── Port Mission Operations Holographic Table (LOC-02 MISSIONS) ── */}
-      <group position={[-4.5, 0, -4.1]}>
+      <group
+        position={[-4.5, 0, -4.1]}
+        {...makeStationHandlers('missions', {
+          label: 'MISSION HANGAR',
+          code: 'LOC-03',
+          href: '#work',
+        })}
+      >
         <mesh position={[0, 0.42, 0]} castShadow receiveShadow>
           <cylinderGeometry args={[1.28, 1.5, 0.84, 6]} />
           <meshStandardMaterial color="#141D28" metalness={0.86} roughness={0.32} />

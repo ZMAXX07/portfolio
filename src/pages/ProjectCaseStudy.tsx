@@ -1,16 +1,18 @@
 import { useEffect } from 'react';
-import { Link, useRoute } from 'wouter';
+import { Link, useLocation, useRoute } from 'wouter';
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { getNextProject, getPrevProject, getProjectBySlug, PROJECTS } from '../data/projects';
 import { SchematicPlate } from '../components/ui/SchematicPlate';
 import { ArchitectureFlow } from '../components/ui/ArchitectureFlow';
+import { scrollToTarget } from '../lib/scroll';
 import { NotFoundPage } from './NotFoundPage';
 
 /**
- * Brand-new AAA Mission Dossier layout matching the alternating
- * Gunmetal Hangar (#0E1318) / Concrete Briefing (#E6E2DA) / Blueprint Deck (#151C24) system.
+ * USV-01 Command Carrier — Mission Dossier Page (/work/:slug).
+ * Unified graphite/surface/grid system matching LOC-02 through LOC-06.
  */
 export function ProjectCaseStudy() {
+  const [, setLocation] = useLocation();
   const [, params] = useRoute('/work/:slug');
   const slug = params?.slug ?? '';
   const project = getProjectBySlug(slug);
@@ -22,6 +24,30 @@ export function ProjectCaseStudy() {
     }
   }, [project]);
 
+  // Keyboard ArrowLeft / ArrowRight navigation between mission dossiers
+  useEffect(() => {
+    if (!project) return;
+    const prev = getPrevProject(project.slug);
+    const next = getNextProject(project.slug);
+    const onKey = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (
+        target?.tagName === 'INPUT' ||
+        target?.tagName === 'TEXTAREA' ||
+        target?.isContentEditable ||
+        e.metaKey ||
+        e.ctrlKey ||
+        e.altKey
+      ) {
+        return;
+      }
+      if (e.key === 'ArrowLeft') setLocation(`/work/${prev.slug}`);
+      else if (e.key === 'ArrowRight') setLocation(`/work/${next.slug}`);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [project, setLocation]);
+
   if (!project) {
     return <NotFoundPage />;
   }
@@ -29,6 +55,11 @@ export function ProjectCaseStudy() {
   const next = getNextProject(project.slug);
   const prev = getPrevProject(project.slug);
   const totalCount = String(PROJECTS.length).padStart(2, '0');
+
+  const returnToHangar = () => {
+    setLocation('/');
+    window.setTimeout(() => scrollToTarget('#work'), 120);
+  };
 
   return (
     <article className="min-h-[100svh] bg-void">
@@ -38,10 +69,20 @@ export function ProjectCaseStudy() {
 
         <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-16">
           <div className="mb-10 flex flex-wrap items-center justify-between gap-4 border-b border-grid pb-4 font-mono text-[11px] tracking-[0.14em] uppercase">
-            <Link href="/" className="link-editorial text-ink-secondary hover:text-signal">
-              <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.75} />
-              <span>Return to Headquarters</span>
-            </Link>
+            <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-4">
+              <Link href="/" className="link-editorial text-ink-secondary hover:text-ink-primary">
+                <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.75} />
+                <span>Bridge</span>
+              </Link>
+              <span className="text-grid" aria-hidden="true">/</span>
+              <button
+                type="button"
+                onClick={returnToHangar}
+                className="link-editorial text-sage hover:text-signal cursor-pointer uppercase"
+              >
+                <span>Mission Hangar</span>
+              </button>
+            </nav>
 
             <div className="flex items-center gap-3">
               <span className="h-2 w-2 bg-signal" aria-hidden="true" />

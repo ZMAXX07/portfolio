@@ -18,7 +18,7 @@ export function NotFoundPage() {
         className="clip-chamfer mt-8 inline-flex min-h-[48px] items-center gap-2 bg-signal px-6 py-3 font-mono text-xs font-semibold tracking-[0.12em] text-void uppercase transition-colors hover:bg-signal-hi"
       >
         <ArrowLeft className="h-4 w-4" strokeWidth={2} />
-        <span>Return to Atrium</span>
+        <span>Return to Bridge</span>
       </Link>
     </section>
   );

@@ -1,21 +1,21 @@
 @import "tailwindcss";
 
 @theme {
-  /* ── COMMAND CARRIER PALETTE (WCAG 2.1 AA Verified) ── */
-  --color-void: #070A0F;          /* Deep spacecraft graphite */
-  --color-surface: #0C1118;       /* Gunmetal hull panel */
-  --color-elevated: #121A24;      /* Raised console deck */
-  --color-grid: #212E3D;          /* Machined bulkhead seam */
-  --color-ink-dim: #36495E;
+  /* ── VALORANT TACTICAL COMMAND CARRIER PALETTE ── */
+  --color-void: #0F1923;          /* Iconic Valorant deep obsidian-navy */
+  --color-surface: #16222E;       /* Secondary tactical hull slate */
+  --color-elevated: #1C2B3A;      /* Elevated armored panel */
+  --color-grid: #2B3B4B;          /* Razor-sharp structural line */
+  --color-ink-dim: #465768;
 
-  --color-ink-primary: #EEF2F6;   /* Crisp off-white */
-  --color-ink-secondary: #A8B6C6; /* Brushed steel silver */
-  --color-ink-muted: #7F92A6;     /* Telemetry grey */
+  --color-ink-primary: #ECE8E1;   /* Iconic Valorant cream off-white */
+  --color-ink-secondary: #B4BEC6; /* Cool tactical silver */
+  --color-ink-muted: #7B8A97;     /* Muted telemetry grey */
 
-  --color-signal: #F08C2E;        /* Warm aerospace amber (8.02:1 on #070A0F) */
-  --color-signal-hi: #F5A14B;     /* Amber hover */
-  --color-sage: #6AB8E0;          /* Restrained ice-blue interface lighting (9.01:1) */
-  --color-sage-hi: #8CCAEC;
+  --color-signal: #FF4655;        /* Valorant radiant crimson-coral */
+  --color-signal-hi: #FF626F;     /* Crimson hover highlight */
+  --color-sage: #7EC8D9;          /* Restrained tactical ice-cyan */
+  --color-sage-hi: #9BD8E6;
 
   /* ── TYPOGRAPHY ── */
   --font-display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
@@ -66,12 +66,12 @@
   }
 }
 
-/* Subtle carrier hull blueprint grid */
+/* Subtle Valorant tactical coordinate grid */
 .bg-carrier-grid {
   background-image:
-    linear-gradient(to right, rgba(106, 184, 224, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(106, 184, 224, 0.045) 1px, transparent 1px);
-  background-size: 64px 64px;
+    linear-gradient(to right, rgba(255, 70, 85, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(126, 200, 217, 0.045) 1px, transparent 1px);
+  background-size: 72px 72px;
 }
 
 /* Machined sci-fi chamfered corners (sharp, zero pill shapes) */
