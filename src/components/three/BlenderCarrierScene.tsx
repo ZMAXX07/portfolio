@@ -342,20 +342,42 @@ function DualCarrierWorld({
             m.roughness = 0.34;
             m.envMapIntensity = 1.35;
           } else if (m.name.includes('Steel') || m.name.includes('Chrome')) {
-            m.envMapIntensity = isInterior ? 1.25 : 1.45;
-            m.roughness = Math.min(m.roughness, 0.32);
-          } else if (m.name.includes('Gunmetal')) {
-            m.envMapIntensity = isInterior ? 0.85 : 1.15;
-            m.roughness = Math.min(m.roughness, 0.44);
+            m.color.set(isInterior ? '#DCE6F0' : '#CFD8E2');
+            m.envMapIntensity = isInterior ? 1.75 : 1.45;
+            m.roughness = isInterior ? 0.18 : Math.min(m.roughness, 0.32);
+            m.metalness = 0.94;
+          } else if (m.name.includes('Gunmetal') || m.name.includes('Rib')) {
+            if (isInterior) {
+              m.color.set('#1C2836');
+              m.roughness = 0.34;
+              m.metalness = 0.78;
+              m.envMapIntensity = 1.25;
+            } else {
+              m.envMapIntensity = 1.15;
+              m.roughness = Math.min(m.roughness, 0.44);
+            }
           } else if (m.name.includes('ArmorDark')) {
-            m.envMapIntensity = isInterior ? 0.75 : 1.05;
+            m.envMapIntensity = isInterior ? 0.95 : 1.05;
           } else if (m.name.includes('HeatShield')) {
             m.envMapIntensity = 0.65;
             m.roughness = Math.max(m.roughness, 0.58);
-          } else if (m.name.includes('Deck') || m.name.includes('Grate')) {
-            m.envMapIntensity = 0.92;
+          } else if (m.name.includes('Deck')) {
+            // Sleek Portal / Split Fiction mirror-satin dark composite floor reflecting light strips
+            m.color.set('#18232F');
+            m.roughness = 0.24;
+            m.metalness = 0.74;
+            m.envMapIntensity = 1.68;
+          } else if (m.name.includes('Grate')) {
+            m.color.set('#2C3946');
+            m.roughness = 0.34;
+            m.metalness = 0.88;
+            m.envMapIntensity = 1.45;
           } else if (m.name.includes('Bulkhead') || m.name.includes('Ceramic')) {
-            m.envMapIntensity = 0.42;
+            // Clean satin white-titanium Aperture / Split Fiction modular ceramic panels
+            m.color.set('#C4CFD9');
+            m.roughness = 0.42;
+            m.metalness = 0.18;
+            m.envMapIntensity = 0.78;
           } else {
             m.envMapIntensity = 0.78;
           }

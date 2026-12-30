@@ -46,6 +46,17 @@ const RCS_PORTS: Array<{ pos: [number, number, number]; dir: [number, number, nu
   { pos: [7.0, -1.15, 44.0], dir: [1, -0.35, 0], phase: 8.2 },
 ];
 
+// Micro-scale cabin window strips along upper hull flanks & ventral keel (sells 1.5km next-gen scale!)
+const MICRO_WINDOW_POSITIONS: Array<[number, number, number]> = [];
+for (const side of [-1, 1]) {
+  for (let i = 0; i < 12; i++) {
+    MICRO_WINDOW_POSITIONS.push([side * 15.1, 2.25, -26 + i * 5.2]);
+  }
+  for (let i = 0; i < 7; i++) {
+    MICRO_WINDOW_POSITIONS.push([side * 12.6, 5.25, -18 + i * 6.0]);
+  }
+}
+
 // Volumetric fusion plume vertex shader (tapered cylinder running along -Z with UV.y = 0 at nozzle -> 1 at tail)
 const PLUME_VERT = /* glsl */ `
   varying vec2 vUv;
@@ -175,6 +186,11 @@ export function CarrierVFX({ reducedMotion = false, compact = false }: CarrierVF
   const dustRef = useRef<THREE.Points>(null);
   const flareRef = useRef<THREE.Sprite>(null);
   const relayRef = useRef<THREE.Group>(null);
+  const lidarRef = useRef<THREE.Mesh>(null);
+  const droneARef = useRef<THREE.Group>(null);
+  const droneBRef = useRef<THREE.Group>(null);
+  const magRingRefs = useRef<Array<THREE.Mesh | null>>([]);
+  const shieldRef = useRef<THREE.Mesh>(null);
 
   const glowTex = useMemo(() => createGlowTexture(128, false), []);
   const flareTex = useMemo(() => createGlowTexture(256, true), []);
@@ -426,6 +442,52 @@ export function CarrierVFX({ reducedMotion = false, compact = false }: CarrierVF
       relayRef.current.position.x = -72 + Math.sin(t * 0.08) * 14;
       relayRef.current.position.y = 24 + Math.cos(t * 0.06) * 4;
     }
+
+    // Sweeping forward LIDAR / deep-space orbital scanner fan off bow wedge
+    if (lidarRef.current && !reducedMotion) {
+      lidarRef.current.rotation.z = Math.sin(t * 0.36) * 0.32;
+      (lidarRef.current.material as THREE.MeshBasicMaterial).opacity =
+        0.048 + 0.018 * Math.sin(t * 1.6);
+    }
+
+    // Pulsing magnetic plasma containment rings framing each main fusion nozzle
+    for (let i = 0; i < magRingRefs.current.length; i++) {
+      const m = magRingRefs.current[i];
+      if (!m) continue;
+      (m.material as THREE.MeshBasicMaterial).opacity = reducedMotion
+        ? 0.52
+        : 0.38 + 0.28 * (0.5 + 0.5 * Math.sin(t * 4.5 + i * 1.4));
+    }
+
+    // Subtle active forward deflector shield ripple every ~12s
+    if (shieldRef.current && !reducedMotion) {
+      const sc = t % 12.0;
+      const pulse = sc < 1.35 ? Math.sin((sc / 1.35) * Math.PI) : 0;
+      shieldRef.current.visible = pulse > 0.01;
+      if (shieldRef.current.visible) {
+        (shieldRef.current.material as THREE.MeshBasicMaterial).opacity = pulse * 0.075;
+      }
+    }
+
+    // Two autonomous escort recon drones patrolling sleek flanking orbits
+    if (droneARef.current && !reducedMotion) {
+      const a = t * 0.22;
+      droneARef.current.position.set(
+        -34 + Math.cos(a) * 12,
+        14 + Math.sin(a * 1.4) * 4.2,
+        16 + Math.sin(a) * 28
+      );
+      droneARef.current.rotation.y = a + Math.PI / 2;
+    }
+    if (droneBRef.current && !reducedMotion) {
+      const b = t * 0.19 + Math.PI;
+      droneBRef.current.position.set(
+        34 + Math.cos(b) * 14,
+        -6 + Math.sin(b * 1.3) * 4.5,
+        -4 + Math.sin(b) * 32
+      );
+      droneBRef.current.rotation.y = b + Math.PI / 2;
+    }
   });
 
   const allEngines = [...MAIN_ENGINES, ...AUX_ENGINES];
@@ -447,6 +509,37 @@ export function CarrierVFX({ reducedMotion = false, compact = false }: CarrierVF
             material={plumeMaterials[idx].inner}
             scale={[eng.radius * 0.88, eng.radius * 0.88, eng.length]}
           />
+          {/* Razor-thin high-energy ion slipstream core filament */}
+          <mesh position={[0, 0, -eng.length * 0.34]} rotation={[Math.PI / 2, 0, 0]}>
+            <cylinderGeometry args={[eng.radius * 0.04, eng.radius * 0.18, eng.length * 0.68, 8]} />
+            <meshBasicMaterial
+              color="#E0F7FF"
+              transparent
+              opacity={idx < 4 ? 0.42 : 0.28}
+              blending={THREE.AdditiveBlending}
+              depthWrite={false}
+              toneMapped={false}
+            />
+          </mesh>
+          {/* Magnetic containment ring around the 4 main fusion nozzle exits */}
+          {idx < 4 && (
+            <mesh
+              ref={(el) => {
+                magRingRefs.current[idx] = el;
+              }}
+              position={[0, 0, 0.25]}
+            >
+              <torusGeometry args={[eng.radius * 1.18, 0.085, 8, 36]} />
+              <meshBasicMaterial
+                color="#7EC8D9"
+                transparent
+                opacity={0.55}
+                blending={THREE.AdditiveBlending}
+                depthWrite={false}
+                toneMapped={false}
+              />
+            </mesh>
+          )}
           {/* Nozzle mouth soft radial plasma flare */}
           <sprite position={[0, 0, -0.4]} scale={[eng.radius * 3.8, eng.radius * 3.8, 1]}>
             <spriteMaterial
@@ -676,6 +769,84 @@ export function CarrierVFX({ reducedMotion = false, compact = false }: CarrierVF
           />
         </sprite>
       </group>
+
+      {/* 12. Sweeping forward LIDAR / orbital sensor scan fan radiating ahead of bow wedge */}
+      <mesh
+        ref={lidarRef}
+        position={[0, 3.2, 80]}
+        rotation={[-Math.PI / 2 + 0.1, 0, 0]}
+      >
+        <coneGeometry args={[18, 48, 24, 1, true]} />
+        <meshBasicMaterial
+          color="#7EC8D9"
+          transparent
+          opacity={0.055}
+          blending={THREE.AdditiveBlending}
+          depthWrite={false}
+          side={THREE.DoubleSide}
+        />
+      </mesh>
+
+      {/* 13. Subtle km-scale cabin micro-window strips along upper hull flanks */}
+      {MICRO_WINDOW_POSITIONS.map((pos, idx) => (
+        <mesh key={`mw_${idx}`} position={pos}>
+          <boxGeometry args={[0.16, 0.22, 0.68]} />
+          <meshBasicMaterial
+            color={idx % 5 === 0 ? '#7EC8D9' : '#ECE8E1'}
+            transparent
+            opacity={0.78}
+            toneMapped={false}
+          />
+        </mesh>
+      ))}
+
+      {/* 14. Brief subtle active forward deflector shield shimmer */}
+      <mesh ref={shieldRef} position={[0, 2.5, 44]} scale={[14, 8, 24]} visible={false}>
+        <sphereGeometry args={[1, 24, 18]} />
+        <meshBasicMaterial
+          color="#7EC8D9"
+          wireframe
+          transparent
+          opacity={0.05}
+          blending={THREE.AdditiveBlending}
+          depthWrite={false}
+        />
+      </mesh>
+
+      {/* 15. Two autonomous escort recon drones flanking USV-01 */}
+      {[
+        { ref: droneARef, pos: [-34, 14, 16] as [number, number, number] },
+        { ref: droneBRef, pos: [34, -6, -4] as [number, number, number] },
+      ].map(({ ref, pos }, idx) => (
+        <group key={`drone_${idx}`} ref={ref} position={pos}>
+          <mesh>
+            <boxGeometry args={[1.6, 0.48, 2.6]} />
+            <meshStandardMaterial color="#1C2833" metalness={0.88} roughness={0.28} />
+          </mesh>
+          <sprite position={[0, 0, -1.65]} scale={[1.8, 1.8, 1]}>
+            <spriteMaterial
+              map={glowTex}
+              color="#7EC8D9"
+              transparent
+              opacity={0.82}
+              blending={THREE.AdditiveBlending}
+              depthWrite={false}
+              toneMapped={false}
+            />
+          </sprite>
+          <sprite position={[0, 0.35, 1.1]} scale={[0.9, 0.9, 1]}>
+            <spriteMaterial
+              map={glowTex}
+              color="#FF4655"
+              transparent
+              opacity={0.78}
+              blending={THREE.AdditiveBlending}
+              depthWrite={false}
+              toneMapped={false}
+            />
+          </sprite>
+        </group>
+      ))}
     </group>
   );
 }
