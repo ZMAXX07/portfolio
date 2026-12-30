@@ -71,47 +71,47 @@ export default function AtriumScene({
           }}
           onCreated={handleCreated}
         >
-          <color attach="background" args={['#08090B']} />
-          <fog attach="fog" args={['#08090B', 7.5, 25]} />
+          <color attach="background" args={['#0E1318']} />
+          <fog attach="fog" args={['#0E1318', 7.5, 26]} />
 
-          {/* Controlled cinematic architectural lighting */}
-          <ambientLight intensity={0.22} color="#C8C4BC" />
-          <directionalLight position={[4, 8, 5]} intensity={1.95} color="#F1EFEA" />
-          <directionalLight position={[-6, 4, -5]} intensity={0.75} color="#8FA395" />
-          <pointLight position={[0, 3.0, -1.8]} intensity={14} distance={14} decay={2} color="#FF5A1F" />
-          <pointLight position={[0, 3.4, -9.2]} intensity={12} distance={16} decay={2} color="#F1EFEA" />
-          <pointLight position={[0, 6.2, 3.8]} intensity={9} distance={16} decay={2} color="#B8C4BC" />
+          {/* Controlled aerospace hangar lighting */}
+          <ambientLight intensity={0.28} color="#C6D4DE" />
+          <directionalLight position={[4, 8, 5]} intensity={2.1} color="#ECE9E1" />
+          <directionalLight position={[-6, 4, -5]} intensity={1.05} color="#6E93A6" />
+          <pointLight position={[0, 3.0, -1.8]} intensity={15} distance={15} decay={2} color="#D99B26" />
+          <pointLight position={[0, 3.4, -9.2]} intensity={13} distance={16} decay={2} color="#ECE9E1" />
+          <pointLight position={[0, 6.2, 3.8]} intensity={10} distance={16} decay={2} color="#6E93A6" />
 
           {/* Procedural metallic reflection rig baked once (zero HDRI fetch) */}
           <Environment resolution={128} frames={1}>
             <Lightformer
               form="rect"
-              intensity={2.4}
-              color="#F1EFEA"
+              intensity={2.6}
+              color="#ECE9E1"
               position={[0, 6, -1]}
               rotation={[Math.PI / 2, 0, 0]}
               scale={[10, 2.5, 1]}
             />
             <Lightformer
               form="rect"
-              intensity={1.1}
-              color="#8FA395"
+              intensity={1.3}
+              color="#6E93A6"
               position={[-8, 2, 0]}
               rotation={[0, Math.PI / 2, 0]}
               scale={[8, 4, 1]}
             />
             <Lightformer
               form="ring"
-              intensity={1.0}
-              color="#FF5A1F"
+              intensity={1.1}
+              color="#D99B26"
               position={[0, 1.5, -2]}
               scale={4.5}
               target={[0, 2.5, 0]}
             />
             <Lightformer
               form="rect"
-              intensity={0.7}
-              color="#C8C4BC"
+              intensity={0.85}
+              color="#9EB0BE"
               position={[8, 2, 3]}
               rotation={[0, -Math.PI / 2, 0]}
               scale={[8, 4, 1]}

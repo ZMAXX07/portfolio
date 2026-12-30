@@ -113,34 +113,34 @@ export function KineticAperture({ compact = false, active }: KineticApertureProp
           <meshStandardMaterial color="#85837F" metalness={0.9} roughness={0.26} />
         </mesh>
 
-        {/* Restrained Signal Orange calibration arc (~108°) */}
+        {/* Restrained Aerospace Amber calibration arc (~108°) */}
         <mesh rotation={[0, 0, Math.PI * 0.15]}>
-          <torusGeometry args={[1.485, 0.022, 12, 48, Math.PI * 0.6]} />
+          <torusGeometry args={[1.485, 0.024, 12, 48, Math.PI * 0.6]} />
           <meshStandardMaterial
-            color="#FF5A1F"
-            emissive="#FF5A1F"
-            emissiveIntensity={0.55}
+            color="#D99B26"
+            emissive="#D99B26"
+            emissiveIntensity={0.62}
             metalness={0.35}
-            roughness={0.3}
+            roughness={0.28}
           />
         </mesh>
       </group>
 
-      {/* Fine muted-sage orbital ring (omitted on compact mobile tier) */}
+      {/* Fine glacier-steel orbital ring */}
       {!compact && (
         <mesh ref={sageRef}>
           <torusGeometry args={[1.66, 0.008, 8, 96]} />
-          <meshBasicMaterial color="#8FA395" transparent opacity={0.45} />
+          <meshBasicMaterial color="#6E93A6" transparent opacity={0.5} />
         </mesh>
       )}
 
-      {/* Inner faceted obsidian core */}
+      {/* Inner faceted titanium-slate core */}
       <group ref={coreRef}>
         <mesh>
           <octahedronGeometry args={[0.72, 0]} />
           <meshStandardMaterial
-            color="#171A1F"
-            metalness={0.82}
+            color="#1B242E"
+            metalness={0.86}
             roughness={0.18}
             flatShading
           />
@@ -148,15 +148,15 @@ export function KineticAperture({ compact = false, active }: KineticApertureProp
         {/* Crisp edge wireframe cage */}
         <mesh scale={1.03}>
           <octahedronGeometry args={[0.72, 0]} />
-          <meshBasicMaterial color="#C8C4BC" wireframe transparent opacity={0.28} />
+          <meshBasicMaterial color="#9EB0BE" wireframe transparent opacity={0.32} />
         </mesh>
-        {/* Tiny inner orange registration core */}
+        {/* Inner amber registration core */}
         <mesh>
           <octahedronGeometry args={[0.14, 0]} />
           <meshStandardMaterial
-            color="#FF5A1F"
-            emissive="#FF5A1F"
-            emissiveIntensity={0.9}
+            color="#D99B26"
+            emissive="#D99B26"
+            emissiveIntensity={0.95}
             roughness={0.2}
           />
         </mesh>

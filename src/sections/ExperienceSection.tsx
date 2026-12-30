@@ -1,113 +1,101 @@
-import { useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useGSAP } from '@gsap/react';
 import { TIMELINE_ENTRIES } from '../data/timeline';
-import { useReducedMotion } from '../hooks/useReducedMotion';
-import { SectionHeader } from '../components/ui/SectionHeader';
+import { CREDENTIALS } from '../data/credentials';
 
-gsap.registerPlugin(ScrollTrigger, useGSAP);
-
+/**
+ * SEC-04 // CAREER HISTORY — Warm Architectural Limestone Service Record.
+ * Second bright contrast zone breaking dark monotony cleanly, styled like a
+ * museum-grade aerospace service ledger.
+ */
 export function ExperienceSection() {
-  const railRef = useRef<HTMLDivElement>(null);
-  const reduced = useReducedMotion();
-
-  useGSAP(
-    () => {
-      if (reduced || !railRef.current) return;
-
-      gsap.fromTo(
-        '.timeline-stem-fill',
-        { scaleY: 0 },
-        {
-          scaleY: 1,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: railRef.current,
-            start: 'top 75%',
-            end: 'bottom 65%',
-            scrub: 0.4,
-          },
-        }
-      );
-    },
-    { scope: railRef, dependencies: [reduced] }
-  );
-
   return (
     <section
       id="experience"
       aria-labelledby="experience-heading"
-      className="relative border-t border-grid bg-void py-20 sm:py-28 lg:py-36"
+      className="relative bg-stone text-ink-dark py-20 sm:py-28 lg:py-32"
     >
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-16">
-        <SectionHeader
-          index="05"
-          label="Experience & Education"
-          title="Background Log"
-          headingId="experience-heading"
-          aside="Verified Record"
-        />
+      <div className="bg-concrete-grid pointer-events-none absolute inset-0" aria-hidden="true" />
 
-        <div ref={railRef} className="relative pl-8 sm:pl-12">
-          {/* Base hairline stem */}
-          <div className="absolute top-2 bottom-2 left-[5px] w-px bg-grid sm:left-[7px]" aria-hidden="true" />
-          {/* Scroll-drawn Signal Orange progress stem */}
-          <div
-            className="timeline-stem-fill absolute top-2 bottom-2 left-[5px] w-px origin-top bg-signal sm:left-[7px]"
-            style={{ transform: reduced ? 'scaleY(1)' : 'scaleY(0)' }}
-            aria-hidden="true"
-          />
+      <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-16">
+        <div className="mb-12 flex flex-col gap-5 border-b-2 border-ink-dark pb-6 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <p className="mb-3 font-mono text-[11px] tracking-[0.18em] uppercase font-semibold">
+              <span className="mr-2 bg-signal px-2 py-0.5 text-void">04</span>
+              <span className="text-sage-deep">CAREER LOG</span>
+            </p>
+            <h2
+              id="experience-heading"
+              className="reveal-up font-display text-[clamp(2.75rem,6vw,5.25rem)] font-extrabold leading-[0.88] tracking-[0.01em] uppercase"
+            >
+              Service Record
+            </h2>
+          </div>
 
-          <div className="space-y-12 sm:space-y-16">
-            {TIMELINE_ENTRIES.map((entry) => (
-              <article
-                key={entry.id}
-                className="reveal-up relative grid grid-cols-1 gap-4 border-b border-grid pb-12 last:border-b-0 last:pb-0 md:grid-cols-12 md:gap-8"
-              >
-                {/* Node square */}
-                <span
-                  className={`absolute top-1.5 -left-8 h-[11px] w-[11px] border bg-void sm:-left-12 sm:h-[15px] sm:w-[15px] ${
-                    entry.type === 'INTERNSHIP' ? 'border-signal' : 'border-sage'
-                  }`}
-                  aria-hidden="true"
-                />
+          <p className="font-mono text-[11px] tracking-[0.12em] text-ink-slate uppercase">
+            Education · Internship · Verified Standing
+          </p>
+        </div>
 
-                <div className="md:col-span-3 space-y-1">
-                  <p className="font-mono text-sm font-medium text-ink-primary font-tabular">
-                    {entry.period}
-                  </p>
-                  <p
-                    className={`font-mono text-[10px] tracking-[0.12em] uppercase ${
-                      entry.type === 'INTERNSHIP' ? 'text-signal' : 'text-sage'
-                    }`}
-                  >
-                    {entry.type}
-                  </p>
+        {/* Full-Width Horizontal Timeline Ledger */}
+        <div className="divide-y-2 divide-concrete-rule border-b-2 border-concrete-rule">
+          {TIMELINE_ENTRIES.map((entry, idx) => (
+            <article
+              key={entry.id}
+              className="reveal-up grid grid-cols-1 gap-6 py-10 md:grid-cols-12 md:items-start md:gap-8"
+            >
+              <div className="md:col-span-3 space-y-2">
+                <p className="font-mono text-[10px] font-semibold tracking-[0.16em] text-sage-deep uppercase">
+                  REC-0{idx + 1} // {entry.type}
+                </p>
+                <p className="font-display text-4xl font-extrabold leading-none text-ink-dark font-tabular">
+                  {entry.period}
+                </p>
+              </div>
+
+              <div className="md:col-span-9 space-y-4">
+                <h3 className="font-display text-3xl font-bold leading-tight text-ink-dark uppercase sm:text-4xl">
+                  {entry.title}
+                </h3>
+                <p className="font-sans text-base font-medium text-ink-slate sm:text-lg">
+                  {entry.organization}
+                </p>
+                <div className="flex flex-wrap gap-2 pt-1">
+                  {entry.meta.map((tag) => (
+                    <span
+                      key={tag}
+                      className="bg-void px-3 py-1 font-mono text-[10px] font-medium tracking-[0.1em] text-ink-primary uppercase font-tabular"
+                    >
+                      {tag}
+                    </span>
+                  ))}
                 </div>
+              </div>
+            </article>
+          ))}
+        </div>
 
-                <div className="md:col-span-9 space-y-4">
-                  <div className="space-y-1.5">
-                    <h3 className="font-display text-2xl font-semibold leading-tight text-ink-primary sm:text-3xl">
-                      {entry.title}
-                    </h3>
-                    <p className="font-sans text-base text-ink-secondary">
-                      {entry.organization}
-                    </p>
-                  </div>
+        {/* Verified Credentials Band (Dark Gunmetal Contrast Strip) */}
+        <div className="mt-14 bg-void p-6 sm:p-10 text-ink-primary">
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-2 border-b border-grid pb-4">
+            <h3 className="font-mono text-[11px] tracking-[0.16em] text-signal uppercase">
+              Verified Credentials &amp; Standing
+            </h3>
+            <span className="font-mono text-[10px] tracking-[0.1em] text-ink-muted uppercase">
+              Additional certificates pending verification
+            </span>
+          </div>
 
-                  <div className="flex flex-wrap gap-2">
-                    {entry.meta.map((tag) => (
-                      <span
-                        key={tag}
-                        className="border border-grid bg-surface px-3 py-1 font-mono text-[10px] tracking-[0.08em] text-ink-secondary uppercase font-tabular"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </article>
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
+            {CREDENTIALS.map((cred) => (
+              <div key={cred.index} className="space-y-2 border-l-2 border-signal pl-5">
+                <p className="font-mono text-[10px] tracking-[0.14em] text-sage uppercase">
+                  {cred.category} · {cred.period}
+                </p>
+                <h4 className="font-display text-2xl font-bold uppercase text-ink-primary">
+                  {cred.title}
+                </h4>
+                <p className="font-sans text-sm text-ink-secondary">{cred.issuer}</p>
+                <p className="font-mono text-xs text-signal font-tabular">{cred.detail}</p>
+              </div>
             ))}
           </div>
         </div>

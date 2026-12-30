@@ -11,7 +11,6 @@ export function CopyEmailButton() {
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2400);
     } catch {
-      // Fallback for restricted clipboard contexts
       const el = document.createElement('textarea');
       el.value = PROFILE.email;
       el.style.position = 'fixed';
@@ -26,26 +25,26 @@ export function CopyEmailButton() {
   };
 
   return (
-    <div className="inline-flex flex-wrap items-center gap-3">
+    <div className="inline-flex items-center">
       <button
         type="button"
         onClick={handleCopy}
-        className={`inline-flex min-h-[44px] items-center gap-2 border px-4 py-2 font-mono text-xs tracking-[0.1em] uppercase transition-colors cursor-pointer ${
+        className={`clip-cut-sm inline-flex min-h-[52px] items-center gap-2 border px-6 py-3 font-mono text-xs tracking-[0.14em] uppercase transition-colors cursor-pointer ${
           copied
             ? 'border-sage bg-sage text-void font-semibold'
-            : 'border-grid bg-surface text-ink-secondary hover:border-signal hover:text-ink-primary'
+            : 'border-grid bg-surface text-ink-primary hover:border-signal hover:text-signal'
         }`}
-        aria-label={copied ? 'Email address copied to clipboard' : 'Copy email address'}
+        aria-label={copied ? 'Email copied to clipboard' : 'Copy email address'}
       >
         {copied ? (
           <>
-            <Check className="h-3.5 w-3.5" strokeWidth={2} />
-            <span>COPIED</span>
+            <Check className="h-4 w-4" strokeWidth={2} />
+            <span>Copied</span>
           </>
         ) : (
           <>
-            <Copy className="h-3.5 w-3.5" strokeWidth={1.75} />
-            <span>COPY EMAIL</span>
+            <Copy className="h-4 w-4" strokeWidth={1.75} />
+            <span>Copy Address</span>
           </>
         )}
       </button>

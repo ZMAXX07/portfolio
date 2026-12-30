@@ -38,7 +38,7 @@ export function createAtriumTextures(): AtriumTextureSet {
     fctx.fillStyle = `rgb(${v},${v + 2},${v + 5})`;
     fctx.fillRect(x, y, w, 1 + rand() * 2);
   }
-  fctx.strokeStyle = '#0B0C0E';
+  fctx.strokeStyle = '#0E1318';
   fctx.lineWidth = 3;
   fctx.strokeRect(0, 0, size, size);
   fctx.beginPath();

@@ -1,162 +1,291 @@
+import { useMemo, useState } from 'react';
 import { Link } from 'wouter';
-import { ArrowUpRight } from 'lucide-react';
-import { PROJECTS } from '../data/projects';
-import { SectionHeader } from '../components/ui/SectionHeader';
+import { AnimatePresence } from 'motion/react';
+import * as m from 'motion/react-m';
+import { ArrowUpRight, ChevronRight } from 'lucide-react';
+import { PROJECTS, type ProjectCaseStudy } from '../data/projects';
 import { SchematicPlate } from '../components/ui/SchematicPlate';
+import { EASE_EDITORIAL } from '../lib/sceneState';
 
+type FilterKey = 'ALL' | 'SYSTEMS' | 'AI' | 'VERIFIED' | 'PENDING';
+
+const FILTERS: { key: FilterKey; label: string }[] = [
+  { key: 'ALL', label: 'ALL' },
+  { key: 'SYSTEMS', label: 'SYSTEMS' },
+  { key: 'AI', label: 'AI / NLP' },
+  { key: 'VERIFIED', label: 'FULL SPEC' },
+  { key: 'PENDING', label: 'SPEC PENDING' },
+];
+
+function matchesFilter(project: ProjectCaseStudy, key: FilterKey): boolean {
+  if (key === 'ALL') return true;
+  if (key === 'VERIFIED') return !project.detailsPending;
+  if (key === 'PENDING') return Boolean(project.detailsPending);
+  if (key === 'AI') {
+    return (
+      project.category.toLowerCase().includes('ai') ||
+      project.category.toLowerCase().includes('nlp')
+    );
+  }
+  return (
+    project.category.toLowerCase().includes('operations') ||
+    project.category.toLowerCase().includes('media') ||
+    project.category.toLowerCase().includes('pwa') ||
+    project.category.toLowerCase().includes('educational')
+  );
+}
+
+/**
+ * SEC-02 // MISSION DATABASE — Authentic AAA Split-View Mission Select Console.
+ * Replaces the generic card grid with an interactive left selector list and a
+ * large sticky right live briefing stage.
+ */
 export function WorkSection() {
+  const [filter, setFilter] = useState<FilterKey>('ALL');
+  const [selectedId, setSelectedId] = useState<string>(PROJECTS[0].id);
+
+  const filtered = useMemo(
+    () => PROJECTS.filter((p) => matchesFilter(p, filter)),
+    [filter]
+  );
+
+  const activeMission = useMemo(() => {
+    return filtered.find((p) => p.id === selectedId) ?? filtered[0] ?? PROJECTS[0];
+  }, [filtered, selectedId]);
+
+  const handleFilter = (key: FilterKey) => {
+    setFilter(key);
+    const nextList = PROJECTS.filter((p) => matchesFilter(p, key));
+    if (nextList[0]) setSelectedId(nextList[0].id);
+  };
+
   return (
     <section
       id="work"
       aria-labelledby="work-heading"
-      className="relative border-t border-grid bg-void py-20 sm:py-28 lg:py-36"
+      className="relative bg-void text-ink-primary py-20 sm:py-28 lg:py-32"
     >
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-16">
-        <SectionHeader
-          index="03"
-          label="Selected Projects"
-          title="Engineering Work"
-          headingId="work-heading"
-          aside="07 Full Case Studies"
-        />
+      <div className="bg-blueprint pointer-events-none absolute inset-0 opacity-45" aria-hidden="true" />
 
-        {/* All seven projects presented with equal editorial hierarchy */}
-        <div className="space-y-24 lg:space-y-32">
-          {PROJECTS.map((project) => {
-            const mediaFirst = project.layout === 'media-left';
-            return (
-              <article
-                key={project.id}
-                className="reveal-up grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12"
-              >
-                {/* Media / Bespoke Schematic Plate */}
-                <div
-                  className={`lg:col-span-7 ${
-                    mediaFirst ? 'lg:order-1' : 'lg:order-2'
+      <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-16">
+        {/* Sector Header */}
+        <div className="mb-10 flex flex-col gap-6 border-b border-grid pb-8 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <p className="mb-3 font-mono text-[11px] tracking-[0.18em] uppercase">
+              <span className="mr-2 bg-signal px-2 py-0.5 font-semibold text-void">02</span>
+              <span className="text-sage">MISSION DATABASE</span>
+            </p>
+            <h2
+              id="work-heading"
+              className="reveal-up font-display text-[clamp(2.75rem,6vw,5.25rem)] font-extrabold leading-[0.88] tracking-[0.01em] uppercase"
+            >
+              Select Mission
+            </h2>
+          </div>
+
+          {/* Filter Tabs */}
+          <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Filter missions">
+            {FILTERS.map((f) => {
+              const count = PROJECTS.filter((p) => matchesFilter(p, f.key)).length;
+              const isSelected = filter === f.key;
+              return (
+                <button
+                  key={f.key}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  onClick={() => handleFilter(f.key)}
+                  className={`inline-flex min-h-[38px] items-center gap-2 border px-3 py-1.5 font-mono text-[10px] tracking-[0.12em] uppercase transition-colors cursor-pointer ${
+                    isSelected
+                      ? 'border-signal bg-signal text-void font-semibold'
+                      : 'border-grid bg-surface text-ink-secondary hover:border-sage hover:text-ink-primary'
                   }`}
                 >
-                  <Link
-                    href={`/work/${project.slug}`}
-                    className="block focus-visible:outline-signal"
-                    aria-label={`Open ${project.title} case study`}
-                  >
-                    <SchematicPlate
-                      variant={project.plateVariant}
-                      index={project.index}
-                      title={project.title}
-                      aspect={project.imageAspect}
-                      conceptual={project.detailsPending}
-                    />
-                  </Link>
-                </div>
+                  <span>{f.label}</span>
+                  <span className={`font-tabular ${isSelected ? 'text-void/75' : 'text-ink-muted'}`}>
+                    {String(count).padStart(2, '0')}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
 
-                {/* Editorial Details */}
-                <div
-                  className={`flex flex-col gap-6 lg:col-span-5 ${
-                    mediaFirst ? 'lg:order-2' : 'lg:order-1'
+        {/* Split-View Mission Select Console */}
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
+          {/* LEFT: Selectable Mission Index (01–07) */}
+          <div
+            className="flex flex-col border-y border-grid divide-y divide-grid lg:col-span-5"
+            role="listbox"
+            aria-label="Mission list"
+          >
+            {filtered.map((proj) => {
+              const isActive = proj.id === activeMission.id;
+              return (
+                <button
+                  key={proj.id}
+                  type="button"
+                  role="option"
+                  aria-selected={isActive}
+                  onClick={() => setSelectedId(proj.id)}
+                  onMouseEnter={() => {
+                    if (window.matchMedia('(pointer: fine)').matches) {
+                      setSelectedId(proj.id);
+                    }
+                  }}
+                  className={`group relative flex w-full items-center justify-between gap-4 px-4 py-5 text-left transition-all cursor-pointer ${
+                    isActive
+                      ? 'bg-elevated pl-6'
+                      : 'bg-void hover:bg-surface'
                   }`}
                 >
-                  <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] tracking-[0.12em] uppercase">
-                    <span className="font-tabular text-ink-muted">
-                      <span className="text-signal">{project.index}</span> / {project.category}
-                    </span>
-                    {project.liveUrl ? (
-                      <span className="inline-flex items-center gap-1.5 text-sage">
-                        <span className="h-1.5 w-1.5 bg-sage" aria-hidden="true" />
-                        LIVE
-                      </span>
-                    ) : project.detailsPending ? (
-                      <span className="inline-flex items-center gap-1.5 text-ink-muted">
-                        <span className="h-1.5 w-1.5 border border-ink-muted" aria-hidden="true" />
-                        SPEC PENDING
-                      </span>
-                    ) : null}
-                  </div>
+                  {/* Amber left target-lock bar */}
+                  <span
+                    aria-hidden="true"
+                    className={`absolute inset-y-0 left-0 w-1 transition-colors ${
+                      isActive ? 'bg-signal' : 'bg-transparent group-hover:bg-sage/60'
+                    }`}
+                  />
 
-                  <div className="space-y-2">
-                    <h3 className="font-display text-[clamp(1.75rem,3vw,2.75rem)] font-semibold leading-[1.04] tracking-[-0.025em] text-ink-primary">
-                      <Link
-                        href={`/work/${project.slug}`}
-                        className="hover:text-signal transition-colors"
-                      >
-                        {project.title}
-                      </Link>
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-3 font-mono text-[10px] tracking-[0.14em] uppercase">
+                      <span className={isActive ? 'text-signal font-semibold' : 'text-ink-muted'}>
+                        MSN-{proj.index}
+                      </span>
+                      <span className="text-grid">//</span>
+                      <span className={proj.liveUrl ? 'text-signal' : proj.detailsPending ? 'text-ink-muted' : 'text-sage'}>
+                        {proj.liveUrl ? 'LIVE' : proj.detailsPending ? 'SPEC PENDING' : 'VERIFIED'}
+                      </span>
+                    </div>
+                    <h3
+                      className={`mt-1 font-display text-2xl font-bold uppercase tracking-wide truncate transition-colors sm:text-3xl ${
+                        isActive ? 'text-ink-primary' : 'text-ink-secondary group-hover:text-ink-primary'
+                      }`}
+                    >
+                      {proj.title}
                     </h3>
-                    <p className="font-mono text-xs tracking-[0.06em] text-sage uppercase">
-                      {project.subtitle}
+                    <p className="mt-0.5 font-mono text-[10px] tracking-[0.08em] text-ink-muted uppercase truncate">
+                      {proj.category}
                     </p>
                   </div>
 
-                  <p className="font-sans text-base leading-[1.65] text-ink-secondary">
-                    {project.summary}
-                  </p>
+                  <ChevronRight
+                    className={`h-5 w-5 shrink-0 transition-transform ${
+                      isActive ? 'translate-x-1 text-signal' : 'text-ink-dim group-hover:text-ink-secondary'
+                    }`}
+                    strokeWidth={1.75}
+                  />
+                </button>
+              );
+            })}
+          </div>
 
-                  {/* Verified highlights (only when available) */}
-                  {project.highlights && (
-                    <div className="grid grid-cols-2 gap-px border border-grid bg-grid sm:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3">
-                      {project.highlights.slice(0, 3).map((item) => (
-                        <div key={item.label} className="bg-surface px-3 py-2.5">
-                          <p className="font-display text-sm font-semibold text-ink-primary font-tabular">
-                            {item.value}
-                          </p>
-                          <p className="mt-0.5 font-mono text-[10px] tracking-[0.06em] text-ink-muted uppercase">
-                            {item.label}
-                          </p>
-                        </div>
-                      ))}
-                    </div>
-                  )}
+          {/* RIGHT: Sticky Live Mission Briefing Stage */}
+          <div className="lg:col-span-7">
+            <div className="lg:sticky lg:top-24 border border-grid bg-surface">
+              <AnimatePresence mode="wait">
+                <m.div
+                  key={activeMission.id}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={{ duration: 0.24, ease: EASE_EDITORIAL }}
+                >
+                  {/* Large Tactical Schematic */}
+                  <div className="border-b border-grid">
+                    <SchematicPlate
+                      variant={activeMission.plateVariant}
+                      index={activeMission.index}
+                      title={activeMission.title}
+                      aspect="wide"
+                      conceptual={activeMission.detailsPending}
+                    />
+                  </div>
 
-                  {/* Verified stack tags OR honest pending label */}
-                  {project.techStack.length > 0 ? (
-                    <div className="flex flex-wrap gap-1.5">
-                      {project.techStack.slice(0, 6).map((tech) => (
-                        <span
-                          key={tech}
-                          className="border border-grid bg-surface px-2.5 py-1 font-mono text-[10px] tracking-[0.06em] text-ink-secondary uppercase"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                      {project.techStack.length > 6 && (
-                        <span className="border border-grid px-2 py-1 font-mono text-[10px] text-ink-muted">
-                          +{project.techStack.length - 6}
+                  {/* Mission Briefing Details */}
+                  <div className="space-y-6 p-6 sm:p-8">
+                    <div className="flex flex-wrap items-start justify-between gap-4">
+                      <div>
+                        <p className="font-mono text-[10px] tracking-[0.16em] text-signal uppercase">
+                          MSN-{activeMission.index} // {activeMission.subtitle}
+                        </p>
+                        <h3 className="mt-1 font-display text-3xl font-extrabold uppercase tracking-tight text-ink-primary sm:text-4xl">
+                          {activeMission.title}
+                        </h3>
+                      </div>
+
+                      {activeMission.liveUrl && (
+                        <span className="inline-flex items-center gap-1.5 border border-signal bg-signal/15 px-2.5 py-1 font-mono text-[10px] font-semibold tracking-[0.12em] text-signal uppercase">
+                          <span className="h-1.5 w-1.5 bg-signal" />
+                          LIVE DEPLOY
                         </span>
                       )}
                     </div>
-                  ) : (
-                    <div className="border border-grid bg-surface px-3.5 py-2.5 font-mono text-[11px] tracking-[0.06em] text-ink-muted">
-                      Tech stack &amp; repository links pending verification.
-                    </div>
-                  )}
 
-                  {/* Actions */}
-                  <div className="flex flex-wrap items-center gap-5 pt-2">
-                    <Link
-                      href={`/work/${project.slug}`}
-                      className="link-editorial font-mono text-xs font-semibold tracking-[0.1em] text-signal hover:text-signal-hi uppercase"
-                    >
-                      <span>View Case Study</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2} />
-                    </Link>
+                    <p className="font-sans text-sm leading-[1.7] text-ink-secondary sm:text-base">
+                      {activeMission.summary}
+                    </p>
 
-                    {project.liveUrl && (
-                      <a
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="link-editorial font-mono text-xs tracking-[0.1em] text-ink-primary hover:text-sage uppercase"
-                      >
-                        <span>Live Site</span>
-                        <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />
-                        <span className="sr-only"> (opens in new tab)</span>
-                      </a>
+                    {activeMission.highlights && (
+                      <div className="grid grid-cols-2 gap-px border border-grid bg-grid sm:grid-cols-4">
+                        {activeMission.highlights.map((h) => (
+                          <div key={h.label} className="bg-void px-3.5 py-3">
+                            <p className="font-display text-xl font-bold text-ink-primary font-tabular">
+                              {h.value}
+                            </p>
+                            <p className="font-mono text-[9px] tracking-[0.1em] text-ink-muted uppercase">
+                              {h.label}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
                     )}
+
+                    {/* Verified stack or honest pending notice */}
+                    {activeMission.techStack.length > 0 ? (
+                      <div className="flex flex-wrap gap-1.5">
+                        {activeMission.techStack.map((tech) => (
+                          <span
+                            key={tech}
+                            className="border border-grid bg-void px-2.5 py-1 font-mono text-[10px] tracking-[0.06em] text-ink-primary uppercase"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+                    ) : (
+                      <div className="border border-grid border-l-2 border-l-signal bg-void px-4 py-3 font-mono text-[11px] text-ink-muted">
+                        Verified tech stack, metrics &amp; repository link are currently pending confirmation.
+                      </div>
+                    )}
+
+                    {/* Actions */}
+                    <div className="flex flex-wrap items-center gap-4 border-t border-grid pt-6">
+                      <Link
+                        href={`/work/${activeMission.slug}`}
+                        className="clip-cut inline-flex min-h-[48px] items-center gap-2 bg-signal px-6 py-3 font-mono text-xs font-semibold tracking-[0.14em] text-void uppercase hover:bg-signal-hi transition-colors"
+                      >
+                        <span>Open Full Dossier</span>
+                        <ArrowUpRight className="h-4 w-4" strokeWidth={2} />
+                      </Link>
+
+                      {activeMission.liveUrl && (
+                        <a
+                          href={activeMission.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex min-h-[48px] items-center gap-2 border border-grid bg-void px-5 py-3 font-mono text-xs tracking-[0.12em] text-ink-primary uppercase hover:border-sage hover:text-sage transition-colors"
+                        >
+                          <span>Launch Live</span>
+                          <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />
+                        </a>
+                      )}
+                    </div>
                   </div>
-                </div>
-              </article>
-            );
-          })}
+                </m.div>
+              </AnimatePresence>
+            </div>
+          </div>
         </div>
       </div>
     </section>

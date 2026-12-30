@@ -21,7 +21,7 @@ interface TerminalOverlayProps {
 }
 
 const INITIAL_LINES: TerminalLine[] = [
-  { id: 1, kind: 'accent', text: 'ASLAM HUSSAIN // DIGITAL DIMENSION TERMINAL v1.0' },
+  { id: 1, kind: 'accent', text: 'PLAYER 01 // ASLAM HUSSAIN HQ TERMINAL v2.0' },
   { id: 2, kind: 'out', text: 'Type "help" for available commands. Press Esc to close.' },
 ];
 
@@ -111,13 +111,28 @@ export default function TerminalOverlay({ open, onClose }: TerminalOverlayProps)
 
     if (cmd.startsWith('goto ')) {
       const section = cmd.slice(5).trim();
-      const valid = ['top', 'statement', 'about', 'work', 'capabilities', 'experience', 'credentials', 'contact'];
-      if (valid.includes(section)) {
+      const map: Record<string, string> = {
+        top: 'top',
+        atrium: 'top',
+        about: 'about',
+        profile: 'about',
+        work: 'work',
+        missions: 'work',
+        capabilities: 'capabilities',
+        arsenal: 'capabilities',
+        experience: 'experience',
+        history: 'experience',
+        log: 'experience',
+        contact: 'contact',
+        comms: 'contact',
+      };
+      const resolved = map[section];
+      if (resolved) {
         onClose();
         setLocation('/');
-        window.setTimeout(() => scrollToTarget(`#${section}`), 80);
+        window.setTimeout(() => scrollToTarget(`#${resolved}`), 80);
       } else {
-        push('out', `Valid sections: ${valid.join(', ')}`);
+        push('out', 'Valid sectors: atrium, profile, missions, arsenal, history, comms');
       }
       return;
     }

@@ -1,9 +1,10 @@
 export interface AtriumStationMeta {
-  id: 'systems' | 'ai' | 'archive';
+  id: 'profile' | 'missions' | 'arsenal' | 'history' | 'comms';
   index: string;
+  code: string;
   label: string;
   detail: string;
-  projects: string;
+  preview: string;
   position: [number, number, number];
   rotationY: number;
   accent: string;
@@ -12,36 +13,63 @@ export interface AtriumStationMeta {
 
 export const ATRIUM_STATIONS: AtriumStationMeta[] = [
   {
-    id: 'systems',
+    id: 'profile',
     index: '01',
-    label: 'SYSTEMS BAY',
-    detail: 'Production full-stack platforms, REST/WebSocket APIs, Dockerized media engines & PWA ecosystems.',
-    projects: 'ORQESTRA · MotionBeast Ultra · NOTX Connect',
-    position: [-5.6, 0, -3.4],
-    rotationY: Math.PI * 0.24,
-    accent: '#FF5A1F',
-    targetSection: '#work',
+    code: 'SEC-01',
+    label: 'PLAYER PROFILE',
+    detail: 'About Aslam Hussain — B.Tech CSE (AI & ML), background, unedited portrait & gaming focus.',
+    preview: 'AITS Kadapa · CGPA 8.33/10 · 2023–2027',
+    position: [-6.4, 0, 1.4],
+    rotationY: Math.PI * 0.44,
+    accent: '#ECE9E1',
+    targetSection: '#about',
   },
   {
-    id: 'ai',
+    id: 'missions',
     index: '02',
-    label: 'INTELLIGENCE BAY',
-    detail: 'Speech transcription, semantic scoring, Google Gemini workflows & human-in-the-loop AI systems.',
-    projects: 'VBCUA · AI Content Detection · KAI NOTES',
-    position: [5.6, 0, -3.4],
-    rotationY: -Math.PI * 0.24,
-    accent: '#8FA395',
+    code: 'SEC-02',
+    label: 'MISSION DATABASE',
+    detail: 'Interactive split-view mission select console across all seven engineering dossiers.',
+    preview: 'ORQESTRA · MotionBeast Ultra · VBCUA · +4',
+    position: [-5.4, 0, -4.4],
+    rotationY: Math.PI * 0.22,
+    accent: '#D99B26',
     targetSection: '#work',
   },
   {
-    id: 'archive',
+    id: 'arsenal',
     index: '03',
-    label: 'SECTOR ARCHIVE',
-    detail: 'All seven engineering case studies, technical stack matrix, background log & contact.',
-    projects: '07 Case Studies · EduVault · Verified Stack',
+    code: 'SEC-03',
+    label: 'TECH ARSENAL',
+    detail: 'Six-bay hardware loadout deck cross-referencing verified skills against live projects.',
+    preview: 'Python · FastAPI · React · Gemini · Whisper',
     position: [0, 0, -7.8],
     rotationY: 0,
-    accent: '#F1EFEA',
-    targetSection: '#work',
+    accent: '#6E93A6',
+    targetSection: '#capabilities',
+  },
+  {
+    id: 'history',
+    index: '04',
+    code: 'SEC-04',
+    label: 'CAREER HISTORY',
+    detail: 'Service record ledger covering education, Google Cloud GenAI internship & credentials.',
+    preview: 'Google Cloud GenAI 120h · B.Tech CSE AI/ML',
+    position: [5.4, 0, -4.4],
+    rotationY: -Math.PI * 0.22,
+    accent: '#9EB0BE',
+    targetSection: '#experience',
+  },
+  {
+    id: 'comms',
+    index: '05',
+    code: 'SEC-05',
+    label: 'COMMS TERMINAL',
+    detail: 'Direct communication hub with email relay, GitHub, LinkedIn & resume access status.',
+    preview: 'Email · GitHub (ZMAXX07) · LinkedIn',
+    position: [6.4, 0, 1.4],
+    rotationY: -Math.PI * 0.44,
+    accent: '#D99B26',
+    targetSection: '#contact',
   },
 ];

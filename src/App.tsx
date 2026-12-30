@@ -32,7 +32,7 @@ export function App() {
     setExploring(false);
   }, [location]);
 
-  // Global keyboard shortcut: "/" or "~" toggles interactive terminal (ignored while exploring)
+  // Global keyboard shortcuts: "/" toggles terminal, "M" toggles tactical pause map
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (exploring) return;
@@ -46,6 +46,9 @@ export function App() {
       if (e.key === '/' || e.key === '~') {
         e.preventDefault();
         setTerminalOpen((prev) => !prev);
+      } else if (e.key === 'm' || e.key === 'M') {
+        e.preventDefault();
+        setMenuOpen((prev) => !prev);
       }
     };
     window.addEventListener('keydown', onKey);

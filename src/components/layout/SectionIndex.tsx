@@ -29,8 +29,8 @@ export function SectionIndex() {
 
   return (
     <aside
-      aria-label="Section index"
-      className="fixed right-5 top-1/2 z-30 hidden -translate-y-1/2 flex-col items-end gap-3 xl:flex"
+      aria-label="Sector indicator rail"
+      className="fixed right-5 top-1/2 z-30 hidden -translate-y-1/2 flex-col items-end gap-3.5 xl:flex"
     >
       {SECTION_INDEX_ITEMS.map((item) => {
         const isActive = active === item.id;
@@ -44,16 +44,16 @@ export function SectionIndex() {
             className="group flex items-center gap-2.5 py-0.5 cursor-pointer"
           >
             <span
-              className={`font-mono text-[10px] tracking-[0.1em] transition-all duration-200 ${
+              className={`font-mono text-[10px] tracking-[0.12em] uppercase transition-all duration-200 ${
                 isActive
                   ? 'opacity-100 text-signal translate-x-0'
                   : 'opacity-0 text-ink-muted translate-x-1 group-hover:opacity-100 group-hover:translate-x-0'
               }`}
             >
-              {item.index}
+              {item.label}
             </span>
             <span
-              className={`block h-px transition-all duration-300 ${
+              className={`block h-[2px] transition-all duration-300 ${
                 isActive
                   ? 'w-7 bg-signal'
                   : 'w-3 bg-ink-dim group-hover:w-5 group-hover:bg-ink-secondary'

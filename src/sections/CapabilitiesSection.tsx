@@ -1,138 +1,162 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'wouter';
+import { AnimatePresence } from 'motion/react';
+import * as m from 'motion/react-m';
 import { ArrowUpRight } from 'lucide-react';
 import { SKILL_GROUPS } from '../data/skills';
 import { PROJECTS } from '../data/projects';
-import { SectionHeader } from '../components/ui/SectionHeader';
+import { EASE_EDITORIAL } from '../lib/sceneState';
 
+/**
+ * SEC-03 // TECH ARSENAL — Blueprint Steel-Blue Horizontal Tabbed Loadout Rack.
+ * Completely distinct from cards: select a Bay along the top rail to inspect
+ * every skill and its connected verified missions (or switch to ALL BAYS view).
+ */
 export function CapabilitiesSection() {
-  const [selectedSkill, setSelectedSkill] = useState<string | null>(null);
+  const [activeCode, setActiveCode] = useState<string>('ALL');
 
-  const matchedProjects = useMemo(() => {
-    if (!selectedSkill) return [];
-    const found = SKILL_GROUPS.flatMap((g) => g.skills).find((s) => s.name === selectedSkill);
-    if (!found) return [];
-    return PROJECTS.filter((p) => found.projects.includes(p.id));
-  }, [selectedSkill]);
-
-  const toggleSkill = (name: string) => {
-    setSelectedSkill((prev) => (prev === name ? null : name));
-  };
+  const visibleGroups = useMemo(() => {
+    if (activeCode === 'ALL') return SKILL_GROUPS;
+    return SKILL_GROUPS.filter((g) => g.code === activeCode);
+  }, [activeCode]);
 
   return (
     <section
       id="capabilities"
       aria-labelledby="capabilities-heading"
-      className="relative border-t border-grid bg-void py-20 sm:py-28 lg:py-36"
+      className="relative border-t border-grid bg-surface text-ink-primary py-20 sm:py-28 lg:py-32"
     >
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-16">
-        <SectionHeader
-          index="04"
-          label="Technical Capabilities"
-          title="Stack Architecture"
-          headingId="capabilities-heading"
-          aside="Select a skill to trace verified systems"
-        />
+      <div className="bg-blueprint pointer-events-none absolute inset-0 opacity-65" aria-hidden="true" />
 
-        {/* Drafted matrix rows */}
-        <div className="border-t border-grid">
-          {SKILL_GROUPS.map((group) => (
-            <div
-              key={group.index}
-              className="reveal-up grid grid-cols-1 gap-5 border-b border-grid py-7 md:grid-cols-12 md:items-start md:gap-8"
-            >
-              <div className="flex items-baseline gap-3 md:col-span-3">
-                <span className="font-mono text-xs text-signal font-tabular">{group.index}</span>
-                <h3 className="font-mono text-xs font-medium tracking-[0.12em] text-ink-primary uppercase">
-                  {group.category}
-                </h3>
-              </div>
-
-              <div className="flex flex-wrap gap-2 md:col-span-9">
-                {group.skills.map((skill) => {
-                  const isActive = selectedSkill === skill.name;
-                  const hasLinks = skill.projects.length > 0;
-                  return (
-                    <button
-                      key={skill.name}
-                      type="button"
-                      onClick={() => toggleSkill(skill.name)}
-                      aria-pressed={isActive}
-                      className={`inline-flex min-h-[38px] items-center gap-2 border px-3.5 py-1.5 font-mono text-xs transition-colors cursor-pointer ${
-                        isActive
-                          ? 'border-signal bg-signal text-void font-semibold'
-                          : selectedSkill
-                            ? 'border-grid/70 bg-void text-ink-muted hover:border-ink-secondary hover:text-ink-primary'
-                            : 'border-grid bg-surface text-ink-secondary hover:border-sage hover:text-ink-primary'
-                      }`}
-                    >
-                      <span>{skill.name}</span>
-                      {hasLinks && (
-                        <span
-                          className={`text-[10px] font-tabular ${
-                            isActive ? 'text-void/80' : 'text-sage'
-                          }`}
-                        >
-                          {skill.projects.length}
-                        </span>
-                      )}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* Interactive cross-reference bar */}
-        <div
-          className="mt-6 flex min-h-[60px] flex-col justify-center gap-3 border border-grid bg-surface px-5 py-4 sm:flex-row sm:items-center sm:justify-between"
-          aria-live="polite"
-        >
-          {!selectedSkill ? (
-            <p className="font-mono text-xs text-ink-muted">
-              <span className="text-sage">TIP:</span> Click any capability above to inspect the featured projects using it.
+      <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-16">
+        <div className="mb-10 flex flex-col gap-5 border-b border-grid pb-8 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <p className="mb-3 font-mono text-[11px] tracking-[0.18em] uppercase">
+              <span className="mr-2 bg-signal px-2 py-0.5 font-semibold text-void">03</span>
+              <span className="text-sage">TECH ARSENAL</span>
             </p>
-          ) : matchedProjects.length > 0 ? (
-            <>
-              <div className="flex flex-wrap items-center gap-3 font-mono text-xs">
-                <span className="text-ink-muted uppercase">
-                  <span className="text-signal">{selectedSkill}</span> used in:
-                </span>
-                {matchedProjects.map((proj) => (
-                  <Link
-                    key={proj.id}
-                    href={`/work/${proj.slug}`}
-                    className="inline-flex items-center gap-1 border border-sage/60 bg-void px-2.5 py-1 text-sage hover:border-signal hover:text-signal transition-colors"
-                  >
-                    <span>{proj.title}</span>
-                    <ArrowUpRight className="h-3 w-3" />
-                  </Link>
-                ))}
-              </div>
-              <button
-                type="button"
-                onClick={() => setSelectedSkill(null)}
-                className="self-start font-mono text-[11px] tracking-[0.1em] text-ink-muted hover:text-ink-primary uppercase cursor-pointer sm:self-auto"
-              >
-                Clear
-              </button>
-            </>
-          ) : (
-            <>
-              <p className="font-mono text-xs text-ink-secondary">
-                <span className="text-signal">{selectedSkill}</span> — Core skill listed across general engineering workflow (no featured case study mapped yet).
-              </p>
-              <button
-                type="button"
-                onClick={() => setSelectedSkill(null)}
-                className="self-start font-mono text-[11px] tracking-[0.1em] text-ink-muted hover:text-ink-primary uppercase cursor-pointer sm:self-auto"
-              >
-                Clear
-              </button>
-            </>
-          )}
+            <h2
+              id="capabilities-heading"
+              className="reveal-up font-display text-[clamp(2.75rem,6vw,5.25rem)] font-extrabold leading-[0.88] tracking-[0.01em] uppercase"
+            >
+              System Loadout
+            </h2>
+          </div>
+
+          <p className="font-mono text-[11px] tracking-[0.12em] text-ink-muted uppercase">
+            06 Engineering Bays // No Fabricated Ratings
+          </p>
         </div>
+
+        {/* Horizontal Bay Selector Rail */}
+        <div
+          className="mb-8 flex flex-wrap gap-1 border-b border-grid pb-4"
+          role="tablist"
+          aria-label="Technology arsenal bays"
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeCode === 'ALL'}
+            onClick={() => setActiveCode('ALL')}
+            className={`min-h-[40px] border px-4 py-2 font-mono text-[11px] tracking-[0.12em] uppercase transition-colors cursor-pointer ${
+              activeCode === 'ALL'
+                ? 'border-signal bg-signal text-void font-semibold'
+                : 'border-grid bg-void text-ink-secondary hover:border-sage hover:text-ink-primary'
+            }`}
+          >
+            All Bays
+          </button>
+
+          {SKILL_GROUPS.map((g) => {
+            const active = activeCode === g.code;
+            return (
+              <button
+                key={g.code}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setActiveCode(g.code)}
+                className={`min-h-[40px] border px-4 py-2 font-mono text-[11px] tracking-[0.1em] uppercase transition-colors cursor-pointer ${
+                  active
+                    ? 'border-signal bg-signal text-void font-semibold'
+                    : 'border-grid bg-void text-ink-secondary hover:border-sage hover:text-ink-primary'
+                }`}
+              >
+                <span className={active ? 'text-void/75 mr-1.5' : 'text-ink-muted mr-1.5'}>
+                  {g.index}
+                </span>
+                {g.category.split(' ')[0]}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Wide Horizontal Loadout Ledger */}
+        <AnimatePresence mode="wait">
+          <m.div
+            key={activeCode}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -4 }}
+            transition={{ duration: 0.22, ease: EASE_EDITORIAL }}
+            className="border-t border-grid divide-y divide-grid"
+          >
+            {visibleGroups.map((group) => (
+              <div
+                key={group.code}
+                className="grid grid-cols-1 gap-6 py-8 lg:grid-cols-12 lg:items-start"
+              >
+                {/* Bay Identity */}
+                <div className="lg:col-span-3 space-y-1">
+                  <p className="font-mono text-[10px] tracking-[0.16em] text-signal uppercase">
+                    {group.code} // BAY {group.index}
+                  </p>
+                  <h3 className="font-display text-2xl font-bold uppercase text-ink-primary">
+                    {group.category}
+                  </h3>
+                </div>
+
+                {/* Skill rows with direct linked mission badges */}
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:col-span-9">
+                  {group.skills.map((skill) => {
+                    const linked = PROJECTS.filter((p) => skill.projects.includes(p.id));
+                    return (
+                      <div
+                        key={skill.name}
+                        className="flex flex-col justify-between gap-2 border border-grid bg-void px-4 py-3.5"
+                      >
+                        <div className="flex items-center justify-between gap-3">
+                          <span className="font-display text-lg font-bold tracking-wide text-ink-primary uppercase">
+                            {skill.name}
+                          </span>
+                          <span className="font-mono text-[10px] tracking-[0.1em] text-sage uppercase">
+                            {linked.length > 0 ? `${linked.length} LINKED` : 'CORE'}
+                          </span>
+                        </div>
+
+                        {linked.length > 0 && (
+                          <div className="flex flex-wrap gap-x-3 gap-y-1 border-t border-grid/70 pt-2">
+                            {linked.map((proj) => (
+                              <Link
+                                key={proj.id}
+                                href={`/work/${proj.slug}`}
+                                className="inline-flex items-center gap-1 font-mono text-[10px] tracking-[0.06em] text-ink-secondary hover:text-signal transition-colors"
+                              >
+                                <span>{proj.title}</span>
+                                <ArrowUpRight className="h-3 w-3" />
+                              </Link>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
+          </m.div>
+        </AnimatePresence>
       </div>
     </section>
   );

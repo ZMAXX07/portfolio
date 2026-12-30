@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { ATRIUM_STATIONS } from './CoreAtrium';
-import { atriumState, scrollState } from '../../lib/sceneState';
+import { atriumState, scrollState, type AtriumStationId } from '../../lib/sceneState';
 
 interface PlayerControllerProps {
   mode: 'title' | 'explore';
@@ -289,9 +289,9 @@ export function PlayerController({ mode, active, reducedMotion = false }: Player
     const targetQuat = new THREE.Quaternion().setFromEuler(euler.current);
     camera.quaternion.slerp(targetQuat, reducedMotion ? 1 : Math.min(1, delta * 10));
 
-    // Proximity check for the 3 quiet architectural station monoliths
-    let nearest: AtriumStateStation = null;
-    let bestDist = 3.85;
+    // Proximity check for the 5 destination monoliths
+    let nearest: AtriumStationId | null = null;
+    let bestDist = 3.65;
     for (const st of ATRIUM_STATIONS) {
       const d = Math.hypot(posRef.current.x - st.position[0], posRef.current.z - st.position[2]);
       if (d < bestDist) {
@@ -325,5 +325,3 @@ export function PlayerController({ mode, active, reducedMotion = false }: Player
 
   return null;
 }
-
-type AtriumStateStation = 'systems' | 'ai' | 'archive' | null;

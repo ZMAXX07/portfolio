@@ -78,35 +78,35 @@ export function SchematicPlate({
 function OrqestraDiagram() {
   return (
     <svg viewBox="0 0 420 220" className="h-full w-full max-w-[440px]" fill="none" aria-hidden="true">
-      <rect x="16" y="34" width="388" height="152" stroke="#26292E" strokeWidth="1" strokeDasharray="4 4" />
-      <line x1="94" y1="110" x2="150" y2="110" stroke="#8FA395" strokeWidth="1.25" />
-      <line x1="210" y1="110" x2="266" y2="110" stroke="#FF5A1F" strokeWidth="1.5" />
-      <line x1="326" y1="110" x2="366" y2="110" stroke="#8FA395" strokeWidth="1.25" />
+      <rect x="16" y="34" width="388" height="152" stroke="#293542" strokeWidth="1" strokeDasharray="4 4" />
+      <line x1="94" y1="110" x2="150" y2="110" stroke="#6E93A6" strokeWidth="1.25" />
+      <line x1="210" y1="110" x2="266" y2="110" stroke="#D99B26" strokeWidth="1.5" />
+      <line x1="326" y1="110" x2="366" y2="110" stroke="#6E93A6" strokeWidth="1.25" />
 
-      <rect x="34" y="84" width="60" height="52" fill="#0B0C0E" stroke="#C8C4BC" strokeWidth="1.25" />
-      <text x="64" y="108" textAnchor="middle" fill="#F1EFEA" fontSize="9" fontFamily="monospace">INTAKE</text>
-      <text x="64" y="121" textAnchor="middle" fill="#8E9096" fontSize="7" fontFamily="monospace">ORDER</text>
+      <rect x="34" y="84" width="60" height="52" fill="#0E1318" stroke="#9EB0BE" strokeWidth="1.25" />
+      <text x="64" y="108" textAnchor="middle" fill="#ECE9E1" fontSize="9" fontFamily="monospace">INTAKE</text>
+      <text x="64" y="121" textAnchor="middle" fill="#7C90A0" fontSize="7" fontFamily="monospace">ORDER</text>
 
-      <rect x="150" y="76" width="60" height="68" fill="#0B0C0E" stroke="#FF5A1F" strokeWidth="1.5" />
-      <circle cx="180" cy="96" r="6" stroke="#FF5A1F" strokeWidth="1.25" />
-      <circle cx="180" cy="96" r="2" fill="#FF5A1F" />
-      <text x="180" y="118" textAnchor="middle" fill="#F1EFEA" fontSize="8.5" fontFamily="monospace">GEMINI</text>
-      <text x="180" y="131" textAnchor="middle" fill="#FF6F3C" fontSize="7" fontFamily="monospace">AI PARSE</text>
+      <rect x="150" y="76" width="60" height="68" fill="#0E1318" stroke="#D99B26" strokeWidth="1.5" />
+      <circle cx="180" cy="96" r="6" stroke="#D99B26" strokeWidth="1.25" />
+      <circle cx="180" cy="96" r="2" fill="#D99B26" />
+      <text x="180" y="118" textAnchor="middle" fill="#ECE9E1" fontSize="8.5" fontFamily="monospace">GEMINI</text>
+      <text x="180" y="131" textAnchor="middle" fill="#E9B042" fontSize="7" fontFamily="monospace">AI PARSE</text>
 
-      <rect x="266" y="84" width="60" height="52" fill="#0B0C0E" stroke="#8FA395" strokeWidth="1.25" />
-      <text x="296" y="108" textAnchor="middle" fill="#F1EFEA" fontSize="8.5" fontFamily="monospace">APPROVE</text>
-      <text x="296" y="121" textAnchor="middle" fill="#8FA395" fontSize="7" fontFamily="monospace">HUMAN</text>
+      <rect x="266" y="84" width="60" height="52" fill="#0E1318" stroke="#6E93A6" strokeWidth="1.25" />
+      <text x="296" y="108" textAnchor="middle" fill="#ECE9E1" fontSize="8.5" fontFamily="monospace">APPROVE</text>
+      <text x="296" y="121" textAnchor="middle" fill="#6E93A6" fontSize="7" fontFamily="monospace">HUMAN</text>
 
-      <rect x="366" y="88" width="26" height="44" fill="#181B20" stroke="#F1EFEA" strokeWidth="1.25" />
-      <line x1="371" y1="99" x2="387" y2="99" stroke="#8E9096" strokeWidth="1" />
-      <line x1="371" y1="106" x2="387" y2="106" stroke="#8E9096" strokeWidth="1" />
-      <line x1="371" y1="113" x2="383" y2="113" stroke="#FF5A1F" strokeWidth="1.25" />
+      <rect x="366" y="88" width="26" height="44" fill="#1D2630" stroke="#ECE9E1" strokeWidth="1.25" />
+      <line x1="371" y1="99" x2="387" y2="99" stroke="#7C90A0" strokeWidth="1" />
+      <line x1="371" y1="106" x2="387" y2="106" stroke="#7C90A0" strokeWidth="1" />
+      <line x1="371" y1="113" x2="383" y2="113" stroke="#D99B26" strokeWidth="1.25" />
 
-      <line x1="46" y1="162" x2="374" y2="162" stroke="#26292E" strokeWidth="1" />
-      <text x="210" y="175" textAnchor="middle" fill="#8E9096" fontSize="7.5" fontFamily="monospace" letterSpacing="1.6">
+      <line x1="46" y1="162" x2="374" y2="162" stroke="#293542" strokeWidth="1" />
+      <text x="210" y="175" textAnchor="middle" fill="#7C90A0" fontSize="7.5" fontFamily="monospace" letterSpacing="1.6">
         POSTGRESQL · TRANSACTION-SAFE STOCK · SEQUENTIAL PDF
       </text>
-      <text x="210" y="24" textAnchor="middle" fill="#8FA395" fontSize="7.5" fontFamily="monospace" letterSpacing="1.6">
+      <text x="210" y="24" textAnchor="middle" fill="#6E93A6" fontSize="7.5" fontFamily="monospace" letterSpacing="1.6">
         MULTI-TENANT REAL-TIME SYNC
       </text>
     </svg>
@@ -117,7 +117,7 @@ function MotionBeastDiagram() {
   const tracks = [0, 1, 2, 3, 4, 5, 6, 7];
   return (
     <svg viewBox="0 0 420 220" className="h-full w-full max-w-[440px]" fill="none" aria-hidden="true">
-      <line x1="32" y1="38" x2="388" y2="38" stroke="#8E9096" strokeWidth="1" />
+      <line x1="32" y1="38" x2="388" y2="38" stroke="#7C90A0" strokeWidth="1" />
       {Array.from({ length: 19 }).map((_, i) => (
         <line
           key={i}
@@ -125,7 +125,7 @@ function MotionBeastDiagram() {
           y1={i % 3 === 0 ? 28 : 33}
           x2={32 + i * 19.7}
           y2="38"
-          stroke={i % 3 === 0 ? '#C8C4BC' : '#3A3D43'}
+          stroke={i % 3 === 0 ? '#9EB0BE' : '#3D4D5C'}
           strokeWidth="1"
         />
       ))}
@@ -136,25 +136,25 @@ function MotionBeastDiagram() {
         const isAccent = t === 2 || t === 5;
         return (
           <g key={t}>
-            <line x1="32" y1={y + 6} x2="388" y2={y + 6} stroke="#1F2227" strokeWidth="1" />
+            <line x1="32" y1={y + 6} x2="388" y2={y + 6} stroke="#25303C" strokeWidth="1" />
             <rect
               x={start}
               y={y}
               width={Math.min(w, 384 - start)}
               height="11"
-              fill={isAccent ? '#181B20' : '#121417'}
-              stroke={isAccent ? '#8FA395' : '#3A3D43'}
+              fill={isAccent ? '#1D2630' : '#151C24'}
+              stroke={isAccent ? '#6E93A6' : '#3D4D5C'}
               strokeWidth="1"
             />
           </g>
         );
       })}
-      <line x1="232" y1="22" x2="232" y2="196" stroke="#FF5A1F" strokeWidth="1.5" />
-      <polygon points="226,22 238,22 232,31" fill="#FF5A1F" />
-      <text x="32" y="209" fill="#8E9096" fontSize="7.5" fontFamily="monospace" letterSpacing="1.4">
+      <line x1="232" y1="22" x2="232" y2="196" stroke="#D99B26" strokeWidth="1.5" />
+      <polygon points="226,22 238,22 232,31" fill="#D99B26" />
+      <text x="32" y="209" fill="#7C90A0" fontSize="7.5" fontFamily="monospace" letterSpacing="1.4">
         14-TRACK · 130 FX · 57 API · 119 TESTS
       </text>
-      <text x="388" y="209" textAnchor="end" fill="#FF6F3C" fontSize="7.5" fontFamily="monospace">
+      <text x="388" y="209" textAnchor="end" fill="#E9B042" fontSize="7.5" fontFamily="monospace">
         WS SYNC
       </text>
     </svg>
@@ -165,7 +165,7 @@ function VbcuaDiagram() {
   const bars = [14, 28, 44, 22, 56, 38, 66, 48, 30, 58, 72, 40, 26, 52, 34, 62, 42, 18, 36, 24];
   return (
     <svg viewBox="0 0 420 220" className="h-full w-full max-w-[440px]" fill="none" aria-hidden="true">
-      <line x1="28" y1="88" x2="392" y2="88" stroke="#26292E" strokeWidth="1" />
+      <line x1="28" y1="88" x2="392" y2="88" stroke="#293542" strokeWidth="1" />
       {bars.map((h, i) => {
         const x = 36 + i * 18;
         const active = i >= 6 && i <= 12;
@@ -176,27 +176,27 @@ function VbcuaDiagram() {
             y1={88 - h * 0.58}
             x2={x}
             y2={88 + h * 0.58}
-            stroke={active ? '#FF5A1F' : '#8FA395'}
+            stroke={active ? '#D99B26' : '#6E93A6'}
             strokeWidth="2.5"
             opacity={active ? 0.95 : 0.55}
           />
         );
       })}
-      <line x1="60" y1="158" x2="360" y2="158" stroke="#3A3D43" strokeWidth="1" />
+      <line x1="60" y1="158" x2="360" y2="158" stroke="#3D4D5C" strokeWidth="1" />
       {[
-        { x: 60, t: 'WHISPER', c: '#F1EFEA' },
-        { x: 160, t: 'EMBEDDINGS', c: '#8FA395' },
-        { x: 260, t: 'LIBROSA', c: '#8FA395' },
-        { x: 360, t: 'GEMINI', c: '#FF5A1F' },
+        { x: 60, t: 'WHISPER', c: '#ECE9E1' },
+        { x: 160, t: 'EMBEDDINGS', c: '#6E93A6' },
+        { x: 260, t: 'LIBROSA', c: '#6E93A6' },
+        { x: 360, t: 'GEMINI', c: '#D99B26' },
       ].map((n) => (
         <g key={n.t}>
-          <circle cx={n.x} cy="158" r="5" fill="#0B0C0E" stroke={n.c} strokeWidth="1.5" />
+          <circle cx={n.x} cy="158" r="5" fill="#0E1318" stroke={n.c} strokeWidth="1.5" />
           <text x={n.x} y="180" textAnchor="middle" fill={n.c} fontSize="8" fontFamily="monospace" letterSpacing="1">
             {n.t}
           </text>
         </g>
       ))}
-      <text x="210" y="206" textAnchor="middle" fill="#8E9096" fontSize="7.5" fontFamily="monospace" letterSpacing="1.4">
+      <text x="210" y="206" textAnchor="middle" fill="#7C90A0" fontSize="7.5" fontFamily="monospace" letterSpacing="1.4">
         WEIGHTED SCORE · JWT AUTH · PDF REPORT
       </text>
     </svg>
@@ -206,25 +206,25 @@ function VbcuaDiagram() {
 function NotxDiagram() {
   return (
     <svg viewBox="0 0 280 280" className="h-full w-full max-w-[260px]" fill="none" aria-hidden="true">
-      <rect x="34" y="34" width="212" height="212" stroke="#26292E" strokeWidth="1" />
-      <rect x="48" y="48" width="52" height="52" stroke="#F1EFEA" strokeWidth="1.5" />
-      <rect x="64" y="64" width="20" height="20" fill="#FF5A1F" />
-      <rect x="180" y="48" width="52" height="52" stroke="#F1EFEA" strokeWidth="1.5" />
-      <rect x="196" y="64" width="20" height="20" fill="#8FA395" />
-      <rect x="48" y="180" width="52" height="52" stroke="#F1EFEA" strokeWidth="1.5" />
-      <rect x="64" y="196" width="20" height="20" fill="#8FA395" />
-      <line x1="100" y1="74" x2="180" y2="74" stroke="#3A3D43" strokeWidth="1" strokeDasharray="3 3" />
-      <line x1="74" y1="100" x2="74" y2="180" stroke="#3A3D43" strokeWidth="1" strokeDasharray="3 3" />
-      <line x1="100" y1="206" x2="206" y2="100" stroke="#8FA395" strokeWidth="1" opacity="0.55" />
-      <circle cx="140" cy="140" r="24" fill="#0B0C0E" stroke="#FF5A1F" strokeWidth="1.25" />
-      <text x="140" y="143" textAnchor="middle" fill="#F1EFEA" fontSize="9" fontFamily="monospace">PWA</text>
-      <rect x="166" y="176" width="16" height="16" fill="#181B20" stroke="#C8C4BC" strokeWidth="1" />
-      <rect x="190" y="176" width="16" height="16" fill="#181B20" stroke="#8FA395" strokeWidth="1" />
-      <rect x="214" y="176" width="16" height="16" fill="#181B20" stroke="#3A3D43" strokeWidth="1" />
-      <rect x="166" y="200" width="16" height="16" fill="#181B20" stroke="#3A3D43" strokeWidth="1" />
-      <rect x="190" y="200" width="16" height="16" fill="#FF5A1F" opacity="0.85" />
-      <rect x="214" y="200" width="16" height="16" fill="#181B20" stroke="#C8C4BC" strokeWidth="1" />
-      <text x="140" y="264" textAnchor="middle" fill="#8E9096" fontSize="7.5" fontFamily="monospace" letterSpacing="1.4">
+      <rect x="34" y="34" width="212" height="212" stroke="#293542" strokeWidth="1" />
+      <rect x="48" y="48" width="52" height="52" stroke="#ECE9E1" strokeWidth="1.5" />
+      <rect x="64" y="64" width="20" height="20" fill="#D99B26" />
+      <rect x="180" y="48" width="52" height="52" stroke="#ECE9E1" strokeWidth="1.5" />
+      <rect x="196" y="64" width="20" height="20" fill="#6E93A6" />
+      <rect x="48" y="180" width="52" height="52" stroke="#ECE9E1" strokeWidth="1.5" />
+      <rect x="64" y="196" width="20" height="20" fill="#6E93A6" />
+      <line x1="100" y1="74" x2="180" y2="74" stroke="#3D4D5C" strokeWidth="1" strokeDasharray="3 3" />
+      <line x1="74" y1="100" x2="74" y2="180" stroke="#3D4D5C" strokeWidth="1" strokeDasharray="3 3" />
+      <line x1="100" y1="206" x2="206" y2="100" stroke="#6E93A6" strokeWidth="1" opacity="0.55" />
+      <circle cx="140" cy="140" r="24" fill="#0E1318" stroke="#D99B26" strokeWidth="1.25" />
+      <text x="140" y="143" textAnchor="middle" fill="#ECE9E1" fontSize="9" fontFamily="monospace">PWA</text>
+      <rect x="166" y="176" width="16" height="16" fill="#1D2630" stroke="#9EB0BE" strokeWidth="1" />
+      <rect x="190" y="176" width="16" height="16" fill="#1D2630" stroke="#6E93A6" strokeWidth="1" />
+      <rect x="214" y="176" width="16" height="16" fill="#1D2630" stroke="#3D4D5C" strokeWidth="1" />
+      <rect x="166" y="200" width="16" height="16" fill="#1D2630" stroke="#3D4D5C" strokeWidth="1" />
+      <rect x="190" y="200" width="16" height="16" fill="#D99B26" opacity="0.85" />
+      <rect x="214" y="200" width="16" height="16" fill="#1D2630" stroke="#9EB0BE" strokeWidth="1" />
+      <text x="140" y="264" textAnchor="middle" fill="#7C90A0" fontSize="7.5" fontFamily="monospace" letterSpacing="1.4">
         EVENTS · QR · DIRECTORY · MESSAGING
       </text>
     </svg>
@@ -238,16 +238,16 @@ function AiDetectionDiagram() {
   return (
     <svg viewBox="0 0 420 220" className="h-full w-full max-w-[440px]" fill="none" aria-hidden="true">
       {/* Upper lane: Text token inspection */}
-      <rect x="22" y="34" width="112" height="60" fill="#0B0C0E" stroke="#8FA395" strokeWidth="1.25" />
-      <line x1="34" y1="50" x2="112" y2="50" stroke="#C8C4BC" strokeWidth="2" />
-      <line x1="34" y1="62" x2="96" y2="62" stroke="#8FA395" strokeWidth="2" />
-      <line x1="34" y1="74" x2="120" y2="74" stroke="#3A3D43" strokeWidth="2" />
-      <text x="78" y="88" textAnchor="middle" fill="#8FA395" fontSize="7" fontFamily="monospace" letterSpacing="1.2">
+      <rect x="22" y="34" width="112" height="60" fill="#0E1318" stroke="#6E93A6" strokeWidth="1.25" />
+      <line x1="34" y1="50" x2="112" y2="50" stroke="#9EB0BE" strokeWidth="2" />
+      <line x1="34" y1="62" x2="96" y2="62" stroke="#6E93A6" strokeWidth="2" />
+      <line x1="34" y1="74" x2="120" y2="74" stroke="#3D4D5C" strokeWidth="2" />
+      <text x="78" y="88" textAnchor="middle" fill="#6E93A6" fontSize="7" fontFamily="monospace" letterSpacing="1.2">
         TEXT INPUT
       </text>
 
       {/* Lower lane: Image patch scan grid */}
-      <rect x="22" y="120" width="112" height="68" fill="#0B0C0E" stroke="#FF5A1F" strokeWidth="1.25" />
+      <rect x="22" y="120" width="112" height="68" fill="#0E1318" stroke="#D99B26" strokeWidth="1.25" />
       {[0, 1, 2, 3].map((c) =>
         [0, 1, 2].map((r) => (
           <rect
@@ -256,36 +256,36 @@ function AiDetectionDiagram() {
             y={130 + r * 14}
             width="16"
             height="10"
-            fill={c === 2 && r === 1 ? '#FF5A1F' : '#181B20'}
-            stroke={c === 2 && r === 1 ? '#FF5A1F' : '#3A3D43'}
+            fill={c === 2 && r === 1 ? '#D99B26' : '#1D2630'}
+            stroke={c === 2 && r === 1 ? '#D99B26' : '#3D4D5C'}
             strokeWidth="0.8"
           />
         ))
       )}
-      <text x="78" y="182" textAnchor="middle" fill="#FF6F3C" fontSize="7" fontFamily="monospace" letterSpacing="1.2">
+      <text x="78" y="182" textAnchor="middle" fill="#E9B042" fontSize="7" fontFamily="monospace" letterSpacing="1.2">
         IMAGE GRID
       </text>
 
       {/* Converging analysis connectors */}
-      <path d="M134 64 H194 V96 H224" stroke="#8FA395" strokeWidth="1.25" />
-      <path d="M134 154 H194 V120 H224" stroke="#FF5A1F" strokeWidth="1.25" />
+      <path d="M134 64 H194 V96 H224" stroke="#6E93A6" strokeWidth="1.25" />
+      <path d="M134 154 H194 V120 H224" stroke="#D99B26" strokeWidth="1.25" />
 
       {/* Center analysis prism */}
-      <rect x="224" y="68" width="84" height="80" fill="#121417" stroke="#C8C4BC" strokeWidth="1.25" />
-      <polygon points="266,82 292,108 266,134 240,108" fill="#0B0C0E" stroke="#FF5A1F" strokeWidth="1.25" />
-      <circle cx="266" cy="108" r="3" fill="#FF5A1F" />
-      <text x="266" y="143" textAnchor="middle" fill="#F1EFEA" fontSize="7" fontFamily="monospace" letterSpacing="1">
+      <rect x="224" y="68" width="84" height="80" fill="#151C24" stroke="#9EB0BE" strokeWidth="1.25" />
+      <polygon points="266,82 292,108 266,134 240,108" fill="#0E1318" stroke="#D99B26" strokeWidth="1.25" />
+      <circle cx="266" cy="108" r="3" fill="#D99B26" />
+      <text x="266" y="143" textAnchor="middle" fill="#ECE9E1" fontSize="7" fontFamily="monospace" letterSpacing="1">
         INSPECT
       </text>
 
       {/* Output evaluation gate */}
-      <line x1="308" y1="108" x2="342" y2="108" stroke="#C8C4BC" strokeWidth="1.25" />
-      <rect x="342" y="78" width="56" height="60" fill="#0B0C0E" stroke="#8FA395" strokeWidth="1.25" />
-      <line x1="354" y1="98" x2="386" y2="98" stroke="#8FA395" strokeWidth="1.5" />
-      <line x1="354" y1="108" x2="378" y2="108" stroke="#3A3D43" strokeWidth="1.5" />
-      <line x1="354" y1="118" x2="382" y2="118" stroke="#FF5A1F" strokeWidth="1.5" />
+      <line x1="308" y1="108" x2="342" y2="108" stroke="#9EB0BE" strokeWidth="1.25" />
+      <rect x="342" y="78" width="56" height="60" fill="#0E1318" stroke="#6E93A6" strokeWidth="1.25" />
+      <line x1="354" y1="98" x2="386" y2="98" stroke="#6E93A6" strokeWidth="1.5" />
+      <line x1="354" y1="108" x2="378" y2="108" stroke="#3D4D5C" strokeWidth="1.5" />
+      <line x1="354" y1="118" x2="382" y2="118" stroke="#D99B26" strokeWidth="1.5" />
 
-      <text x="210" y="208" textAnchor="middle" fill="#8E9096" fontSize="7.5" fontFamily="monospace" letterSpacing="1.4">
+      <text x="210" y="208" textAnchor="middle" fill="#7C90A0" fontSize="7.5" fontFamily="monospace" letterSpacing="1.4">
         DUAL-MODAL PIPELINE · TEXT &amp; IMAGE INSPECTION
       </text>
     </svg>
@@ -299,48 +299,48 @@ function KaiNotesDiagram() {
   return (
     <svg viewBox="0 0 420 220" className="h-full w-full max-w-[440px]" fill="none" aria-hidden="true">
       {/* Unstructured source document */}
-      <rect x="26" y="54" width="84" height="106" fill="#0B0C0E" stroke="#3A3D43" strokeWidth="1.25" />
-      <line x1="38" y1="74" x2="96" y2="74" stroke="#8E9096" strokeWidth="1.5" />
-      <line x1="38" y1="86" x2="88" y2="86" stroke="#8E9096" strokeWidth="1.5" />
-      <line x1="38" y1="98" x2="98" y2="98" stroke="#3A3D43" strokeWidth="1.5" />
-      <line x1="38" y1="110" x2="82" y2="110" stroke="#3A3D43" strokeWidth="1.5" />
-      <line x1="38" y1="122" x2="94" y2="122" stroke="#3A3D43" strokeWidth="1.5" />
-      <text x="68" y="148" textAnchor="middle" fill="#8E9096" fontSize="7" fontFamily="monospace" letterSpacing="1">
+      <rect x="26" y="54" width="84" height="106" fill="#0E1318" stroke="#3D4D5C" strokeWidth="1.25" />
+      <line x1="38" y1="74" x2="96" y2="74" stroke="#7C90A0" strokeWidth="1.5" />
+      <line x1="38" y1="86" x2="88" y2="86" stroke="#7C90A0" strokeWidth="1.5" />
+      <line x1="38" y1="98" x2="98" y2="98" stroke="#3D4D5C" strokeWidth="1.5" />
+      <line x1="38" y1="110" x2="82" y2="110" stroke="#3D4D5C" strokeWidth="1.5" />
+      <line x1="38" y1="122" x2="94" y2="122" stroke="#3D4D5C" strokeWidth="1.5" />
+      <text x="68" y="148" textAnchor="middle" fill="#7C90A0" fontSize="7" fontFamily="monospace" letterSpacing="1">
         RAW INPUT
       </text>
 
       {/* Connector to AI synthesis */}
-      <line x1="110" y1="107" x2="156" y2="107" stroke="#FF5A1F" strokeWidth="1.5" />
+      <line x1="110" y1="107" x2="156" y2="107" stroke="#D99B26" strokeWidth="1.5" />
 
       {/* AI Synthesis ring node */}
-      <circle cx="192" cy="107" r="36" fill="#121417" stroke="#FF5A1F" strokeWidth="1.5" />
-      <circle cx="192" cy="107" r="24" stroke="#3A3D43" strokeWidth="1" strokeDasharray="3 4" />
-      <text x="192" y="105" textAnchor="middle" fill="#F1EFEA" fontSize="8.5" fontFamily="monospace">AI</text>
-      <text x="192" y="117" textAnchor="middle" fill="#FF6F3C" fontSize="6.5" fontFamily="monospace" letterSpacing="0.8">
+      <circle cx="192" cy="107" r="36" fill="#151C24" stroke="#D99B26" strokeWidth="1.5" />
+      <circle cx="192" cy="107" r="24" stroke="#3D4D5C" strokeWidth="1" strokeDasharray="3 4" />
+      <text x="192" y="105" textAnchor="middle" fill="#ECE9E1" fontSize="8.5" fontFamily="monospace">AI</text>
+      <text x="192" y="117" textAnchor="middle" fill="#E9B042" fontSize="6.5" fontFamily="monospace" letterSpacing="0.8">
         SYNTH
       </text>
 
       {/* Connector to structured notes */}
-      <line x1="228" y1="107" x2="274" y2="107" stroke="#8FA395" strokeWidth="1.5" />
+      <line x1="228" y1="107" x2="274" y2="107" stroke="#6E93A6" strokeWidth="1.5" />
 
       {/* Structured output note sheet */}
-      <rect x="274" y="42" width="120" height="124" fill="#0B0C0E" stroke="#8FA395" strokeWidth="1.5" />
-      <rect x="286" y="54" width="38" height="8" fill="#FF5A1F" />
-      <line x1="286" y1="74" x2="380" y2="74" stroke="#F1EFEA" strokeWidth="1.5" />
-      <circle cx="290" cy="92" r="2.2" fill="#8FA395" />
-      <line x1="298" y1="92" x2="372" y2="92" stroke="#C8C4BC" strokeWidth="1.25" />
-      <circle cx="290" cy="108" r="2.2" fill="#8FA395" />
-      <line x1="298" y1="108" x2="362" y2="108" stroke="#C8C4BC" strokeWidth="1.25" />
-      <circle cx="290" cy="124" r="2.2" fill="#8FA395" />
-      <line x1="298" y1="124" x2="376" y2="124" stroke="#8E9096" strokeWidth="1.25" />
-      <text x="334" y="152" textAnchor="middle" fill="#8FA395" fontSize="7" fontFamily="monospace" letterSpacing="1">
+      <rect x="274" y="42" width="120" height="124" fill="#0E1318" stroke="#6E93A6" strokeWidth="1.5" />
+      <rect x="286" y="54" width="38" height="8" fill="#D99B26" />
+      <line x1="286" y1="74" x2="380" y2="74" stroke="#ECE9E1" strokeWidth="1.5" />
+      <circle cx="290" cy="92" r="2.2" fill="#6E93A6" />
+      <line x1="298" y1="92" x2="372" y2="92" stroke="#9EB0BE" strokeWidth="1.25" />
+      <circle cx="290" cy="108" r="2.2" fill="#6E93A6" />
+      <line x1="298" y1="108" x2="362" y2="108" stroke="#9EB0BE" strokeWidth="1.25" />
+      <circle cx="290" cy="124" r="2.2" fill="#6E93A6" />
+      <line x1="298" y1="124" x2="376" y2="124" stroke="#7C90A0" strokeWidth="1.25" />
+      <text x="334" y="152" textAnchor="middle" fill="#6E93A6" fontSize="7" fontFamily="monospace" letterSpacing="1">
         STUDY NOTES
       </text>
 
       {/* Curved active review loop below */}
-      <path d="M334 166 V186 H192 V143" stroke="#3A3D43" strokeWidth="1" strokeDasharray="4 4" />
-      <polygon points="188,148 192,141 196,148" fill="#8FA395" />
-      <text x="263" y="198" textAnchor="middle" fill="#8E9096" fontSize="7.5" fontFamily="monospace" letterSpacing="1.4">
+      <path d="M334 166 V186 H192 V143" stroke="#3D4D5C" strokeWidth="1" strokeDasharray="4 4" />
+      <polygon points="188,148 192,141 196,148" fill="#6E93A6" />
+      <text x="263" y="198" textAnchor="middle" fill="#7C90A0" fontSize="7.5" fontFamily="monospace" letterSpacing="1.4">
         STUDY LOOP · GENERATE &amp; REVIEW
       </text>
     </svg>
@@ -356,39 +356,39 @@ function EduVaultDiagram() {
       {/* Stacked indexed vault layers */}
       {[0, 1, 2].map((i) => {
         const y = 42 + i * 42;
-        const accent = i === 1 ? '#FF5A1F' : '#8FA395';
+        const accent = i === 1 ? '#D99B26' : '#6E93A6';
         return (
           <g key={i}>
-            <rect x="28" y={y} width="128" height="30" fill="#0B0C0E" stroke={i === 1 ? '#FF5A1F' : '#C8C4BC'} strokeWidth="1.2" />
+            <rect x="28" y={y} width="128" height="30" fill="#0E1318" stroke={i === 1 ? '#D99B26' : '#9EB0BE'} strokeWidth="1.2" />
             <rect x="36" y={y + 10} width="10" height="10" fill={accent} />
-            <line x1="56" y1={y + 12} x2="128" y2={y + 12} stroke="#C8C4BC" strokeWidth="1.25" />
-            <line x1="56" y1={y + 20} x2="108" y2={y + 20} stroke="#3A3D43" strokeWidth="1.25" />
+            <line x1="56" y1={y + 12} x2="128" y2={y + 12} stroke="#9EB0BE" strokeWidth="1.25" />
+            <line x1="56" y1={y + 20} x2="108" y2={y + 20} stroke="#3D4D5C" strokeWidth="1.25" />
             {/* Feed lines to distribution hub */}
-            <line x1="156" y1={y + 15} x2="216" y2="100" stroke="#3A3D43" strokeWidth="1" />
+            <line x1="156" y1={y + 15} x2="216" y2="100" stroke="#3D4D5C" strokeWidth="1" />
           </g>
         );
       })}
 
       {/* Central indexed vault router */}
-      <rect x="206" y="70" width="76" height="60" fill="#121417" stroke="#FF5A1F" strokeWidth="1.5" />
-      <line x1="218" y1="88" x2="270" y2="88" stroke="#F1EFEA" strokeWidth="1.25" />
-      <line x1="218" y1="100" x2="258" y2="100" stroke="#8FA395" strokeWidth="1.25" />
-      <line x1="218" y1="112" x2="266" y2="112" stroke="#FF5A1F" strokeWidth="1.25" />
-      <text x="244" y="144" textAnchor="middle" fill="#FF6F3C" fontSize="7" fontFamily="monospace" letterSpacing="1.1">
+      <rect x="206" y="70" width="76" height="60" fill="#151C24" stroke="#D99B26" strokeWidth="1.5" />
+      <line x1="218" y1="88" x2="270" y2="88" stroke="#ECE9E1" strokeWidth="1.25" />
+      <line x1="218" y1="100" x2="258" y2="100" stroke="#6E93A6" strokeWidth="1.25" />
+      <line x1="218" y1="112" x2="266" y2="112" stroke="#D99B26" strokeWidth="1.25" />
+      <text x="244" y="144" textAnchor="middle" fill="#E9B042" fontSize="7" fontFamily="monospace" letterSpacing="1.1">
         INDEX HUB
       </text>
 
       {/* Distribution channels */}
       {[48, 100, 152].map((cy, idx) => (
         <g key={cy}>
-          <line x1="282" y1="100" x2="338" y2={cy} stroke={idx === 1 ? '#8FA395' : '#3A3D43'} strokeWidth="1.25" />
-          <rect x="338" y={cy - 14} width="54" height="28" fill="#0B0C0E" stroke={idx === 1 ? '#8FA395' : '#C8C4BC'} strokeWidth="1.1" />
-          <circle cx="350" cy={cy} r="3" fill={idx === 1 ? '#8FA395' : '#F1EFEA'} />
-          <line x1="358" y1={cy} x2="382" y2={cy} stroke="#8E9096" strokeWidth="1.25" />
+          <line x1="282" y1="100" x2="338" y2={cy} stroke={idx === 1 ? '#6E93A6' : '#3D4D5C'} strokeWidth="1.25" />
+          <rect x="338" y={cy - 14} width="54" height="28" fill="#0E1318" stroke={idx === 1 ? '#6E93A6' : '#9EB0BE'} strokeWidth="1.1" />
+          <circle cx="350" cy={cy} r="3" fill={idx === 1 ? '#6E93A6' : '#ECE9E1'} />
+          <line x1="358" y1={cy} x2="382" y2={cy} stroke="#7C90A0" strokeWidth="1.25" />
         </g>
       ))}
 
-      <text x="210" y="206" textAnchor="middle" fill="#8E9096" fontSize="7.5" fontFamily="monospace" letterSpacing="1.4">
+      <text x="210" y="206" textAnchor="middle" fill="#7C90A0" fontSize="7.5" fontFamily="monospace" letterSpacing="1.4">
         RESOURCE VAULT · ORGANIZED CONTENT DISTRIBUTION
       </text>
     </svg>

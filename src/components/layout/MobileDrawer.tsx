@@ -2,8 +2,9 @@ import { useEffect } from 'react';
 import { useLocation } from 'wouter';
 import { AnimatePresence } from 'motion/react';
 import * as m from 'motion/react-m';
-import { ArrowUpRight, Terminal } from 'lucide-react';
+import { ArrowUpRight, Terminal, X } from 'lucide-react';
 import { NAV_ITEMS, PROFILE } from '../../data/profile';
+import { PROJECTS } from '../../data/projects';
 import { EASE_EDITORIAL } from '../../lib/sceneState';
 import { scrollToTarget } from '../../lib/scroll';
 
@@ -13,6 +14,10 @@ interface MobileDrawerProps {
   onOpenTerminal: () => void;
 }
 
+/**
+ * Full-screen Tactical Pause / Sector Map overlay (accessible on both
+ * Desktop via [M] / MAP button and Mobile via SECTORS button).
+ */
 export function MobileDrawer({ open, onClose, onOpenTerminal }: MobileDrawerProps) {
   const [location, setLocation] = useLocation();
 
@@ -31,88 +36,147 @@ export function MobileDrawer({ open, onClose, onOpenTerminal }: MobileDrawerProp
     };
   }, [open, onClose]);
 
-  const navigate = (id: string) => {
+  const navigateSection = (id: string) => {
     onClose();
     if (location !== '/') {
       setLocation('/');
       window.setTimeout(() => scrollToTarget(`#${id}`), 160);
       return;
     }
-    window.setTimeout(() => scrollToTarget(`#${id}`), 80);
+    window.setTimeout(() => scrollToTarget(`#${id}`), 70);
+  };
+
+  const navigateMission = (slug: string) => {
+    onClose();
+    setLocation(`/work/${slug}`);
   };
 
   return (
     <AnimatePresence>
       {open && (
         <m.div
-          id="mobile-nav-drawer"
+          id="tactical-pause-map"
           role="dialog"
           aria-modal="true"
-          aria-label="Mobile navigation"
+          aria-label="Headquarters sector map"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.28, ease: EASE_EDITORIAL }}
-          className="fixed inset-0 z-40 flex flex-col justify-between bg-void px-6 pt-24 pb-8 md:hidden"
+          transition={{ duration: 0.22, ease: EASE_EDITORIAL }}
+          className="fixed inset-0 z-[70] overflow-y-auto bg-void/98 backdrop-blur-md"
         >
-          <div className="bg-draft-grid pointer-events-none absolute inset-0 opacity-40" aria-hidden="true" />
+          <div className="bg-blueprint pointer-events-none fixed inset-0 opacity-60" aria-hidden="true" />
 
-          <nav aria-label="Mobile sections" className="relative z-10 flex flex-col border-t border-grid">
-            {NAV_ITEMS.map((item, i) => (
-              <m.button
-                key={item.id}
+          <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-[1440px] flex-col justify-between px-6 py-6 sm:px-10 sm:py-8">
+            {/* Pause Map Top Bar */}
+            <div className="flex items-center justify-between border-b border-grid pb-5">
+              <div className="flex items-center gap-3 font-mono text-xs tracking-[0.16em] uppercase">
+                <span className="h-2.5 w-2.5 bg-signal" aria-hidden="true" />
+                <span className="text-ink-primary">{PROFILE.callsign}</span>
+                <span className="text-grid">//</span>
+                <span className="text-sage">HEADQUARTERS MAP</span>
+              </div>
+
+              <button
                 type="button"
-                initial={{ opacity: 0, x: -16 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -10 }}
-                transition={{ delay: 0.04 * i, duration: 0.32, ease: EASE_EDITORIAL }}
-                onClick={() => navigate(item.id)}
-                className="flex min-h-[60px] items-baseline justify-between border-b border-grid py-4 text-left cursor-pointer group"
+                onClick={onClose}
+                className="inline-flex h-10 items-center gap-2 border border-grid bg-surface px-4 font-mono text-[11px] tracking-[0.14em] text-ink-primary uppercase hover:border-signal hover:text-signal cursor-pointer"
               >
-                <span className="font-display text-3xl font-semibold tracking-tight text-ink-primary group-active:text-signal">
-                  {item.label}
-                </span>
-                <span className="font-mono text-xs text-ink-muted font-tabular">
-                  {item.index}
-                </span>
-              </m.button>
-            ))}
-          </nav>
+                <span>Resume</span>
+                <X className="h-4 w-4" strokeWidth={1.75} />
+              </button>
+            </div>
 
-          <div className="relative z-10 flex flex-col gap-5 border-t border-grid pt-6">
-            <button
-              type="button"
-              onClick={() => {
-                onClose();
-                onOpenTerminal();
-              }}
-              className="flex min-h-[44px] w-full items-center justify-between border border-grid px-4 font-mono text-xs tracking-[0.1em] text-sage hover:border-signal hover:text-signal cursor-pointer"
-            >
-              <span className="flex items-center gap-2">
+            {/* Two-column Sector + Mission Quick-Index */}
+            <div className="my-10 grid grid-cols-1 gap-12 lg:grid-cols-12">
+              <div className="lg:col-span-6">
+                <p className="mb-4 font-mono text-[10px] tracking-[0.16em] text-signal uppercase">
+                  HQ SECTORS
+                </p>
+                <nav aria-label="HQ sectors" className="divide-y divide-grid border-y border-grid">
+                  <button
+                    type="button"
+                    onClick={() => navigateSection('top')}
+                    className="group flex w-full items-baseline justify-between py-4 text-left cursor-pointer hover:bg-surface/60 px-2 transition-colors"
+                  >
+                    <span className="font-display text-3xl font-bold uppercase tracking-tight text-ink-primary group-hover:text-signal sm:text-4xl">
+                      Core Atrium
+                    </span>
+                    <span className="font-mono text-xs text-ink-muted font-tabular">SEC-00</span>
+                  </button>
+                  {NAV_ITEMS.map((item) => (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => navigateSection(item.id)}
+                      className="group flex w-full items-baseline justify-between py-4 text-left cursor-pointer hover:bg-surface/60 px-2 transition-colors"
+                    >
+                      <div>
+                        <span className="font-display text-3xl font-bold uppercase tracking-tight text-ink-primary group-hover:text-signal sm:text-4xl">
+                          {item.sectorName}
+                        </span>
+                      </div>
+                      <span className="font-mono text-xs text-ink-muted font-tabular">
+                        SEC-{item.index}
+                      </span>
+                    </button>
+                  ))}
+                </nav>
+              </div>
+
+              <div className="lg:col-span-6">
+                <p className="mb-4 font-mono text-[10px] tracking-[0.16em] text-sage uppercase">
+                  MISSION DOSSIERS (07)
+                </p>
+                <div className="divide-y divide-grid border-y border-grid">
+                  {PROJECTS.map((proj) => (
+                    <button
+                      key={proj.id}
+                      type="button"
+                      onClick={() => navigateMission(proj.slug)}
+                      className="group flex w-full items-center justify-between gap-4 py-3.5 text-left px-2 hover:bg-surface/60 transition-colors cursor-pointer"
+                    >
+                      <div className="flex items-baseline gap-4 min-w-0">
+                        <span className="font-mono text-[11px] text-signal font-tabular">
+                          {proj.index}
+                        </span>
+                        <span className="font-display text-xl font-semibold uppercase text-ink-primary group-hover:text-signal truncate">
+                          {proj.title}
+                        </span>
+                      </div>
+                      <span className="inline-flex shrink-0 items-center gap-1.5 font-mono text-[10px] text-ink-muted uppercase group-hover:text-sage">
+                        <span className="hidden sm:inline">{proj.category}</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Footer actions */}
+            <div className="flex flex-wrap items-center justify-between gap-4 border-t border-grid pt-5 font-mono text-[11px] uppercase">
+              <button
+                type="button"
+                onClick={() => {
+                  onClose();
+                  onOpenTerminal();
+                }}
+                className="inline-flex items-center gap-2 border border-grid bg-surface px-4 py-2 text-sage hover:border-signal hover:text-signal cursor-pointer"
+              >
                 <Terminal className="h-3.5 w-3.5" strokeWidth={1.75} />
-                OPEN TERMINAL
-              </span>
-              <span>&gt;_</span>
-            </button>
+                <span>Command Terminal [/]</span>
+              </button>
 
-            <div className="flex flex-wrap items-center justify-between gap-4 font-mono text-[11px] text-ink-muted">
-              <a
-                href={PROFILE.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-ink-secondary hover:text-signal"
-              >
-                GITHUB <ArrowUpRight className="h-3 w-3" />
-              </a>
-              <a
-                href={PROFILE.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-ink-secondary hover:text-signal"
-              >
-                LINKEDIN <ArrowUpRight className="h-3 w-3" />
-              </a>
-              <span>{PROFILE.locationCompact}</span>
+              <div className="flex flex-wrap items-center gap-6 text-ink-secondary">
+                <a href={PROFILE.github} target="_blank" rel="noopener noreferrer" className="hover:text-signal">
+                  GitHub ↗
+                </a>
+                <a href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-signal">
+                  LinkedIn ↗
+                </a>
+                <span className="text-ink-muted">{PROFILE.locationCompact}</span>
+              </div>
             </div>
           </div>
         </m.div>

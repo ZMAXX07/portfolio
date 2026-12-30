@@ -3,36 +3,31 @@
  * and first-person atrium exploration never trigger React re-renders per frame.
  */
 export const scrollState = {
-  /** Normalized 0 → 1 progress across the Hero viewport */
   heroProgress: 0,
-  /** Normalized 0 → 1 progress across the entire document */
   pageProgress: 0,
-  /** Pointer position normalized -1 → 1 */
   pointerX: 0,
   pointerY: 0,
 };
+
+export type AtriumStationId = 'profile' | 'missions' | 'arsenal' | 'history' | 'comms';
 
 export interface AtriumTelemetry {
   x: number;
   y: number;
   z: number;
   headingDeg: number;
-  /** ID of station currently in inspection range, or null */
-  nearStation: 'systems' | 'ai' | 'archive' | null;
+  nearStation: AtriumStationId | null;
 }
 
 export const atriumState = {
-  /** Virtual mobile D-pad input (-1 to 1) */
   moveX: 0,
   moveZ: 0,
-  /** Live player pose updated inside useFrame */
   x: 0,
-  z: 5.2,
+  z: 5.4,
   yaw: 0,
-  pitch: 0,
-  nearStation: null as 'systems' | 'ai' | 'archive' | null,
+  pitch: 0.06,
+  nearStation: null as AtriumStationId | null,
   resetRequested: false,
-  /** Optional imperative listener called at throttled cadence for DOM readout */
   onTelemetry: null as ((t: AtriumTelemetry) => void) | null,
 };
 
