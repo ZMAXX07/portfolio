@@ -34,7 +34,7 @@ export function ProjectCaseStudy() {
     <article className="min-h-[100svh] bg-void">
       {/* ── BAND 1: DARK GUNMETAL MISSION HEADER ── */}
       <header className="relative bg-void pt-24 pb-16 sm:pt-28 lg:pb-20">
-        <div className="bg-blueprint pointer-events-none absolute inset-0 opacity-45" aria-hidden="true" />
+        <div className="bg-carrier-grid pointer-events-none absolute inset-0 opacity-45" aria-hidden="true" />
 
         <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-16">
           <div className="mb-10 flex flex-wrap items-center justify-between gap-4 border-b border-grid pb-4 font-mono text-[11px] tracking-[0.14em] uppercase">
@@ -137,27 +137,27 @@ export function ProjectCaseStudy() {
         </div>
       </header>
 
-      {/* ── BAND 2: SUN-LIT CONCRETE BRIEFING SHEET (#E6E2DA) ── */}
-      <section className="relative bg-concrete text-ink-dark py-20 sm:py-24">
-        <div className="bg-concrete-grid pointer-events-none absolute inset-0" aria-hidden="true" />
+      {/* ── BAND 2: HULL SLATE BRIEFING SHEET (#0C1118) ── */}
+      <section className="relative border-t border-grid bg-surface text-ink-primary py-20 sm:py-24">
+        <div className="bg-carrier-grid pointer-events-none absolute inset-0 opacity-50" aria-hidden="true" />
 
         <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-16 space-y-16">
           {/* Problem & Approach */}
-          <div className="grid grid-cols-1 gap-10 border-b-2 border-ink-dark pb-14 md:grid-cols-2 lg:gap-16">
+          <div className="grid grid-cols-1 gap-10 border-b border-grid pb-14 md:grid-cols-2 lg:gap-16">
             <div className="space-y-4">
-              <p className="font-mono text-[11px] font-semibold tracking-[0.16em] text-sage-deep uppercase">
+              <p className="font-mono text-[11px] font-semibold tracking-[0.16em] text-signal uppercase">
                 01 // Problem Statement
               </p>
-              <p className="font-sans text-lg leading-[1.68] text-ink-slate">
+              <p className="font-sans text-lg leading-[1.68] text-ink-secondary">
                 {project.problem}
               </p>
             </div>
 
             <div className="space-y-4">
-              <p className="font-mono text-[11px] font-semibold tracking-[0.16em] text-sage-deep uppercase">
+              <p className="font-mono text-[11px] font-semibold tracking-[0.16em] text-sage uppercase">
                 02 // Solution &amp; Approach
               </p>
-              <p className="font-sans text-lg font-medium leading-[1.68] text-ink-dark">
+              <p className="font-sans text-lg leading-[1.68] text-ink-primary">
                 {project.approach}
               </p>
             </div>
@@ -165,16 +165,16 @@ export function ProjectCaseStudy() {
 
           {/* Key Features Ledger */}
           <div>
-            <p className="mb-6 font-mono text-[11px] font-semibold tracking-[0.16em] text-sage-deep uppercase">
+            <p className="mb-6 font-mono text-[11px] font-semibold tracking-[0.16em] text-signal uppercase">
               03 // {project.detailsPending ? 'Workflow Scope (Spec Pending)' : 'Verified Key Features'}
             </p>
-            <ol className="divide-y divide-concrete-rule border-y border-concrete-rule">
+            <ol className="divide-y divide-grid border-y border-grid">
               {project.features.map((feat, i) => (
                 <li key={feat} className="grid grid-cols-12 items-baseline gap-4 py-5">
-                  <span className="col-span-2 sm:col-span-1 font-mono text-xs font-semibold text-sage-deep font-tabular">
+                  <span className="col-span-2 sm:col-span-1 font-mono text-xs font-semibold text-signal font-tabular">
                     {String(i + 1).padStart(2, '0')}
                   </span>
-                  <span className="col-span-10 sm:col-span-11 font-display text-2xl font-bold uppercase text-ink-dark">
+                  <span className="col-span-10 sm:col-span-11 font-display text-2xl font-bold uppercase text-ink-primary">
                     {feat}
                   </span>
                 </li>
@@ -184,7 +184,7 @@ export function ProjectCaseStudy() {
 
           {/* Technology Stack & Rationale */}
           <div className="space-y-6">
-            <p className="font-mono text-[11px] font-semibold tracking-[0.16em] text-sage-deep uppercase">
+            <p className="font-mono text-[11px] font-semibold tracking-[0.16em] text-sage uppercase">
               04 // Technology Stack &amp; Rationale
             </p>
 
@@ -194,7 +194,7 @@ export function ProjectCaseStudy() {
                   {project.techStack.map((tech) => (
                     <span
                       key={tech}
-                      className="bg-void px-3.5 py-1.5 font-mono text-xs text-ink-primary uppercase"
+                      className="border border-grid bg-void px-3.5 py-1.5 font-mono text-xs text-ink-primary uppercase"
                     >
                       {tech}
                     </span>
@@ -202,13 +202,13 @@ export function ProjectCaseStudy() {
                 </div>
 
                 {project.techRationale.length > 0 && (
-                  <div className="grid grid-cols-1 gap-x-10 gap-y-6 border-t border-concrete-rule pt-6 md:grid-cols-2">
+                  <div className="grid grid-cols-1 gap-x-10 gap-y-6 border-t border-grid pt-6 md:grid-cols-2">
                     {project.techRationale.map((item) => (
-                      <div key={item.name} className="border-l-2 border-ink-dark pl-4 space-y-1">
-                        <p className="font-mono text-xs font-semibold text-ink-dark uppercase tracking-[0.1em]">
+                      <div key={item.name} className="border-l-2 border-sage pl-4 space-y-1">
+                        <p className="font-mono text-xs font-semibold text-sage uppercase tracking-[0.1em]">
                           {item.name}
                         </p>
-                        <p className="font-sans text-sm leading-relaxed text-ink-slate">
+                        <p className="font-sans text-sm leading-relaxed text-ink-secondary">
                           {item.reason}
                         </p>
                       </div>
@@ -217,7 +217,7 @@ export function ProjectCaseStudy() {
                 )}
               </div>
             ) : (
-              <div className="border-l-2 border-ink-dark bg-stone p-6 font-mono text-xs leading-relaxed text-ink-slate">
+              <div className="border-l-2 border-signal bg-void p-6 font-mono text-xs leading-relaxed text-ink-muted">
                 Verified technology stack details are currently unavailable for {project.title} and will be populated once confirmed directly from the repository.
               </div>
             )}
@@ -225,9 +225,9 @@ export function ProjectCaseStudy() {
         </div>
       </section>
 
-      {/* ── BAND 3: BLUEPRINT STEEL DECK (#151C24) ── */}
-      <section className="relative bg-surface text-ink-primary py-20 sm:py-24">
-        <div className="bg-blueprint pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
+      {/* ── BAND 3: RAISED CONSOLE DECK (#121A24) ── */}
+      <section className="relative border-t border-grid bg-elevated text-ink-primary py-20 sm:py-24">
+        <div className="bg-carrier-grid pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
 
         <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-16 space-y-14">
           {/* Architecture Flow */}

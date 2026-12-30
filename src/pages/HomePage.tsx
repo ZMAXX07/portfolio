@@ -13,10 +13,11 @@ import { ContactSection } from '../sections/ContactSection';
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 interface HomePageProps {
+  exploreSignal?: number;
   onExploreChange?: (exploring: boolean) => void;
 }
 
-export function HomePage({ onExploreChange }: HomePageProps) {
+export function HomePage({ exploreSignal = 0, onExploreChange }: HomePageProps) {
   const rootRef = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
 
@@ -50,7 +51,7 @@ export function HomePage({ onExploreChange }: HomePageProps) {
 
   return (
     <div ref={rootRef}>
-      <HeroSection onExploreChange={onExploreChange} />
+      <HeroSection exploreSignal={exploreSignal} onExploreChange={onExploreChange} />
       <AboutSection />
       <WorkSection />
       <CapabilitiesSection />

@@ -26,14 +26,14 @@ export function CapabilitiesSection() {
       aria-labelledby="capabilities-heading"
       className="relative border-t border-grid bg-surface text-ink-primary py-20 sm:py-28 lg:py-32"
     >
-      <div className="bg-blueprint pointer-events-none absolute inset-0 opacity-65" aria-hidden="true" />
+      <div className="bg-carrier-grid pointer-events-none absolute inset-0 opacity-65" aria-hidden="true" />
 
       <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-16">
         <div className="mb-10 flex flex-col gap-5 border-b border-grid pb-8 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <p className="mb-3 font-mono text-[11px] tracking-[0.18em] uppercase">
-              <span className="mr-2 bg-signal px-2 py-0.5 font-semibold text-void">03</span>
-              <span className="text-sage">TECH ARSENAL</span>
+              <span className="mr-2 bg-signal px-2 py-0.5 font-semibold text-void">LOC-03</span>
+              <span className="text-sage">TECHNOLOGY ARMORY</span>
             </p>
             <h2
               id="capabilities-heading"

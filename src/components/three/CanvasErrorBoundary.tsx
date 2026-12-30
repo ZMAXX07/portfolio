@@ -1,5 +1,5 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react';
-import { AtriumFallback } from './AtriumFallback';
+import { CarrierFallback } from './CarrierFallback';
 
 interface Props {
   children: ReactNode;
@@ -23,7 +23,7 @@ export class CanvasErrorBoundary extends Component<Props, State> {
 
   render() {
     if (this.state.hasError) {
-      return this.props.fallback ?? <AtriumFallback animated />;
+      return this.props.fallback ?? <CarrierFallback animated />;
     }
     return this.props.children;
   }

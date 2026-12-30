@@ -12,13 +12,13 @@ export function ContactSection() {
       aria-labelledby="contact-heading"
       className="relative overflow-hidden bg-void text-ink-primary py-24 sm:py-32 lg:py-36"
     >
-      <div className="bg-blueprint pointer-events-none absolute inset-0 opacity-40" aria-hidden="true" />
+      <div className="bg-carrier-grid pointer-events-none absolute inset-0 opacity-40" aria-hidden="true" />
 
       <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-16">
         {/* Sector Tag */}
         <p className="mb-4 font-mono text-[11px] tracking-[0.18em] uppercase">
-          <span className="mr-2 bg-signal px-2 py-0.5 font-semibold text-void">05</span>
-          <span className="text-sage">CONTACT TERMINAL</span>
+          <span className="mr-2 bg-signal px-2 py-0.5 font-semibold text-void">LOC-05</span>
+          <span className="text-sage">COMMUNICATION DECK</span>
         </p>
 
         {/* Edge-to-Edge Condensed Heading */}

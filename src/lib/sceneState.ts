@@ -1,6 +1,8 @@
+import type { CarrierLocationId } from '../data/carrier';
+
 /**
- * Shared mutable animation stores so scroll-linked 3D, progress bars,
- * and first-person atrium exploration never trigger React re-renders per frame.
+ * Shared mutable animation stores so scroll progress, pointer parallax, and
+ * Command Carrier first-person exploration never trigger React re-renders per frame.
  */
 export const scrollState = {
   heroProgress: 0,
@@ -9,26 +11,26 @@ export const scrollState = {
   pointerY: 0,
 };
 
-export type AtriumStationId = 'profile' | 'missions' | 'arsenal' | 'history' | 'comms';
-
-export interface AtriumTelemetry {
+export interface CarrierTelemetry {
   x: number;
-  y: number;
   z: number;
   headingDeg: number;
-  nearStation: AtriumStationId | null;
+  nearLocation: CarrierLocationId | null;
+  pointerLocked: boolean;
 }
 
-export const atriumState = {
+export const carrierState = {
   moveX: 0,
   moveZ: 0,
   x: 0,
-  z: 5.4,
+  z: 4.8,
   yaw: 0,
-  pitch: 0.06,
-  nearStation: null as AtriumStationId | null,
+  pitch: 0.04,
+  nearLocation: null as CarrierLocationId | null,
+  focusLocation: null as CarrierLocationId | null,
   resetRequested: false,
-  onTelemetry: null as ((t: AtriumTelemetry) => void) | null,
+  pointerLocked: false,
+  onTelemetry: null as ((t: CarrierTelemetry) => void) | null,
 };
 
 export const EASE_EDITORIAL = [0.22, 1, 0.36, 1] as const;

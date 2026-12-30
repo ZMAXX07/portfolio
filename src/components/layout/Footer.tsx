@@ -11,8 +11,8 @@ export function Footer({ onOpenTerminal }: FooterProps) {
   const istTime = useLocalTime(PROFILE.timezone);
 
   return (
-    <footer className="border-t border-grid bg-void pb-20 sm:pb-24">
-      <div className="mx-auto flex max-w-[1440px] flex-col gap-5 px-5 py-8 sm:px-8 md:flex-row md:items-center md:justify-between lg:px-12 xl:px-16">
+    <footer className="border-t border-grid bg-void">
+      <div className="mx-auto flex max-w-[1440px] flex-col gap-5 px-5 py-8 sm:px-8 md:flex-row md:items-center md:justify-between lg:px-12">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[11px] tracking-[0.08em] text-ink-muted uppercase">
           <span className="inline-flex items-center gap-2 text-ink-primary">
             <span className="h-1.5 w-1.5 bg-signal" aria-hidden="true" />

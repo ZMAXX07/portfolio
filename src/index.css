@@ -1,35 +1,23 @@
 @import "tailwindcss";
 
 @theme {
-  /* ── NEW AAA HEADQUARTERS PALETTE: Gunmetal / Concrete / Amber / Glacier ── */
-  /* Dark Architectural Hangar Zones */
-  --color-void: #0E1318;          /* Deep gunmetal blue-slate */
-  --color-surface: #151C24;       /* Anodized hull deck */
-  --color-elevated: #1D2630;      /* Raised console plate */
-  --color-grid: #293542;          /* Crisp bulkhead hairline */
-  --color-ink-dim: #3D4D5C;
+  /* ── COMMAND CARRIER PALETTE (WCAG 2.1 AA Verified) ── */
+  --color-void: #070A0F;          /* Deep spacecraft graphite */
+  --color-surface: #0C1118;       /* Gunmetal hull panel */
+  --color-elevated: #121A24;      /* Raised console deck */
+  --color-grid: #212E3D;          /* Machined bulkhead seam */
+  --color-ink-dim: #36495E;
 
-  /* Light Architectural Concrete Zones */
-  --color-concrete: #E6E2DA;      /* Cast warm limestone/concrete */
-  --color-stone: #D8D3C9;         /* Archival plaster band */
-  --color-concrete-rule: #B9B2A5; /* Recessed stone joint */
-  --color-ink-dark: #0E1318;      /* Gunmetal ink on light zones */
-  --color-ink-slate: #33404B;     /* Secondary ink on light zones */
-  --color-ink-stone: #4F5D69;     /* Metadata ink on light zones */
+  --color-ink-primary: #EEF2F6;   /* Crisp off-white */
+  --color-ink-secondary: #A8B6C6; /* Brushed steel silver */
+  --color-ink-muted: #7F92A6;     /* Telemetry grey */
 
-  /* Shared Typography Inks (Dark Zones) */
-  --color-ink-primary: #ECE9E1;   /* Cold tungsten white */
-  --color-ink-secondary: #9EB0BE; /* Brushed steel mist */
-  --color-ink-muted: #7C90A0;     /* Flight-recorder grey */
+  --color-signal: #F08C2E;        /* Warm aerospace amber (8.02:1 on #070A0F) */
+  --color-signal-hi: #F5A14B;     /* Amber hover */
+  --color-sage: #6AB8E0;          /* Restrained ice-blue interface lighting (9.01:1) */
+  --color-sage-hi: #8CCAEC;
 
-  /* Accents (Zero orange-on-black / Zero purple / Zero RGB) */
-  --color-signal: #D99B26;        /* Aerospace safety amber-gold */
-  --color-signal-hi: #E9B042;     /* Bright amber hover */
-  --color-sage: #6E93A6;          /* Muted glacier steel */
-  --color-sage-hi: #8DB0C2;
-  --color-sage-deep: #2C5970;     /* Accessible steel accent on light concrete */
-
-  /* ── BRAND-NEW TYPOGRAPHY SYSTEM ── */
+  /* ── TYPOGRAPHY ── */
   --font-display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
   --font-sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
@@ -65,36 +53,28 @@
   }
 
   ::-webkit-scrollbar {
-    width: 7px;
+    width: 6px;
   }
   ::-webkit-scrollbar-track {
     background: var(--color-void);
   }
   ::-webkit-scrollbar-thumb {
-    background: #2C3947;
+    background: #233244;
   }
   ::-webkit-scrollbar-thumb:hover {
     background: var(--color-signal);
   }
 }
 
-/* Blueprint drafting grid for dark steel zones */
-.bg-blueprint {
+/* Subtle carrier hull blueprint grid */
+.bg-carrier-grid {
   background-image:
-    linear-gradient(to right, rgba(110, 147, 166, 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(110, 147, 166, 0.07) 1px, transparent 1px);
+    linear-gradient(to right, rgba(106, 184, 224, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(106, 184, 224, 0.045) 1px, transparent 1px);
   background-size: 64px 64px;
 }
 
-/* Subtle architectural joint grid for light concrete zones */
-.bg-concrete-grid {
-  background-image:
-    linear-gradient(to right, rgba(14, 19, 24, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(14, 19, 24, 0.05) 1px, transparent 1px);
-  background-size: 96px 96px;
-}
-
-/* Machined chamfer silhouettes (sharp aerospace geometry, zero pills) */
+/* Machined sci-fi chamfered corners (sharp, zero pill shapes) */
 .clip-cut {
   clip-path: polygon(
     0 0,
@@ -116,18 +96,17 @@
   );
 }
 
-.clip-dock {
+.clip-panel {
   clip-path: polygon(
-    14px 0,
-    calc(100% - 14px) 0,
-    100% 14px,
+    12px 0,
+    calc(100% - 12px) 0,
+    100% 12px,
     100% 100%,
     0 100%,
-    0 14px
+    0 12px
   );
 }
 
-/* Clean crisp underline hover */
 .link-editorial {
   position: relative;
   display: inline-flex;
@@ -165,13 +144,10 @@
   }
 }
 
-@keyframes slow-spin {
+@keyframes holo-rotate {
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
 }
-.animate-slow-spin {
-  animation: slow-spin 42s linear infinite;
-}
-.animate-slow-spin-reverse {
-  animation: slow-spin 30s linear infinite reverse;
+.animate-holo-rotate {
+  animation: holo-rotate 48s linear infinite;
 }

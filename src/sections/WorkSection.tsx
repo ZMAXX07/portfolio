@@ -65,15 +65,15 @@ export function WorkSection() {
       aria-labelledby="work-heading"
       className="relative bg-void text-ink-primary py-20 sm:py-28 lg:py-32"
     >
-      <div className="bg-blueprint pointer-events-none absolute inset-0 opacity-45" aria-hidden="true" />
+      <div className="bg-carrier-grid pointer-events-none absolute inset-0 opacity-45" aria-hidden="true" />
 
       <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-16">
         {/* Sector Header */}
         <div className="mb-10 flex flex-col gap-6 border-b border-grid pb-8 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <p className="mb-3 font-mono text-[11px] tracking-[0.18em] uppercase">
-              <span className="mr-2 bg-signal px-2 py-0.5 font-semibold text-void">02</span>
-              <span className="text-sage">MISSION DATABASE</span>
+              <span className="mr-2 bg-signal px-2 py-0.5 font-semibold text-void">LOC-02</span>
+              <span className="text-sage">MISSION OPERATIONS</span>
             </p>
             <h2
               id="work-heading"

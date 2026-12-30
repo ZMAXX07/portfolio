@@ -19,6 +19,7 @@ export function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [terminalOpen, setTerminalOpen] = useState(false);
   const [exploring, setExploring] = useState(false);
+  const [exploreSignal, setExploreSignal] = useState(0);
 
   // Desktop-only Lenis smooth scrolling synced to GSAP ticker
   useEffect(() => {
@@ -62,7 +63,7 @@ export function App() {
       <Header
         menuOpen={menuOpen}
         onToggleMenu={() => setMenuOpen((prev) => !prev)}
-        onOpenTerminal={() => setTerminalOpen(true)}
+        onStartExplore={() => setExploreSignal((n) => n + 1)}
         hidden={exploring}
       />
 
@@ -70,6 +71,7 @@ export function App() {
         open={menuOpen}
         onClose={() => setMenuOpen(false)}
         onOpenTerminal={() => setTerminalOpen(true)}
+        onStartExplore={() => setExploreSignal((n) => n + 1)}
       />
 
       <main id="main-content">
@@ -82,7 +84,7 @@ export function App() {
             transition={{ duration: 0.24, ease: EASE_EDITORIAL }}
           >
             <Switch location={location}>
-              <Route path="/">{() => <HomePage onExploreChange={setExploring} />}</Route>
+              <Route path="/">{() => <HomePage exploreSignal={exploreSignal} onExploreChange={setExploring} />}</Route>
               <Route path="/work/:slug" component={ProjectCaseStudy} />
               <Route>{() => <NotFoundPage />}</Route>
             </Switch>
