@@ -22,6 +22,7 @@ import { useInViewport } from '../hooks/useInViewport';
 import { useMediaQuery } from '../hooks/useMediaQuery';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import { carrierState, EASE_EDITORIAL, getDeviceTier, scrollState, supportsWebGL } from '../lib/sceneState';
+import { carrierAudio } from '../lib/carrierAudio';
 import { scrollToTarget, setSmoothScrollPaused } from '../lib/scroll';
 import { CarrierFallback } from '../components/three/CarrierFallback';
 
@@ -211,6 +212,7 @@ export function HeroSection({ exploreSignal = 0, onExploreChange }: HeroSectionP
                   <button
                     type="button"
                     onClick={() => {
+                      carrierAudio.playConfirm();
                       setFocusLocation(null);
                       setMode('explore');
                     }}
@@ -248,8 +250,14 @@ export function HeroSection({ exploreSignal = 0, onExploreChange }: HeroSectionP
                     <button
                       key={loc.id}
                       type="button"
-                      onClick={() => enterSection(loc.targetSection)}
-                      onMouseEnter={() => setFocusLocation(loc.id)}
+                      onClick={() => {
+                        carrierAudio.playConfirm();
+                        enterSection(loc.targetSection);
+                      }}
+                      onMouseEnter={() => {
+                        carrierAudio.playTick();
+                        setFocusLocation(loc.id);
+                      }}
                       onMouseLeave={() => setFocusLocation(null)}
                       onFocus={() => setFocusLocation(loc.id)}
                       onBlur={() => setFocusLocation(null)}

@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'wouter';
-import { Menu, X } from 'lucide-react';
+import { Menu, Volume2, VolumeX, X } from 'lucide-react';
 import { PROFILE } from '../../data/profile';
+import { carrierAudio } from '../../lib/carrierAudio';
 import { scrollToTarget } from '../../lib/scroll';
 
 interface HeaderProps {
@@ -20,6 +21,7 @@ interface HeaderProps {
 export function Header({ menuOpen, onToggleMenu, onStartExplore, hidden = false }: HeaderProps) {
   const [location, setLocation] = useLocation();
   const [scrolled, setScrolled] = useState(false);
+  const [audioOn, setAudioOn] = useState(false);
   const progressRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -141,8 +143,24 @@ export function Header({ menuOpen, onToggleMenu, onStartExplore, hidden = false 
           </button>
         </nav>
 
-        {/* Right: PLAYER 01 Badge + Mobile Menu */}
-        <div className="flex items-center gap-3">
+        {/* Right: Audio toggle + PLAYER 01 Badge + Mobile Menu */}
+        <div className="flex items-center gap-2 sm:gap-3">
+          <button
+            type="button"
+            onClick={() => setAudioOn(carrierAudio.toggle())}
+            aria-pressed={audioOn}
+            aria-label={audioOn ? 'Mute ambient bridge audio' : 'Enable ambient bridge audio'}
+            title={audioOn ? 'Mute bridge audio' : 'Enable ambient bridge audio'}
+            className={`inline-flex h-8 w-8 sm:w-auto sm:px-2.5 items-center justify-center gap-1.5 border font-mono text-[10px] tracking-[0.12em] uppercase transition-colors cursor-pointer ${
+              audioOn
+                ? 'border-sage bg-sage/15 text-sage'
+                : 'border-grid bg-surface/90 text-ink-muted hover:border-sage hover:text-ink-primary'
+            }`}
+          >
+            {audioOn ? <Volume2 className="h-3.5 w-3.5" /> : <VolumeX className="h-3.5 w-3.5" />}
+            <span className="hidden lg:inline">{audioOn ? 'SFX ON' : 'SFX'}</span>
+          </button>
+
           <button
             type="button"
             onClick={onToggleMenu}

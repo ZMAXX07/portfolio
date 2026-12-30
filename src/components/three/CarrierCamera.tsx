@@ -11,6 +11,7 @@ interface CarrierCameraProps {
   reducedMotion?: boolean;
 }
 
+const INTRO_START_POS = new THREE.Vector3(-0.3, 3.55, 8.2);
 const TITLE_POS = new THREE.Vector3(-0.9, 2.55, 6.8);
 const TITLE_LOOK = new THREE.Vector3(0.45, 1.9, -9.2);
 const EXPLORE_SPAWN = new THREE.Vector3(0, 1.66, 4.6);
@@ -50,10 +51,10 @@ export function CarrierCamera({
   const lastNearRef = useRef<CarrierLocationId | null>(null);
 
   useEffect(() => {
-    camera.position.copy(TITLE_POS);
+    camera.position.copy(reducedMotion ? TITLE_POS : INTRO_START_POS);
     camera.lookAt(TITLE_LOOK);
     lookVecRef.current.copy(TITLE_LOOK);
-  }, [camera]);
+  }, [camera, reducedMotion]);
 
   useEffect(() => {
     if (mode === 'explore') {
