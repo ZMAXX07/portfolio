@@ -32,16 +32,18 @@ export function HomePage({ exploreSignal = 0, onExploreChange }: HomePageProps) 
   }, []);
 
   // Support direct hash URLs (/#about, /#work, /#contact) & browser Back/Forward
+  // (#bridge is handled directly by HeroSection to re-enter the spaceship interior)
   useEffect(() => {
     const syncHash = () => {
       const hash = window.location.hash;
+      if (hash === '#bridge') return;
       if (hash && hash !== '#top') {
         scrollToTarget(hash, true, false);
       } else if (!hash) {
         scrollToTarget(0, true, false);
       }
     };
-    if (window.location.hash) {
+    if (window.location.hash && window.location.hash !== '#bridge') {
       const id = window.setTimeout(syncHash, 100);
       window.addEventListener('popstate', syncHash);
       return () => {

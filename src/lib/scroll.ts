@@ -64,6 +64,14 @@ export function scrollToTarget(target: string | number, immediate = false, updat
   const isReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const instant = immediate || isReduced;
 
+  // Guarantee body & Lenis are unlocked before jumping (prevents silent no-op from Explore Mode)
+  if (document.body.style.overflow === 'hidden') {
+    document.body.style.overflow = '';
+  }
+  if (activeLenis) {
+    activeLenis.start();
+  }
+
   if (updateHash) {
     if (typeof target === 'string' && target.startsWith('#')) {
       const nextHash = target === '#top' ? '' : target;
@@ -75,24 +83,47 @@ export function scrollToTarget(target: string | number, immediate = false, updat
     }
   }
 
-  if (activeLenis) {
+  if (instant) {
+    let top = 0;
     if (typeof target === 'number') {
-      activeLenis.scrollTo(target, { immediate: instant });
+      top = target;
     } else {
       const el = document.querySelector(target);
       if (el instanceof HTMLElement) {
-        activeLenis.scrollTo(el, { offset: -20, immediate: instant });
+        top = Math.max(0, el.getBoundingClientRect().top + window.scrollY - 20);
+      }
+    }
+    window.scrollTo({ top, behavior: 'auto' });
+    if (activeLenis) {
+      activeLenis.scrollTo(top, { immediate: true, force: true });
+    }
+    // Force ScrollTrigger to evaluate & reveal headings immediately after teleporting
+    ScrollTrigger.update();
+    window.requestAnimationFrame(() => {
+      ScrollTrigger.refresh();
+      ScrollTrigger.update();
+    });
+    return;
+  }
+
+  if (activeLenis) {
+    if (typeof target === 'number') {
+      activeLenis.scrollTo(target, { immediate: false, force: true });
+    } else {
+      const el = document.querySelector(target);
+      if (el instanceof HTMLElement) {
+        activeLenis.scrollTo(el, { offset: -20, immediate: false, force: true });
       }
     }
     return;
   }
 
   if (typeof target === 'number') {
-    window.scrollTo({ top: target, behavior: instant ? 'auto' : 'smooth' });
+    window.scrollTo({ top: target, behavior: 'smooth' });
   } else {
     const el = document.querySelector(target);
     if (el) {
-      el.scrollIntoView({ behavior: instant ? 'auto' : 'smooth', block: 'start' });
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   }
 }

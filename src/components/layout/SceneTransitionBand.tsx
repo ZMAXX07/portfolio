@@ -18,7 +18,7 @@ export function SceneTransitionBand({
   return (
     <div
       aria-hidden="true"
-      className="cine-band relative z-10 border-t border-grid/60 bg-[#0F1923]/56 backdrop-blur-[2px]"
+      className="cine-band relative z-10 border-t border-grid/60 bg-[#0F1923]/52"
     >
       <div className="mx-auto flex max-w-[1440px] flex-col gap-3 px-5 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-12">
         <div className="flex items-center gap-4 font-mono text-[10px] tracking-[0.2em] uppercase">

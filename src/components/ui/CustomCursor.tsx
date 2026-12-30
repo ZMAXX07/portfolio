@@ -4,71 +4,142 @@ import { useMediaQuery } from '../../hooks/useMediaQuery';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 
 /**
- * Subtle desktop fine-pointer crosshair ring driven via gsap.quickTo
- * (zero React state updates during pointermove).
+ * USV-01 Command Carrier Tactical Pointer:
+ * - Desktop (pointer: fine): Zero-lag precision diamond reticle + 4 machined corner brackets
+ *   that rotate & lock onto interactive buttons/consoles (#7EC8D9 idle -> #FF4655 target lock)
+ *   and kick sharply on click. Driven entirely by gsap.quickTo (zero React re-renders).
+ * - Touch (pointer: coarse): Brief tactical corner-lock tap pulse under every touch point.
  */
 export function CustomCursor() {
   const isFine = useMediaQuery('(pointer: fine)');
   const reduced = useReducedMotion();
-  const ringRef = useRef<HTMLDivElement>(null);
-  const dotRef = useRef<HTMLDivElement>(null);
+  const reticleRef = useRef<HTMLDivElement>(null);
+  const coreRef = useRef<HTMLDivElement>(null);
+  const touchLayerRef = useRef<HTMLDivElement>(null);
 
+  // Desktop precision tactical reticle
   useEffect(() => {
-    if (!isFine || reduced || !ringRef.current || !dotRef.current) return;
+    if (!isFine || reduced || !reticleRef.current || !coreRef.current) return;
 
-    const ring = ringRef.current;
-    const dot = dotRef.current;
+    const reticle = reticleRef.current;
+    const core = coreRef.current;
 
-    const xRing = gsap.quickTo(ring, 'x', { duration: 0.28, ease: 'power3.out' });
-    const yRing = gsap.quickTo(ring, 'y', { duration: 0.28, ease: 'power3.out' });
-    const xDot = gsap.quickTo(dot, 'x', { duration: 0.08, ease: 'power2.out' });
-    const yDot = gsap.quickTo(dot, 'y', { duration: 0.08, ease: 'power2.out' });
+    const xReticle = gsap.quickTo(reticle, 'x', { duration: 0.16, ease: 'power3.out' });
+    const yReticle = gsap.quickTo(reticle, 'y', { duration: 0.16, ease: 'power3.out' });
+    const xCore = gsap.quickTo(core, 'x', { duration: 0.03, ease: 'none' });
+    const yCore = gsap.quickTo(core, 'y', { duration: 0.03, ease: 'none' });
 
     const onMove = (e: PointerEvent) => {
-      ring.style.opacity = '1';
-      dot.style.opacity = '1';
-      xRing(e.clientX);
-      yRing(e.clientY);
-      xDot(e.clientX);
-      yDot(e.clientY);
+      reticle.style.opacity = '1';
+      core.style.opacity = '1';
+      xReticle(e.clientX);
+      yReticle(e.clientY);
+      xCore(e.clientX);
+      yCore(e.clientY);
     };
 
     const onOver = (e: Event) => {
       const target = e.target as HTMLElement | null;
-      const interactive = target?.closest('a, button, [role="button"], input, kbd');
-      ring.dataset.active = interactive ? 'true' : 'false';
+      const isText = Boolean(target?.closest('input[type="text"], input[type="email"], textarea, [contenteditable="true"]'));
+      const interactive = Boolean(target?.closest('a, button, [role="button"], input, kbd, summary'));
+      reticle.dataset.active = interactive ? 'true' : 'false';
+      reticle.dataset.text = isText ? 'true' : 'false';
+      core.dataset.active = interactive ? 'true' : 'false';
+      core.dataset.text = isText ? 'true' : 'false';
+    };
+
+    const onDown = () => {
+      reticle.dataset.down = 'true';
+    };
+    const onUp = () => {
+      reticle.dataset.down = 'false';
     };
 
     const onLeave = () => {
-      ring.style.opacity = '0';
-      dot.style.opacity = '0';
+      reticle.style.opacity = '0';
+      core.style.opacity = '0';
     };
 
     window.addEventListener('pointermove', onMove, { passive: true });
+    window.addEventListener('pointerdown', onDown, { passive: true });
+    window.addEventListener('pointerup', onUp, { passive: true });
     document.addEventListener('pointerover', onOver, { passive: true });
     document.addEventListener('mouseleave', onLeave);
 
     return () => {
       window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerdown', onDown);
+      window.removeEventListener('pointerup', onUp);
       document.removeEventListener('pointerover', onOver);
       document.removeEventListener('mouseleave', onLeave);
     };
   }, [isFine, reduced]);
 
-  if (!isFine || reduced) return null;
+  // Mobile / touchscreen tactical tap-lock pulse (pure Web Animations API, zero React state)
+  useEffect(() => {
+    if (isFine || reduced || !touchLayerRef.current) return;
+    const layer = touchLayerRef.current;
+
+    const onTouch = (e: PointerEvent) => {
+      if (e.pointerType !== 'touch') return;
+      const target = e.target as HTMLElement | null;
+      const interactive = Boolean(target?.closest('a, button, [role="button"], input'));
+
+      const pulse = document.createElement('span');
+      pulse.className = interactive ? 'touch-lock touch-lock--signal' : 'touch-lock';
+      pulse.style.left = `${e.clientX}px`;
+      pulse.style.top = `${e.clientY}px`;
+      layer.appendChild(pulse);
+
+      pulse.animate(
+        [
+          { transform: 'translate(-50%, -50%) scale(0.45) rotate(45deg)', opacity: 0.95 },
+          { transform: 'translate(-50%, -50%) scale(1.35) rotate(45deg)', opacity: 0 },
+        ],
+        { duration: 340, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
+      ).onfinish = () => pulse.remove();
+    };
+
+    window.addEventListener('pointerdown', onTouch, { passive: true });
+    return () => window.removeEventListener('pointerdown', onTouch);
+  }, [isFine, reduced]);
+
+  if (reduced) return null;
+
+  if (!isFine) {
+    return (
+      <div
+        ref={touchLayerRef}
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-[90] overflow-hidden"
+      />
+    );
+  }
 
   return (
     <>
+      {/* Outer 4-Corner Tactical Bracket Reticle */}
       <div
-        ref={ringRef}
+        ref={reticleRef}
         data-active="false"
+        data-down="false"
+        data-text="false"
         aria-hidden="true"
-        className="pointer-events-none fixed top-0 left-0 z-[80] -ml-4 -mt-4 h-8 w-8 border border-ink-primary/45 opacity-0 transition-[width,height,margin,border-color,opacity] duration-200 data-[active=true]:-ml-6 data-[active=true]:-mt-6 data-[active=true]:h-12 data-[active=true]:w-12 data-[active=true]:border-signal"
-      />
+        className="carrier-reticle pointer-events-none fixed top-0 left-0 z-[90] opacity-0"
+      >
+        <span className="carrier-reticle__tl" />
+        <span className="carrier-reticle__tr" />
+        <span className="carrier-reticle__bl" />
+        <span className="carrier-reticle__br" />
+      </div>
+
+      {/* Zero-lag Center Targeting Diamond */}
       <div
-        ref={dotRef}
+        ref={coreRef}
+        data-active="false"
+        data-text="false"
         aria-hidden="true"
-        className="pointer-events-none fixed top-0 left-0 z-[80] -ml-[2px] -mt-[2px] h-1 w-1 bg-signal opacity-0 transition-opacity duration-200"
+        className="carrier-core pointer-events-none fixed top-0 left-0 z-[91] opacity-0"
       />
     </>
   );

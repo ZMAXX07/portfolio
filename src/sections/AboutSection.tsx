@@ -11,7 +11,7 @@ export function AboutSection() {
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="cine-scene relative z-10 bg-[#0F1923]/62 text-ink-primary backdrop-blur-[1px] py-20 sm:py-28 lg:py-32"
+      className="cine-scene relative z-10 bg-[#0F1923]/64 text-ink-primary py-20 sm:py-28 lg:py-32"
     >
       <div className="bg-carrier-grid pointer-events-none absolute inset-0 opacity-[0.12]" aria-hidden="true" />
 
