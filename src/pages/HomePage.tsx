@@ -161,6 +161,14 @@ export function HomePage({ exploreSignal = 0, onExploreChange }: HomePageProps) 
 
         <SceneTransitionBand
           fromCode="LOC-02"
+          toCode="LOC-05"
+          chapterTitle="Player Quarters"
+          caption="Crew dossier — background, portrait & academic record"
+        />
+        <AboutSection />
+
+        <SceneTransitionBand
+          fromCode="LOC-05"
           toCode="LOC-03"
           chapterTitle="Mission Hangar"
           caption="Descending to maintenance bay — seven engineering missions"
@@ -177,11 +185,10 @@ export function HomePage({ exploreSignal = 0, onExploreChange }: HomePageProps) 
 
         <SceneTransitionBand
           fromCode="LOC-04"
-          toCode="LOC-05"
-          chapterTitle="Player Quarters"
-          caption="Crew dossier — background, academic record & internship"
+          toCode="LOC-05B"
+          chapterTitle="Service Record"
+          caption="Verified academic timeline, internship & credentials"
         />
-        <AboutSection />
         <ExperienceSection />
 
         <SceneTransitionBand

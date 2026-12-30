@@ -135,9 +135,9 @@ export function Header({ menuOpen, onToggleMenu, onStartExplore, hidden = false 
 
           <div className="hidden lg:flex items-center gap-6 border-x border-grid/50 px-6">
             {[
+              { label: 'Quarters', href: '#about' },
               { label: 'Hangar', href: '#work' },
               { label: 'Armory', href: '#capabilities' },
-              { label: 'Quarters', href: '#about' },
               { label: 'Comms', href: '#contact' },
             ].map((item) => (
               <button

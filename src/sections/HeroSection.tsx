@@ -259,7 +259,7 @@ export function HeroSection({ exploreSignal = 0, onExploreChange }: HeroSectionP
             <div className="pointer-events-auto mx-auto flex w-full max-w-[1440px] items-center justify-between px-5 pb-7 sm:px-8 lg:px-12">
               <button
                 type="button"
-                onClick={() => enterSection('#work')}
+                onClick={() => enterSection('#about')}
                 className="group inline-flex items-center gap-2.5 font-mono text-[10px] tracking-[0.18em] text-ink-secondary uppercase transition-colors hover:text-ink-primary cursor-pointer"
               >
                 <span className="h-[1px] w-7 bg-signal transition-all group-hover:w-10" />

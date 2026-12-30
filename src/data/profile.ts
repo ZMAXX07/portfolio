@@ -60,9 +60,9 @@ export const NAV_ITEMS = [
 
 export const SECTION_INDEX_ITEMS = [
   { id: 'top', index: '02', label: 'BRIDGE' },
+  { id: 'about', index: '05', label: 'QUARTERS' },
   { id: 'work', index: '03', label: 'HANGAR' },
   { id: 'capabilities', index: '04', label: 'ARMORY' },
-  { id: 'about', index: '05', label: 'QUARTERS' },
   { id: 'experience', index: '05B', label: 'RECORD' },
   { id: 'contact', index: '06', label: 'COMMS' },
 ] as const;
